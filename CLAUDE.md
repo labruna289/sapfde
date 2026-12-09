@@ -1,0 +1,41 @@
+# Working on sapfde.com
+
+Instructions for any agent (Claude or another) that edits this repository.
+
+## What this is
+
+sapfde.com is an independent publication of field guides for SAP Forward Deployed Engineers, in English and Spanish. It is a static Astro site deployed to Cloudflare Workers with static assets. Every push to `main` is deployed automatically.
+
+## Rules
+
+1. **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
+2. **Never mark a guide `PRD` yourself.** Only the owner moves a guide to PRD, after a human reviewer has checked it. You may create `DEV` guides and move `DEV` to `QAS` when the owner asks.
+3. **Never invent facts, quotes, numbers, reviewers or people.** Use `[PLACEHOLDER]` for anything missing. Check SAP product names, APIs and capabilities against SAP's current documentation (help.sap.com, api.sap.com, community.sap.com) and say in the PR which pages you checked.
+4. **No secrets in the repo.** Tokens live in Cloudflare or GitHub settings, never in files.
+5. Run `npm run build` and `npm run check:content` before opening a PR. Both must pass.
+
+## Content
+
+- Guides: `src/content/guides/<lang>/<slug>.md`, one file per language. The schema is in `src/content.config.ts`.
+- English and Spanish versions share the same `translationKey`. Slugs are in each language (`what-an-sap-fde-does`, `que-hace-un-sap-fde`).
+- `status`: `DEV` (draft, open for comments), `QAS` (in review), `PRD` (verified). PRD needs `verified` and `reviewer`.
+- Add a `history` entry every time the status changes or the content changes in substance.
+- `published: false` keeps a file off the site (outlines, unfinished drafts).
+- `reviewAsk`: one line saying what kind of reviewer a DEV or QAS guide needs. It appears on the home page.
+- Margin notes: `<aside class="note"><strong>Term</strong> explanation.</aside>` right before the paragraph that uses the term, so it lines up with it.
+- The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
+- Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Update `checked`.
+- Interface text in both languages: `src/i18n.ts`.
+
+## Writing style
+
+- Plain, specific, practical. Write for a working SAP consultant or engineer.
+- Sentence case headings. No marketing language, no emoji.
+- Spanish: Spain Spanish, informal "tú". Keep SAP terms in English as practitioners say them (Clean Core, CAP, side-by-side, landscape).
+- SAP is a trademark of SAP SE. Do not use SAP logos or imply the site is official.
+
+## Recurring jobs (scheduled tasks)
+
+- **Weekly, Monday:** search public FDE postings (SAP and partners), verify each link works, update `src/data/jobs.json`, open a PR.
+- **Monthly:** run `npm run check:content`. For PRD guides past 90 days, re-check them against SAP documentation and open a PR with proposed changes and a history entry; the owner updates `verified`.
+- **On request:** write a new guide as `DEV`, in English and Spanish, and open a PR.

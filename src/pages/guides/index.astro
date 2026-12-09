@@ -1,0 +1,7 @@
+---
+import GuideList from '../../components/GuideList.astro';
+import { getGuides } from '../../lib/guides';
+import { ui } from '../../i18n';
+const guides = await getGuides('en');
+---
+<GuideList lang="en" title={ui.en.allGuides} guides={guides} altUrl="/es/guias/" />

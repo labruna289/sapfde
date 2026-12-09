@@ -1,0 +1,27 @@
+---
+import { ui, site, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div id="subscribe" class="nl">
+  <h2 class="x">{t.newsletter}</h2>
+  <p class="s">{t.newsletterIntro}</p>
+  {site.newsletterAction ? (
+    <form action={site.newsletterAction} method="post">
+      <label for={`email-${lang}`}>{t.email}</label>
+      <input id={`email-${lang}`} name="email" type="email" required class="field" autocomplete="email" />
+      <button type="submit" class="btn">{t.subscribeButton}</button>
+    </form>
+  ) : (
+    <p class="soon">{t.newsletterSoon}</p>
+  )}
+</div>
+<style>
+  .nl { background: var(--shade); padding: 20px; display: flex; flex-direction: column; gap: 10px; align-self: flex-start; }
+  h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  label { font-size: 13px; font-weight: 700; }
+  .soon { font-family: var(--sans); font-weight: 600; }
+</style>

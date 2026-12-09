@@ -1,0 +1,10 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import { getGuides } from '../../lib/guides';
+export async function getStaticPaths() {
+  const guides = await getGuides('en');
+  return guides.map((guide) => ({ params: { slug: guide.data.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<GuidePage guide={guide} />

@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { ui, routes, topicUrl, site, type Lang } from '../i18n';
+import { TOPICS } from '../content.config';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  // URL of the same page in the other language, if it exists
+  altUrl?: string;
+}
+const { lang, title, description, altUrl } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const otherUrl = altUrl ?? routes[other].home;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} — sapfde`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang={lang} href={canonical} />
+  {altUrl && <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />}
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="sapfde" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="wrap masthead">
+    <div class="top">
+      <div class="brand">
+        <a href={routes[lang].home} class="x logo">sapfde</a>
+        <span class="s tagline">{t.tagline}</span>
+      </div>
+      <div class="actions">
+        <a href={otherUrl} hreflang={other} lang={other} class="u lang">{t.otherLang}</a>
+        <a href={`${routes[lang].home}#subscribe`} class="btn">{t.subscribe}</a>
+      </div>
+    </div>
+    <nav aria-label={t.sections} class="sections">
+      <a href={routes[lang].guide}>{t.allGuides}</a>
+      {TOPICS.map((tp) => <a href={topicUrl(lang, tp)}>{t.topicsShort[tp]}</a>)}
+      <a href={routes[lang].jobs}>{t.jobs}</a>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="wrap inner">
+      <div class="line">
+        <a href={routes[lang].home} class="x logo">sapfde</a>
+        <nav aria-label={t.sections}>
+          <a href={routes[lang].guide}>{t.allGuides}</a>
+          <a href={routes[lang].jobs}>{t.jobs}</a>
+          <a href={routes[lang].verify}>{t.howWeVerify}</a>
+          <a href={site.correctionsUrl}>{t.correctionLink}</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <p>{t.footerNote}</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .masthead { padding-top: 22px; }
+  .top { display: flex; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 16px; }
+  .brand { display: flex; flex-direction: column; gap: 4px; }
+  .logo { font-size: 32px; line-height: 1; font-weight: 850; letter-spacing: -0.02em; }
+  .logo:hover { text-decoration: none; }
+  .tagline { font-size: 14px; color: var(--muted); }
+  .actions { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+  .lang { font-size: 14px; color: var(--muted); }
+  .sections { display: flex; gap: 6px 22px; flex-wrap: wrap; align-items: center; min-height: 48px; padding: 8px 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
+  .site-footer { background: #000; color: #bdbdbd; margin-top: 24px; }
+  .site-footer .inner { padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; font-size: 14px; }
+  .site-footer .line { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; }
+  .site-footer .logo { font-size: 24px; color: #fff; }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .site-footer nav a { color: #fff; }
+  .site-footer p { margin: 0; padding-top: 18px; border-top: 1px solid #333; line-height: 1.6; max-width: 900px; }
+  @media (max-width: 640px) {
+    .masthead { padding-top: 14px; }
+    .logo { font-size: 26px; }
+    .tagline { font-size: 12px; }
+    .actions { margin-left: 0; width: 100%; justify-content: space-between; }
+    .sections { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 0 -24px; padding: 8px 24px; }
+  }
+</style>

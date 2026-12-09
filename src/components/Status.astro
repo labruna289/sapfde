@@ -1,0 +1,8 @@
+---
+import { ui, formatDate, type Lang } from '../i18n';
+interface Props { lang: Lang; status: 'DEV' | 'QAS' | 'PRD'; verified?: Date; short?: boolean }
+const { lang, status, verified, short = false } = Astro.props;
+const t = ui[lang];
+const label = status === 'PRD' && verified ? `${t.status.PRD} ${formatDate(verified, lang, short)}` : t.status[status];
+---
+<span class={`status ${status}`}>{label}</span>

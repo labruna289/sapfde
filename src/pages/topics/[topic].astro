@@ -1,0 +1,12 @@
+---
+import GuideList from '../../components/GuideList.astro';
+import { getGuides } from '../../lib/guides';
+import { TOPICS } from '../../content.config';
+import { ui } from '../../i18n';
+export async function getStaticPaths() {
+  return TOPICS.map((topic) => ({ params: { topic } }));
+}
+const { topic } = Astro.params as { topic: (typeof TOPICS)[number] };
+const guides = (await getGuides('en')).filter((g) => g.data.topic === topic);
+---
+<GuideList lang="en" title={ui.en.topics[topic]} guides={guides} altUrl={`/es/temas/${topic}/`} />
