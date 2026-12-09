@@ -5,7 +5,7 @@ lang: en
 slug: joule-agent-two-weeks
 translationKey: joule-agent-two-weeks
 status: DEV
-author: "[AUTHOR NAME]"
+author: editor
 topic: agents
 readMinutes: 8
 reviewAsk: Needs someone who has taken a Joule agent to production.

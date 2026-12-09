@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Status from './Status.astro';
 import Sponsor from './Sponsor.astro';
-import { ui, guideUrl, pathUrl, formatDate, site } from '../i18n';
+import { ui, guideUrl, pathUrl, topicUrl, formatDate, site } from '../i18n';
+import { author } from '../lib/authors';
+import GuideItem from './GuideItem.astro';
 import { getGuides, inPath, translationUrl, type Guide } from '../lib/guides';
 
 interface Props { guide: Guide }
@@ -11,11 +13,15 @@ const { guide } = Astro.props;
 const d = guide.data;
 const lang = d.lang;
 const t = ui[lang];
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
+const toc = headings.filter((h) => h.depth === 2);
+const by = author(d.author, lang);
 const altUrl = await translationUrl(guide);
 const guides = await getGuides(lang);
 const path = d.path ? inPath(guides, d.path) : [];
 const next = path.find((g) => (g.data.pathOrder ?? 0) > (d.pathOrder ?? 0));
+const position = path.findIndex((g) => g.id === guide.id) + 1;
+const sameTopic = guides.filter((g) => g.data.topic === d.topic && g.id !== guide.id).slice(0, 3);
 const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime());
 const real = (s?: string) => (s && !s.includes('[') ? s : undefined);
 const dates = [d.verified, ...d.history.map((h) => h.date)].filter(Boolean) as Date[];
@@ -37,6 +43,7 @@ const jsonLd = {
 ---
 <Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd}>
   <main class="wrap guide">
+    <div class="side">
     {path.length > 0 && (
       <nav aria-label={t.pathTitles[d.path!]} class="pathnav">
         <a href={pathUrl(lang, d.path!)} class="path-title">{t.pathTitles[d.path!]}</a>
@@ -49,8 +56,16 @@ const jsonLd = {
         </ol>
       </nav>
     )}
+    {toc.length > 2 && (
+      <nav aria-label={t.onThisPage} class="toc">
+        <p>{t.onThisPage}</p>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+    </div>
 
-    <article class="body">
+    <article class="body" data-pagefind-body>
+      <a href={topicUrl(lang, d.topic)} class="tag" data-pagefind-filter={lang === 'es' ? 'Tema' : 'Topic'}>{t.topicsShort[d.topic]}</a>
       <h1 class="x">{d.title}</h1>
       <p class="s dek">{d.description}</p>
       <div class="meta">
@@ -58,9 +73,11 @@ const jsonLd = {
           <Status lang={lang} status={d.status} verified={d.verified} />
           {d.status === 'PRD' && <><br /><span class="muted">{t.checkedAgainst}</span></>}
         </div>
-        <div>{t.writtenBy} {d.author}<br />{d.reviewer ? `${t.reviewedBy.charAt(0).toUpperCase()}${t.reviewedBy.slice(1)} ${d.reviewer}` : t.reviewPending}</div>
+        <div>{t.writtenBy} {by.url ? <a href={by.url} class="u"><strong>{by.name}</strong></a> : <strong>{by.name}</strong>}{by.role && <span class="role">{by.role}</span>}<br />{d.reviewer ? `${t.reviewedBy.charAt(0).toUpperCase()}${t.reviewedBy.slice(1)} ${d.reviewer}` : t.reviewPending}</div>
         <div>{d.readMinutes} {t.minRead}{history.length > 0 && <><br /><a href="#history" class="u">{t.history}</a></>}</div>
       </div>
+
+      {position > 0 && <p class="series"><a href={pathUrl(lang, d.path!)} class="u">{t.guideOf(position, path.length, t.pathTitles[d.path!])}</a></p>}
 
       <div class="prose"><Content /></div>
 
@@ -88,13 +105,47 @@ const jsonLd = {
           <a href={guideUrl(lang, next.data.slug)} class="x">{next.data.title}</a>
         </div>
       )}
+
+      {sameTopic.length > 0 && (
+        <section class="more" data-pagefind-ignore>
+          <h2 class="list-title">{t.moreIn} <a href={topicUrl(lang, d.topic)} class="u">{t.topics[d.topic]}</a></h2>
+          {sameTopic.map((g) => <GuideItem guide={g} lang={lang} dek={false} size="s" />)}
+        </section>
+      )}
     </article>
   </main>
 </Base>
 
+<script is:inline define:vars={{ copy: t.copy, copied: t.copied }}>
+  // Copy button and language label on code blocks
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    const lang = (code?.className.match(/language-(\w+)/) || [])[1];
+    const bar = document.createElement('div');
+    bar.className = 'codebar';
+    if (lang) { const l = document.createElement('span'); l.textContent = lang.toUpperCase(); bar.append(l); }
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = copy;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code ? code.innerText : pre.innerText); b.textContent = copied; setTimeout(() => (b.textContent = copy), 1500); } catch {}
+    });
+    bar.append(b);
+    pre.before(bar);
+  });
+</script>
+
 <style>
   .guide { padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
-  .pathnav { flex: 0 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+  .side { flex: 0 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+  .pathnav { display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+  .toc { font-size: 14px; }
+  .toc p { margin: 0 0 8px; font-weight: 700; }
+  .toc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; border-left: 2px solid var(--rule); }
+  .toc a { display: block; padding-left: 12px; color: var(--muted); line-height: 1.3; }
+  .tag { align-self: flex-start; font-size: 14px; font-weight: 700; color: var(--prd); }
+  .role { margin-left: 8px; padding: 1px 7px; background: var(--shade); font-size: 12px; font-weight: 600; }
+  .series { margin: 0; max-width: 680px; font-size: 14px; font-weight: 600; }
+  .more { max-width: 680px; margin-top: 12px; }
   .path-title { font-weight: 700; }
   .pathnav ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.35; color: var(--muted); }
   .pathnav a { color: var(--muted); }
@@ -113,5 +164,5 @@ const jsonLd = {
   .next { max-width: 680px; border-top: 1px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
   .next p { margin: 0; font-size: 15px; color: var(--muted); }
   .next a { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
-  @media (max-width: 1180px) { .pathnav { order: 2; flex-basis: 100%; } }
+  @media (max-width: 1180px) { .side { order: 2; flex-basis: 100%; } .toc { display: none; } }
 </style>

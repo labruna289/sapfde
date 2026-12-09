@@ -25,6 +25,8 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Margin notes: `<aside class="note"><strong>Term</strong> explanation.</aside>` right before the paragraph that uses the term, so it lines up with it.
 - The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
 - Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Update `checked`.
+- Authors: `src/data/authors.json` (name, role per language, link). Guides refer to an author by key. Never invent an author or a role.
+- Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
 
 ## Money

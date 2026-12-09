@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 const { topic } = Astro.params as { topic: (typeof TOPICS)[number] };
 const guides = (await getGuides('en')).filter((g) => g.data.topic === topic);
 ---
-<GuideList lang="en" title={ui.en.topics[topic]} guides={guides} altUrl={`/es/temas/${topic}/`} />
+<GuideList lang="en" title={ui.en.topics[topic]} intro={ui.en.topicDesc[topic]} guides={guides} altUrl={`/es/temas/${topic}/`} />

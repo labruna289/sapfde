@@ -5,7 +5,7 @@ lang: en
 slug: do-you-need-an-fde
 translationKey: do-you-need-an-fde
 status: DEV
-author: "[AUTHOR NAME]"
+author: editor
 topic: careers
 path: hiring
 pathOrder: 1

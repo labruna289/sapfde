@@ -5,7 +5,7 @@ lang: en
 slug: cap-or-rap
 translationKey: cap-or-rap
 status: DEV
-author: "[AUTHOR NAME]"
+author: editor
 topic: extensions
 path: engineer
 pathOrder: 2

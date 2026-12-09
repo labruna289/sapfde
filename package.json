@@ -5,10 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check:content": "node scripts/check-content.mjs",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -17,6 +17,7 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
+    "pagefind": "^1.6.0",
     "wrangler": "^4.172.1"
   }
 }

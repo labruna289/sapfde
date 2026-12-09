@@ -5,7 +5,7 @@ lang: en
 slug: consultant-to-fde-in-90-days
 translationKey: consultant-to-fde-in-90-days
 status: DEV
-author: "[AUTHOR NAME]"
+author: editor
 topic: careers
 path: consultant
 pathOrder: 2

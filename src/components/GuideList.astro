@@ -1,26 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import Status from './Status.astro';
-import { ui, guideUrl, type Lang } from '../i18n';
+import GuideItem from './GuideItem.astro';
+import { type Lang } from '../i18n';
 import type { Guide } from '../lib/guides';
 interface Props { lang: Lang; title: string; intro?: string; guides: Guide[]; ordered?: boolean; altUrl?: string }
 const { lang, title, intro, guides, ordered = false, altUrl } = Astro.props;
-const t = ui[lang];
-const Tag = ordered ? 'ol' : 'ul';
 ---
 <Base lang={lang} title={title} description={intro ?? title} altUrl={altUrl}>
   <main class="wrap list">
     <h1 class="x">{title}</h1>
     {intro && <p class="s intro">{intro}</p>}
-    <Tag class={ordered ? 'ordered' : ''}>
-      {guides.map((g) => (
-        <li>
-          <a href={guideUrl(lang, g.data.slug)} class="title">{g.data.title}</a>
-          <span class="s muted">{g.data.description}</span>
-          <Status lang={lang} status={g.data.status} verified={g.data.verified} short />
-        </li>
-      ))}
-    </Tag>
+    {ordered ? (
+      <ol>{guides.map((g) => <li><GuideItem guide={g} lang={lang} /></li>)}</ol>
+    ) : (
+      <div>{guides.map((g) => <GuideItem guide={g} lang={lang} />)}</div>
+    )}
     {guides.length === 0 && <p class="s muted">{lang === 'es' ? 'Todavía no hay guías publicadas aquí.' : 'No guides published here yet.'}</p>}
   </main>
 </Base>
@@ -29,12 +23,7 @@ const Tag = ordered ? 'ol' : 'ul';
   .list > * { max-width: 900px; }
   h1 { margin: 0 0 12px; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
   .intro { margin: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--text); }
-  ul, ol { margin: 0; padding: 0; list-style: none; }
-  ol.ordered { list-style: decimal; padding-left: 28px; font-size: 20px; font-weight: 700; }
-  li { padding: 18px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
-  ol.ordered li { display: list-item; }
-  ol.ordered li > * { display: block; margin-top: 6px; }
-  ol.ordered li > .title { margin-top: 0; }
-  .title { font-size: 21px; font-weight: 700; line-height: 1.25; }
-  .muted { font-size: 16px; font-weight: 400; line-height: 1.45; }
+  ol { margin: 0; padding-left: 32px; font-size: 22px; font-weight: 800; }
+  ol li::marker { color: var(--muted); }
+  .muted { font-size: 16px; }
 </style>

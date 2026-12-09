@@ -72,6 +72,7 @@ const isHome = Astro.url.pathname === routes[lang].home;
         <span class="s tagline">{t.tagline}</span>
       </div>
       <div class="actions">
+        <a href={routes[lang].search} class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>{t.search}</a>
         <a href={otherUrl} hreflang={other} lang={other} class="u lang">{t.otherLang}</a>
         <a href={`${routes[lang].home}#subscribe`} class="btn">{t.subscribe}</a>
       </div>
@@ -94,6 +95,7 @@ const isHome = Astro.url.pathname === routes[lang].home;
           <a href={routes[lang].jobs}>{t.jobs}</a>
           <a href={routes[lang].verify}>{t.howWeVerify}</a>
           <a href={site.correctionsUrl}>{t.correctionLink}</a>
+          <a href={routes[lang].write}>{t.write}</a>
           <a href={routes[lang].advertise}>{t.advertise}</a>
           <a href={routes[lang].postRole}>{t.postRole}</a>
           <a href={routes[lang].legal}>{t.legal}</a>
@@ -118,6 +120,8 @@ const isHome = Astro.url.pathname === routes[lang].home;
   .tagline { font-size: 14px; color: var(--muted); }
   .actions { margin-left: auto; display: flex; gap: 20px; align-items: center; }
   .lang { font-size: 14px; color: var(--muted); }
+  .search { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 3px; font-size: 15px; font-weight: 600; }
+  .search:hover { text-decoration: none; border-color: var(--ink); }
   .sections { display: flex; gap: 6px 22px; flex-wrap: wrap; align-items: center; min-height: 48px; padding: 8px 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
   .site-footer { background: #000; color: #bdbdbd; margin-top: 24px; }
   .site-footer .inner { padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; font-size: 14px; }

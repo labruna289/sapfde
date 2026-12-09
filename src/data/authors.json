@@ -1,0 +1,11 @@
+{
+  "_help": "One entry per author. Guides use the key in their 'author' field. Shown in the byline like SAP Community's role labels. Replace 'editor' with real people as they write; add a new key per author.",
+  "editor": {
+    "name": "sapfde",
+    "role": {
+      "en": "Editors",
+      "es": "Redacción"
+    },
+    "url": ""
+  }
+}

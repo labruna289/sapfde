@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, salesMailto, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const c = {
+  en: {
+    title: 'Write a guide',
+    intro: 'sapfde grows with guides from people who do the work. If you have shipped something inside an SAP landscape, there is probably a guide in it.',
+    wantTitle: 'What we are looking for',
+    want: [
+      'Something you have done, not something you have read about: a deployment, a decision, a mistake and its fix.',
+      'Specific enough to act on: the APIs, the steps, the trade-offs, what you would do differently.',
+      'Written for a working consultant or engineer, in English or Spanish.',
+    ],
+    howTitle: 'How it works',
+    how: [
+      'Send us the idea in a few lines: the problem, what you did and who it helps.',
+      'If it fits, you write a first draft. We edit it with you and publish it as DEV, open for comments.',
+      'A second practitioner reviews it (QAS). When it passes, it goes to PRD with both your names on it.',
+      'You are credited with your name, role and a link of your choice.',
+    ],
+    rulesTitle: 'Rules',
+    rules: [
+      'No vendor pitches. You may say where you work; the guide cannot sell it.',
+      'No customer data or anything under NDA. Change names and numbers.',
+      'Your own work. We will not publish text generated without your experience behind it.',
+    ],
+    cta: 'Pitch a guide',
+    subject: 'Guide pitch for sapfde',
+  },
+  es: {
+    title: 'Escribe una guía',
+    intro: 'sapfde crece con guías de gente que hace el trabajo. Si has entregado algo dentro de un landscape SAP, seguramente ahí hay una guía.',
+    wantTitle: 'Qué buscamos',
+    want: [
+      'Algo que hayas hecho, no algo que hayas leído: un despliegue, una decisión, un error y cómo lo arreglaste.',
+      'Lo bastante concreto para aplicarlo: las APIs, los pasos, lo que se gana y se pierde, lo que harías distinto.',
+      'Escrito para un consultor o ingeniero en activo, en español o en inglés.',
+    ],
+    howTitle: 'Cómo funciona',
+    how: [
+      'Cuéntanos la idea en unas líneas: el problema, lo que hiciste y a quién le sirve.',
+      'Si encaja, escribes un primer borrador. Lo editamos contigo y lo publicamos como DEV, abierto a comentarios.',
+      'Otra persona del oficio lo revisa (QAS). Cuando lo supera, pasa a PRD con los nombres de los dos.',
+      'Apareces con tu nombre, tu rol y el enlace que elijas.',
+    ],
+    rulesTitle: 'Reglas',
+    rules: [
+      'Nada de publicidad. Puedes decir dónde trabajas, pero la guía no puede venderlo.',
+      'Ni datos de clientes ni nada bajo NDA. Cambia nombres y cifras.',
+      'Tu propio trabajo. No publicamos textos generados sin tu experiencia detrás.',
+    ],
+    cta: 'Propón una guía',
+    subject: 'Propuesta de guía para sapfde',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.intro} altUrl={routes[other].write}>
+  <main class="wrap write">
+    <h1 class="x">{c.title}</h1>
+    <p class="s intro">{c.intro}</p>
+    <h2 class="sec-title">{c.wantTitle}</h2>
+    <ul class="s">{c.want.map((x) => <li>{x}</li>)}</ul>
+    <h2 class="sec-title">{c.howTitle}</h2>
+    <ol class="s">{c.how.map((x) => <li>{x}</li>)}</ol>
+    <h2 class="sec-title">{c.rulesTitle}</h2>
+    <ul class="s">{c.rules.map((x) => <li>{x}</li>)}</ul>
+    <p><a href={salesMailto(c.subject)} class="btn">{c.cta}</a></p>
+  </main>
+</Base>
+<style>
+  .write { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 18px; }
+  .write > * { max-width: 760px; }
+  h1 { margin: 0; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
+  .intro { margin: 0; font-size: 20px; line-height: 1.55; }
+  .sec-title { margin-top: 16px; }
+  ul, ol { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px; }
+</style>

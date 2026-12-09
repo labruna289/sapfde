@@ -5,7 +5,7 @@ lang: en
 slug: what-an-sap-fde-does
 translationKey: what-an-sap-fde-does
 status: QAS
-author: "[AUTHOR NAME]"
+author: editor
 topic: careers
 path: consultant
 pathOrder: 1

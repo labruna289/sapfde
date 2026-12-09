@@ -5,7 +5,7 @@ lang: en
 slug: clean-core-deployment-constraint
 translationKey: clean-core-deployment-constraint
 status: DEV
-author: "[AUTHOR NAME]"
+author: editor
 topic: clean-core
 readMinutes: 7
 reviewAsk: Needs an architect who has run a clean core assessment.

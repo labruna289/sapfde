@@ -5,7 +5,7 @@ lang: es
 slug: sap-para-ingenieros-de-software
 translationKey: sap-for-software-engineers
 status: DEV
-author: "[NOMBRE DEL AUTOR]"
+author: editor
 topic: integration
 path: engineer
 pathOrder: 1

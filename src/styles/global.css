@@ -97,3 +97,9 @@ img { max-width: 100%; height: auto; }
   .landscape > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .landscape > div:last-child { border-bottom: 0; }
 }
+
+/* Code block toolbar (added by the guide page script) */
+.prose .codebar { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2em; padding: 6px 8px 6px 22px; background: #e6e6e3; font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); }
+.prose .codebar + pre { margin-top: 0; }
+.prose .codebar button { margin-left: auto; height: 32px; padding: 0 12px; border: 1px solid #8a8a8a; border-radius: 3px; background: #fff; font: 600 13px var(--sans); color: var(--ink); cursor: pointer; }
+.prose h2 { scroll-margin-top: 24px; }

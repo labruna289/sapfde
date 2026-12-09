@@ -5,7 +5,7 @@ lang: es
 slug: clean-core-restriccion-de-despliegue
 translationKey: clean-core-deployment-constraint
 status: DEV
-author: "[NOMBRE DEL AUTOR]"
+author: editor
 topic: clean-core
 readMinutes: 7
 reviewAsk: Busca a un arquitecto que haya hecho una evaluación clean core.

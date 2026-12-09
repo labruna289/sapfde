@@ -1,0 +1,31 @@
+---
+// One guide in a list: topic tag above the title, then date, reading time and status.
+// Pattern taken from SAP PRESS and Discovering ABAP listings.
+import { ui, guideUrl, topicUrl, formatDate, type Lang } from '../i18n';
+import { lastChange, type Guide } from '../lib/guides';
+import Status from './Status.astro';
+interface Props { guide: Guide; lang: Lang; dek?: boolean; size?: 'm' | 's' }
+const { guide: g, lang, dek = true, size = 'm' } = Astro.props;
+const t = ui[lang];
+const changed = lastChange(g);
+---
+<article class={`gi ${size}`}>
+  <a href={topicUrl(lang, g.data.topic)} class="tag">{t.topicsShort[g.data.topic]}</a>
+  <a href={guideUrl(lang, g.data.slug)} class="title">{g.data.title}</a>
+  {dek && <p class="s dek">{g.data.description}</p>}
+  <p class="meta">
+    {changed > 0 && <span>{t.updated} {formatDate(new Date(changed), lang, true)}</span>}
+    <span>{g.data.readMinutes} min</span>
+    <Status lang={lang} status={g.data.status} verified={g.data.verified} short />
+  </p>
+</article>
+<style>
+  .gi { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-top: 1px solid var(--rule-soft); }
+  .tag { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--prd); }
+  .title { font-size: 21px; line-height: 1.25; font-weight: 700; }
+  .s.title { font-size: 17px; }
+  .gi.s .title { font-size: 17px; line-height: 1.3; }
+  .dek { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .meta { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 13px; color: var(--muted); }
+  .meta :global(.status) { font-size: 12px; }
+</style>
