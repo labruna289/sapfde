@@ -1,5 +1,5 @@
 # Builds the site and deploys it to Cloudflare Workers on every push to main.
-# Needs one repository secret: CLOUDFLARE_API_TOKEN (Settings → Secrets and variables → Actions).
+# Needs one repository secret: SAPFDEAPITOKEN (a Cloudflare API token) (Settings → Secrets and variables → Actions).
 name: Deploy
 
 on:
@@ -27,5 +27,5 @@ jobs:
       - run: npm run build
       - run: npx wrangler deploy
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SAPFDEAPITOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 2b21850407871fb061764b5b80be14b7
