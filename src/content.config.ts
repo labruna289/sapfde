@@ -2,7 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const TOPICS = ['agents', 'data', 'extensions', 'integration', 'clean-core', 'careers'] as const;
+// Topic keys are part of URLs (/topics/<key>/). Add new ones at the end; never rename.
+export const TOPICS = ['agents', 'data', 'extensions', 'integration', 'clean-core', 'abap-cloud', 'careers'] as const;
+export const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 export const PATHS = ['consultant', 'engineer', 'hiring'] as const;
 export const STATUSES = ['DEV', 'QAS', 'PRD'] as const;
 
@@ -25,6 +27,15 @@ const guides = defineCollection({
     path: z.enum(PATHS).optional(),
     pathOrder: z.number().optional(),
     readMinutes: z.number(),
+    level: z.enum(LEVELS).optional(),
+    // Short lists shown in the guide header. Leave out when you have nothing real to say.
+    prerequisites: z.array(z.string()).default([]),
+    technologies: z.array(z.string()).default([]),
+    objectives: z.array(z.string()).default([]),
+    // Official documentation the guide relies on. Only pages you have actually checked.
+    references: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+    // SAP releases the guide was checked against (shown for PRD guides).
+    sapVersions: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     leadDiagram: z.boolean().default(false),
     // Shown in "In review this week" for DEV and QAS guides.

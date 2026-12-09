@@ -1,29 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import GuideItem from './GuideItem.astro';
-import { type Lang } from '../i18n';
+import Icon from './Icon.astro';
+import { ui, routes, topicUrl, type Lang } from '../i18n';
+import { liveTopics } from '../lib/topics';
 import type { Guide } from '../lib/guides';
-interface Props { lang: Lang; title: string; intro?: string; guides: Guide[]; ordered?: boolean; altUrl?: string }
-const { lang, title, intro, guides, ordered = false, altUrl } = Astro.props;
+
+interface Props { lang: Lang; title: string; intro?: string; guides: Guide[]; ordered?: boolean; altUrl?: string; current?: string }
+const { lang, title, intro, guides, ordered = false, altUrl, current } = Astro.props;
+const t = ui[lang];
+const topics = await liveTopics(lang);
+const isCatalog = !ordered;
 ---
-<Base lang={lang} title={title} description={intro ?? title} altUrl={altUrl}>
-  <main class="wrap list">
-    <h1 class="x">{title}</h1>
-    {intro && <p class="s intro">{intro}</p>}
-    {ordered ? (
-      <ol>{guides.map((g) => <li><GuideItem guide={g} lang={lang} /></li>)}</ol>
-    ) : (
-      <div>{guides.map((g) => <GuideItem guide={g} lang={lang} />)}</div>
+<Base lang={lang} title={title} description={intro ?? t.tagline} altUrl={altUrl} noindex={guides.length === 0} section="guides">
+  <div class="wrap">
+    <header class="page-head">
+      <nav aria-label="Breadcrumb" class="crumb"><a href={routes[lang].guide}>{t.nav.guides}</a></nav>
+      <h1 class="h1">{title}</h1>
+      {intro && <p class="lead">{intro}</p>}
+    </header>
+    {isCatalog && topics.length > 0 && (
+      <nav class="filters" aria-label={t.home.techTitle}>
+        <a href={routes[lang].guide} class="pill" aria-current={!current ? 'page' : undefined}>{t.nav.allGuides}</a>
+        {topics.map(({ topic, count }) => (
+          <a href={topicUrl(lang, topic)} class="pill" aria-current={current === topic ? 'page' : undefined}>{t.topics[topic]} <span class="n">{count}</span></a>
+        ))}
+      </nav>
     )}
-    {guides.length === 0 && <p class="s muted">{lang === 'es' ? 'Todavía no hay guías publicadas aquí.' : 'No guides published here yet.'}</p>}
-  </main>
+    {guides.length > 0 ? (
+      <ol class:list={['list', { ordered }]}>
+        {guides.map((g, i) => (
+          <li>{ordered && <span class="num" aria-hidden="true">{i + 1}</span>}<GuideItem guide={g} lang={lang} headingLevel={2} /></li>
+        ))}
+      </ol>
+    ) : (
+      <div class="empty">
+        <Icon name="book-open" size={24} />
+        <p><strong>{lang === 'es' ? 'Aún no hay guías aquí.' : 'No guides here yet.'}</strong></p>
+        <p class="muted">{lang === 'es' ? '¿Lo conoces bien? Propón una guía sobre este tema.' : 'Know this area well? Pitch a guide on it.'}</p>
+        <a href={routes[lang].write} class="btn btn-secondary btn-sm">{t.footer.write}</a>
+      </div>
+    )}
+  </div>
 </Base>
 <style>
-  .list { padding-top: 40px; padding-bottom: 72px; }
-  .list > * { max-width: 900px; }
-  h1 { margin: 0 0 12px; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
-  .intro { margin: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--text); }
-  ol { margin: 0; padding-left: 32px; font-size: 22px; font-weight: 800; }
-  ol li::marker { color: var(--muted); }
-  .muted { font-size: 16px; }
+  .crumb a { font-size: 13.5px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: var(--s3); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; font-weight: 550; color: var(--text-2); }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill[aria-current] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .n { font-size: 12px; opacity: 0.7; }
+  .list { list-style: none; margin: 0 0 var(--s8); padding: 0; max-width: 820px; border-bottom: 1px solid var(--border); }
+  .list.ordered li { display: grid; grid-template-columns: 40px 1fr; align-items: start; border-top: 1px solid var(--border); }
+  .list.ordered li :global(.row) { border-top: 0; }
+  .num { padding-top: var(--s3); font: 650 22px var(--font-head); color: var(--primary); }
+  .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: var(--s8); padding: var(--s4); max-width: 820px; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
+  .empty strong { color: var(--text); }
 </style>

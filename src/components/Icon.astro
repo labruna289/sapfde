@@ -1,0 +1,114 @@
+---
+// Lucide icons (lucide-static, ISC licence), inlined at build time.
+
+import Search from 'lucide-static/icons/search.svg?raw';
+import Sun from 'lucide-static/icons/sun.svg?raw';
+import Moon from 'lucide-static/icons/moon.svg?raw';
+import Monitor from 'lucide-static/icons/monitor.svg?raw';
+import Menu from 'lucide-static/icons/menu.svg?raw';
+import X from 'lucide-static/icons/x.svg?raw';
+import ChevronDown from 'lucide-static/icons/chevron-down.svg?raw';
+import ChevronRight from 'lucide-static/icons/chevron-right.svg?raw';
+import ArrowRight from 'lucide-static/icons/arrow-right.svg?raw';
+import ExternalLink from 'lucide-static/icons/external-link.svg?raw';
+import Copy from 'lucide-static/icons/copy.svg?raw';
+import Check from 'lucide-static/icons/check.svg?raw';
+import Bookmark from 'lucide-static/icons/bookmark.svg?raw';
+import BookmarkCheck from 'lucide-static/icons/bookmark-check.svg?raw';
+import FlaskConical from 'lucide-static/icons/flask-conical.svg?raw';
+import ScanSearch from 'lucide-static/icons/scan-search.svg?raw';
+import ShieldCheck from 'lucide-static/icons/shield-check.svg?raw';
+import Sparkles from 'lucide-static/icons/sparkles.svg?raw';
+import Database from 'lucide-static/icons/database.svg?raw';
+import Blocks from 'lucide-static/icons/blocks.svg?raw';
+import Cable from 'lucide-static/icons/cable.svg?raw';
+import Shield from 'lucide-static/icons/shield.svg?raw';
+import CodeXml from 'lucide-static/icons/code-xml.svg?raw';
+import Briefcase from 'lucide-static/icons/briefcase.svg?raw';
+import Map from 'lucide-static/icons/map.svg?raw';
+import Rss from 'lucide-static/icons/rss.svg?raw';
+import Mail from 'lucide-static/icons/mail.svg?raw';
+import Info from 'lucide-static/icons/info.svg?raw';
+import TriangleAlert from 'lucide-static/icons/triangle-alert.svg?raw';
+import Lightbulb from 'lucide-static/icons/lightbulb.svg?raw';
+import GitBranch from 'lucide-static/icons/git-branch.svg?raw';
+import Clock from 'lucide-static/icons/clock.svg?raw';
+import Gauge from 'lucide-static/icons/gauge.svg?raw';
+import Calendar from 'lucide-static/icons/calendar.svg?raw';
+import UserRound from 'lucide-static/icons/user-round.svg?raw';
+import List from 'lucide-static/icons/list.svg?raw';
+import Filter from 'lucide-static/icons/filter.svg?raw';
+import Route from 'lucide-static/icons/route.svg?raw';
+import Layers from 'lucide-static/icons/layers.svg?raw';
+import CircleCheck from 'lucide-static/icons/circle-check.svg?raw';
+import Circle from 'lucide-static/icons/circle.svg?raw';
+import BookOpen from 'lucide-static/icons/book-open.svg?raw';
+import Users from 'lucide-static/icons/users.svg?raw';
+import Building2 from 'lucide-static/icons/building-2.svg?raw';
+import MapPin from 'lucide-static/icons/map-pin.svg?raw';
+import MessageSquare from 'lucide-static/icons/message-square.svg?raw';
+import ThumbsUp from 'lucide-static/icons/thumbs-up.svg?raw';
+import ThumbsDown from 'lucide-static/icons/thumbs-down.svg?raw';
+
+const icons: Record<string, string> = {
+  'search': Search,
+  'sun': Sun,
+  'moon': Moon,
+  'monitor': Monitor,
+  'menu': Menu,
+  'x': X,
+  'chevron-down': ChevronDown,
+  'chevron-right': ChevronRight,
+  'arrow-right': ArrowRight,
+  'external-link': ExternalLink,
+  'copy': Copy,
+  'check': Check,
+  'bookmark': Bookmark,
+  'bookmark-check': BookmarkCheck,
+  'flask-conical': FlaskConical,
+  'scan-search': ScanSearch,
+  'shield-check': ShieldCheck,
+  'sparkles': Sparkles,
+  'database': Database,
+  'blocks': Blocks,
+  'cable': Cable,
+  'shield': Shield,
+  'code-xml': CodeXml,
+  'briefcase': Briefcase,
+  'map': Map,
+  'rss': Rss,
+  'mail': Mail,
+  'info': Info,
+  'triangle-alert': TriangleAlert,
+  'lightbulb': Lightbulb,
+  'git-branch': GitBranch,
+  'clock': Clock,
+  'gauge': Gauge,
+  'calendar': Calendar,
+  'user-round': UserRound,
+  'list': List,
+  'filter': Filter,
+  'route': Route,
+  'layers': Layers,
+  'circle-check': CircleCheck,
+  'circle': Circle,
+  'book-open': BookOpen,
+  'users': Users,
+  'building-2': Building2,
+  'map-pin': MapPin,
+  'message-square': MessageSquare,
+  'thumbs-up': ThumbsUp,
+  'thumbs-down': ThumbsDown,
+};
+
+interface Props { name: keyof typeof icons | string; size?: number; label?: string; class?: string }
+const { name, size = 18, label, class: cls = '' } = Astro.props;
+const raw = icons[name];
+if (!raw) throw new Error(`Unknown icon: ${name}`);
+const svg = raw
+  .replace(/<!--.*?-->/s, '')
+  // strip size and class from the <svg> tag only (shapes inside keep their width/height)
+  .replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(width|height|class)="[^"]*"/g, ''))
+  .replace('<svg', `<svg width="${size}" height="${size}" class="icon ${cls}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'}`);
+---
+<Fragment set:html={svg} />

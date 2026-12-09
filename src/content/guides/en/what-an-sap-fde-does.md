@@ -13,6 +13,18 @@ readMinutes: 8
 featured: true
 leadDiagram: true
 reviewAsk: Needs an SAP FDE or delivery lead to check the role description.
+level: beginner
+technologies:
+  - "SAP BTP"
+  - "CAP"
+  - "S/4HANA APIs"
+objectives:
+  - "Tell the FDE role apart from consultants and architects"
+  - "Recognise the three kinds of FDE roles"
+  - "Know what a first month of work looks like"
+references:
+  - { title: "CAP documentation (capire)", url: "https://cap.cloud.sap/docs/" }
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
     status: QAS
@@ -65,7 +77,7 @@ service InvoiceService {
 
 Most of the first month is not this code. It is getting API access, a sandbox client and the right authorisations. Ask for all three on day one.
 
-> **Field note.** Book the Basis team's time in week one. They own the authorisations, and their calendar fills first.
+<aside class="callout best"><p><strong>Field note.</strong> Book the Basis team's time in week one. They own the authorisations, and their calendar fills first.</p></aside>
 
 ## Is it for you?
 

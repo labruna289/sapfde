@@ -32,12 +32,7 @@ Desde ahí, cada cambio que entre en `main` se publica solo, y cada pull request
 
 ### 4. Ajustes que tienes que rellenar
 
-En `src/i18n.ts`, al final:
-
-- `newsletterAction`: la URL del formulario de tu proveedor de newsletter (Buttondown, Beehiiv…). Mientras esté vacía, el sitio dice "La newsletter empieza pronto".
-- `correctionsUrl`: adónde van las correcciones (tu correo o la página de issues de GitHub).
-
-En las guías: los `[NOMBRE DEL AUTOR]` y `[AUTHOR NAME]`.
+Todo lo que falta (newsletter, correo comercial, datos legales, precios, Stripe, analítica, cifras de audiencia) está explicado en [OWNER-CHECKLIST.md](OWNER-CHECKLIST.md). Lo que esté vacío se oculta en la web; nunca se muestra un dato inventado.
 
 ## Monetización
 
@@ -54,19 +49,7 @@ Páginas: `/advertise/` y `/es/anunciate/` (para patrocinadores), `/post-a-role/
 
 ### Para activarlo
 
-1. **Precios** en `src/i18n.ts` → `site.prices`. Ahora pone `[PRICE]`.
-2. **Correo comercial** en `site.salesEmail`.
-3. **Stripe**: crea dos Payment Links (oferta estándar y destacada) en dashboard.stripe.com y pega las URLs en `site.checkout`. Añade en Stripe un campo personalizado "Link to the posting" para no tener que pedirlo después. Mientras estén vacías, los botones abren un correo.
-4. **Analítica**: activa Cloudflare Web Analytics y pega el token en `site.analyticsToken`. Sin cookies, así que no necesitas banner. Es lo que te dará las cifras de audiencia para `/advertise/` (ahora con `[SUSCRIPTORES]`, etc.).
-5. **Aviso legal**: rellena `/legal/` y `/es/aviso-legal/` (en `src/components/MoneyPages.astro`). Si cobras, en España y Alemania necesitas identificarte como titular. Consúltalo con un asesor; esto es una plantilla, no asesoramiento legal.
-
-### Cuando entra un cliente
-
-- **Patrocinador**: el agente lo añade a `src/data/sponsors.json` con fechas de inicio y fin.
-- **Oferta de pago**: el agente la añade a `src/data/jobs.json` con `"source": "paid"`, `expires` y `featured` si procede.
-- Cuando terminan, desaparecen solas en el siguiente build, y `npm run check:content` avisa de las que caducan en 7 días.
-
-Mientras no haya patrocinador, el espacio muestra un anuncio propio: "Reach the engineers who build on SAP".
+Las páginas comerciales están cerradas (`noindex`, fuera del sitemap) hasta que rellenes `site.salesEmail`. Precios, Stripe y cifras: ver [OWNER-CHECKLIST.md](OWNER-CHECKLIST.md).
 
 ## Cómo se trabaja con el agente
 

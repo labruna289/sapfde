@@ -13,6 +13,18 @@ readMinutes: 8
 featured: true
 leadDiagram: true
 reviewAsk: Busca a un FDE de SAP o un responsable de delivery que revise la descripción del puesto.
+level: beginner
+technologies:
+  - "SAP BTP"
+  - "CAP"
+  - "APIs de S/4HANA"
+objectives:
+  - "Distinguir el puesto FDE del de consultor y arquitecto"
+  - "Reconocer los tres tipos de puesto FDE"
+  - "Saber cómo es un primer mes de trabajo"
+references:
+  - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
     status: QAS
@@ -65,7 +77,7 @@ service InvoiceService {
 
 La mayor parte del primer mes no es este código. Es conseguir acceso a las APIs, un mandante de sandbox y las autorizaciones correctas. Pide las tres cosas el primer día.
 
-> **Nota de campo.** Reserva tiempo del equipo de Basis la primera semana. Ellos gestionan las autorizaciones y su agenda es la primera que se llena.
+<aside class="callout best"><p><strong>Nota de campo.</strong> Reserva tiempo del equipo de Basis la primera semana. Ellos gestionan las autorizaciones y su agenda es la primera que se llena.</p></aside>
 
 ## ¿Es para ti?
 

@@ -9,6 +9,21 @@ author: editor
 topic: agents
 readMinutes: 8
 reviewAsk: Busca a alguien que haya llevado un agente Joule a producción.
+level: intermediate
+technologies:
+  - "Joule Studio"
+  - "SAP Build"
+  - "APIs de S/4HANA"
+prerequisites:
+  - "El cliente tiene SAP BTP y acceso a Joule Studio"
+  - "Un problema de negocio acotado"
+objectives:
+  - "Planificar un primer agente en dos semanas"
+  - "Construir un conjunto de evaluación con preguntas reales"
+  - "Evitar los tres bloqueos habituales antes de producción"
+references:
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "Tutoriales de SAP Developers", url: "https://developers.sap.com/tutorial-navigator.html" }
 history:
   - date: 2026-12-09
     status: DEV
@@ -23,7 +38,7 @@ Dos semanas dan para un primer agente que haga bien una cosa útil. No dan para 
 
 Joule Studio te permite describir el objetivo del agente en lenguaje natural, elegir el modelo con el que razona, darle herramientas y anclarlo a los datos y documentos del cliente y al grafo de conocimiento de SAP sobre objetos de negocio. Entre las herramientas puede haber APIs de SAP y servidores MCP. Los propios tutoriales de SAP mantienen un paso de aprobación humana antes de que el agente escriba nada en S/4HANA. Haz lo mismo.
 
-Los nombres de producto, las funciones y las licencias cambian a menudo en este terreno. Revisa la documentación actual de Joule Studio en help.sap.com antes de prometerle nada al cliente.
+<aside class="callout warning"><p>Los nombres de producto, las funciones y las licencias cambian a menudo en este terreno. Revisa la documentación actual de Joule Studio en help.sap.com antes de prometerle nada al cliente.</p></aside>
 
 ## Antes del primer día
 

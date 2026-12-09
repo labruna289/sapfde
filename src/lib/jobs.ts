@@ -1,6 +1,22 @@
 import data from '../data/jobs.json';
 
-export type Job = (typeof data.jobs)[number] & { expires?: string };
+export interface Job {
+  id: string;
+  role: string;
+  company: string;
+  location: { en: string; es: string };
+  country: string | null;
+  technologies: string[];
+  workMode: 'remote' | 'hybrid' | 'onsite' | null;
+  contract: 'permanent' | 'freelance' | null;
+  seniority: string | null;
+  salary: { min: number; max?: number; currency: string; period: string } | null;
+  posted: string | null;
+  url: string;
+  source: 'curated' | 'paid';
+  featured: boolean;
+  expires?: string;
+}
 
 /** Live jobs: paid roles drop off after their expiry date. Featured first. */
 export function liveJobs(): Job[] {

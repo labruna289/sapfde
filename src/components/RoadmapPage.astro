@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { ui, routes, guideUrl, roadmapUrl, type Lang } from '../i18n';
+import { totalWeeks, type Roadmap } from '../data/roadmaps';
+import { getGuides } from '../lib/guides';
+interface Props { lang: Lang; roadmap: Roadmap }
+const { lang, roadmap: r } = Astro.props;
+const t = ui[lang];
+const rt = t.roadmaps;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const guides = await getGuides(lang);
+const byKey = (k: string) => guides.find((g) => g.data.translationKey === k);
+const titleOf = (id: string) => r.modules.find((m) => m.id === id)?.title[lang] ?? id;
+const weeks = (n: number) => (lang === 'es' ? (n === 1 ? '1 semana' : `${n} semanas`) : n === 1 ? '1 week' : `${n} weeks`);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: rt.title, item: new URL(routes[lang].roadmaps, Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: r.title[lang], item: url },
+  ],
+};
+---
+<Base lang={lang} title={r.title[lang]} description={r.summary[lang]} altUrl={roadmapUrl(other, r.slug[other])} jsonLd={jsonLd} section="roadmaps">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumb"><a href={routes[lang].roadmaps}>{rt.title}</a></nav>
+    <div class="layout">
+      <div class="main">
+        <header class="head">
+          <h1 class="h1">{r.title[lang]}</h1>
+          <p class="lead">{r.summary[lang]}</p>
+          <dl class="facts">
+            <div><dt><Icon name="user-round" size={15} /><span class="visually-hidden">{lang === 'es' ? 'Para' : 'For'}</span></dt><dd>{r.audience[lang]}</dd></div>
+            <div><dt>{rt.duration}</dt><dd>~{weeks(totalWeeks(r))}</dd></div>
+            <div><dt>{rt.difficulty}</dt><dd>{t.level[r.difficulty]}</dd></div>
+          </dl>
+        </header>
+
+        <ol class="steps" data-roadmap={r.slug.en}>
+          {r.modules.map((m, i) => (
+            <li class="step" id={m.id} data-step={m.id}>
+              <div class="rail" aria-hidden="true"><span class="node"><span class="n">{i + 1}</span><Icon name="check" size={16} class="tick" /></span></div>
+              <div class="body">
+                <div class="s-head">
+                  <h2 class="h3">{m.title[lang]}</h2>
+                  <label class="done"><input type="checkbox" data-done={m.id} /><span>{rt.done}</span></label>
+                </div>
+                <p class="s-sum">{m.summary[lang]}</p>
+                <p class="s-meta">
+                  <span><Icon name="clock" size={14} />{weeks(m.weeks)}</span>
+                  {m.after.length > 0 && <span><Icon name="git-branch" size={14} />{rt.requires}: {m.after.map((a, k) => <>{k > 0 && ', '}<a href={`#${a}`}>{titleOf(a)}</a></>)}</span>}
+                </p>
+                <p class="skills" aria-label={rt.skills}>{m.skills[lang].map((s) => <span class="chip">{s}</span>)}</p>
+                {m.guides.map(byKey).filter(Boolean).length > 0 && (
+                  <div class="reads">
+                    <span class="r-label">{rt.read}</span>
+                    {m.guides.map(byKey).filter(Boolean).map((g) => <a href={guideUrl(lang, g!.data.slug)} class="read"><Icon name="book-open" size={15} />{g!.data.title}</a>)}
+                  </div>
+                )}
+                {m.project && <div class="project"><span class="r-label">{rt.project}</span><p>{m.project[lang]}</p></div>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="muted small est">{rt.estimate}</p>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <p class="p-title">{rt.progress}</p>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={r.modules.length} aria-valuenow="0" aria-label={rt.progress} data-bar><span data-fill></span></div>
+          <p class="p-text" data-ptext>{rt.complete(0, r.modules.length)}</p>
+          <button type="button" class="btn btn-ghost btn-sm" data-reset>{rt.reset}</button>
+          <p class="muted small">{lang === 'es' ? 'Se guarda solo en este navegador.' : 'Saved only in this browser.'}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+<script is:inline define:vars={{ es: lang === 'es', total: r.modules.length }}>
+  (function () {
+    var root = document.querySelector('[data-roadmap]');
+    var KEY = 'sapfde:roadmap:' + root.dataset.roadmap;
+    var done = [];
+    try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    var boxes = document.querySelectorAll('[data-done]');
+    function sync() {
+      boxes.forEach(function (b) { var on = done.indexOf(b.dataset.done) > -1; b.checked = on; b.closest('[data-step]').classList.toggle('is-done', on); });
+      var n = done.length;
+      document.querySelector('[data-fill]').style.width = (n / total * 100) + '%';
+      document.querySelector('[data-bar]').setAttribute('aria-valuenow', String(n));
+      document.querySelector('[data-ptext]').textContent = es ? n + ' de ' + total + ' hechos' : n + ' of ' + total + ' done';
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var id = b.dataset.done, i = done.indexOf(id);
+        if (b.checked && i < 0) done.push(id); if (!b.checked && i > -1) done.splice(i, 1);
+        save(); sync();
+      });
+    });
+    document.querySelector('[data-reset]').addEventListener('click', function () { done = []; save(); sync(); });
+    sync();
+  })();
+</script>
+<style>
+  .crumb { padding-top: var(--s4); }
+  .crumb a { font-size: 13.5px; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: minmax(0, 780px) 260px; justify-content: space-between; gap: var(--s6); padding-bottom: var(--s8); }
+  .head { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s2) 0 var(--s5); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; font-size: 14px; }
+  .facts div { display: flex; align-items: center; gap: 6px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s2); }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::after { content: ''; position: absolute; top: 40px; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--border); }
+  .step:last-child .rail::after { display: none; }
+  .node { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--primary); border-radius: 50%; background: var(--bg); font: 650 14px var(--font-head); color: var(--primary); }
+  .node :global(.tick) { display: none; }
+  .is-done .node { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .is-done .node .n { display: none; }
+  .is-done .node :global(.tick) { display: block; }
+  .is-done .rail::after { background: var(--accent); }
+  .body { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 var(--s5); min-width: 0; }
+  .s-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
+  .done { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .done input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .is-done .done { border-color: var(--accent); }
+  .s-sum { color: var(--text-2); }
+  .s-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13.5px; color: var(--muted); }
+  .s-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .s-meta a { color: var(--link); }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .reads, .project { display: flex; flex-direction: column; gap: 6px; padding: 12px var(--s2); border-radius: var(--radius); background: var(--surface); }
+  .r-label { font-size: 12.5px; font-weight: 650; color: var(--muted); }
+  .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); }
+  .project p { font-size: 14.5px; color: var(--text-2); }
+  .est { margin-top: var(--s2); }
+  .side .card { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 10px; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); }
+  .p-title { font-weight: 650; }
+  .bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 200ms var(--ease); }
+  .p-text { font-size: 14px; color: var(--text-2); }
+  .side .btn { align-self: flex-start; padding: 0 8px; }
+  @media (max-width: 1000px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { order: -1; }
+    .side .card { position: static; }
+  }
+  @media (max-width: 520px) { .step { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; } .node { width: 30px; height: 30px; } .s-head { flex-direction: column; gap: 8px; } }
+</style>

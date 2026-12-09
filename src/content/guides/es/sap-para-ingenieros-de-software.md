@@ -11,6 +11,19 @@ path: engineer
 pathOrder: 1
 readMinutes: 8
 reviewAsk: Busca a un arquitecto SAP que compruebe que los términos están bien explicados.
+level: beginner
+technologies:
+  - "S/4HANA"
+  - "OData"
+  - "SAP BTP"
+prerequisites:
+  - "Experiencia construyendo servicios web"
+objectives:
+  - "Entender objetos de negocio, mandantes y landscapes"
+  - "Saber cómo llegan los cambios a producción"
+  - "Planificar tu primera semana en un proyecto SAP"
+references:
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
     status: DEV

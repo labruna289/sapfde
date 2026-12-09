@@ -3,32 +3,41 @@ import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
 interface Props { lang: Lang; altUrl: string }
 const { lang, altUrl } = Astro.props;
-const t = ui[lang];
+const t = ui[lang].search;
+const filterLabel = lang === 'es' ? 'Tema' : 'Topic';
 ---
-<Base lang={lang} title={t.searchTitle} description={t.searchTitle} altUrl={altUrl}>
-  <main class="wrap searchpage">
-    <h1 class="x">{t.searchTitle}</h1>
+<Base lang={lang} title={t.title} description={t.title} altUrl={altUrl} noindex>
+  <div class="wrap searchpage">
+    <header class="page-head"><h1 class="h1">{t.title}</h1></header>
     <div id="search"></div>
-  </main>
+    <noscript><p class="muted">{lang === 'es' ? 'La búsqueda necesita JavaScript.' : 'Search needs JavaScript.'}</p></noscript>
+  </div>
 </Base>
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
 <script is:inline src="/pagefind/pagefind-ui.js"></script>
-<script is:inline define:vars={{ placeholder: t.searchPlaceholder }}>
-  window.addEventListener('DOMContentLoaded', () => {
+<script is:inline define:vars={{ placeholder: t.pagePlaceholder, filterLabel, lang }}>
+  window.addEventListener('DOMContentLoaded', function () {
+    var es = lang === 'es';
     // Pagefind picks the index for this page's language (the html lang attribute).
-    new PagefindUI({ element: '#search', showImages: false, showSubResults: true, resetStyles: false, translations: { placeholder } });
-    const q = new URLSearchParams(location.search).get('q');
-    if (q) setTimeout(() => { const i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }, 50);
+    new PagefindUI({
+      element: '#search', showImages: false, showSubResults: true, resetStyles: false,
+      translations: es ? { placeholder: placeholder, zero_results: 'No hay resultados para [SEARCH_TERM]', many_results: '[COUNT] resultados para [SEARCH_TERM]', one_result: '1 resultado para [SEARCH_TERM]', load_more: 'Cargar más resultados', filters_label: 'Filtros', clear_search: 'Borrar' } : { placeholder: placeholder },
+    });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) setTimeout(function () { var i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }, 60);
   });
 </script>
 <style>
-  .searchpage { padding-top: 40px; padding-bottom: 72px; }
-  .searchpage > * { max-width: 900px; }
-  h1 { margin: 0 0 24px; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
+  .searchpage { padding-bottom: var(--s8); }
+  .searchpage #search { max-width: 900px; }
   .searchpage :global(.pagefind-ui) {
-    --pagefind-ui-font: var(--sans); --pagefind-ui-primary: #000; --pagefind-ui-text: #000;
-    --pagefind-ui-border: #8a8a8a; --pagefind-ui-border-radius: 3px; --pagefind-ui-border-width: 2px; --pagefind-ui-tag: var(--shade);
+    --pagefind-ui-font: var(--font-body); --pagefind-ui-primary: var(--primary); --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--border-strong); --pagefind-ui-tag: var(--surface);
+    --pagefind-ui-border-radius: 8px; --pagefind-ui-border-width: 1px; --pagefind-ui-scale: 0.9;
   }
-  .searchpage :global(.pagefind-ui__result-link) { color: #000; font-weight: 700; }
-  .searchpage :global(mark) { background: var(--qas-bg); color: inherit; }
+  .searchpage :global(.pagefind-ui__result-link) { color: var(--text); font-weight: 620; }
+  .searchpage :global(.pagefind-ui__result-link:hover) { color: var(--link); }
+  .searchpage :global(.pagefind-ui__result-excerpt) { color: var(--text-2); }
+  .searchpage :global(mark) { background: color-mix(in srgb, var(--primary) 18%, transparent); color: inherit; border-radius: 2px; }
+  .searchpage :global(.pagefind-ui__search-input) { font-weight: 450; }
 </style>

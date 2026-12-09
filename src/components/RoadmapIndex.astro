@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { ui, routes, roadmapUrl, type Lang } from '../i18n';
+import { roadmaps, totalWeeks } from '../data/roadmaps';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const weeks = lang === 'es' ? 'semanas' : 'weeks';
+---
+<Base lang={lang} title={t.roadmaps.title} description={t.roadmaps.intro} altUrl={routes[other].roadmaps} section="roadmaps">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="h1">{t.roadmaps.title}</h1>
+      <p class="lead">{t.roadmaps.intro}</p>
+    </header>
+    <ul class="rms">
+      {roadmaps.map((r) => (
+        <li>
+          <a href={roadmapUrl(lang, r.slug[lang])} class="rm">
+            <div class="rm-main">
+              <p class="aud"><Icon name="user-round" size={15} />{r.audience[lang]}</p>
+              <h2 class="h2">{r.title[lang]}</h2>
+              <p class="sum">{r.summary[lang]}</p>
+              <p class="meta">
+                <span><Icon name="layers" size={15} />{t.roadmaps.modules(r.modules.length)}</span>
+                <span><Icon name="clock" size={15} />~{totalWeeks(r)} {weeks}</span>
+                <span><Icon name="gauge" size={15} />{t.level[r.difficulty]}</span>
+              </p>
+              <p class="progress" data-progress={r.slug.en} data-total={r.modules.length} hidden></p>
+            </div>
+            <ol class="mini" aria-hidden="true">{r.modules.map((m) => <li>{m.title[lang]}</li>)}</ol>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted small est">{t.roadmaps.estimate}</p>
+  </div>
+</Base>
+<script is:inline define:vars={{ es: lang === 'es' }}>
+  document.querySelectorAll('[data-progress]').forEach(function (el) {
+    var done = [];
+    try { done = JSON.parse(localStorage.getItem('sapfde:roadmap:' + el.dataset.progress) || '[]'); } catch (e) {}
+    if (!done.length) return;
+    var total = Number(el.dataset.total);
+    el.textContent = es ? done.length + ' de ' + total + ' hechos' : done.length + ' of ' + total + ' done';
+    el.hidden = false;
+  });
+</script>
+<style>
+  .rms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+  .rm { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s6); padding: var(--s5); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text); }
+  .rm:hover { border-color: var(--primary); color: var(--text); }
+  .rm-main { display: flex; flex-direction: column; gap: 12px; }
+  .aud, .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+  .aud, .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .sum { color: var(--text-2); }
+  .progress { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); font-size: 13px; font-weight: 600; }
+  .mini { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); border-left: 1px solid var(--border); list-style: decimal; padding-left: 40px; }
+  .est { margin: var(--s3) 0 var(--s8); }
+  @media (max-width: 860px) { .rm { grid-template-columns: 1fr; gap: var(--s3); padding: var(--s3); } .mini { display: none; } }
+</style>

@@ -1,48 +1,62 @@
 ---
 import '../styles/global.css';
-import { ui, routes, topicUrl, site, type Lang } from '../i18n';
-import { TOPICS } from '../content.config';
+import { ui, routes, topicUrl, site, commerceOpen, issueUrl, type Lang } from '../i18n';
+import { liveTopics } from '../lib/topics';
+import Icon from '../components/Icon.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { PATHS } from '../content.config';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
-  // URL of the same page in the other language, if it exists
+  /** URL of the same page in the other language, if it exists */
   altUrl?: string;
   ogType?: 'website' | 'article';
-  // Structured data for search engines (schema.org), added as JSON-LD
-  jsonLd?: Record<string, unknown>;
+  /** Structured data (schema.org) blocks */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  /** Which top-level section is active, for aria-current */
+  section?: 'guides' | 'roadmaps' | 'jobs';
 }
-const { lang, title, description, altUrl, ogType = 'website', jsonLd } = Astro.props;
+const { lang, title, description, altUrl, ogType = 'website', jsonLd, noindex = false, section } = Astro.props;
 const t = ui[lang];
+const r = routes[lang];
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherUrl = altUrl ?? routes[other].home;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} — sapfde`;
 const ogImage = new URL(`/og-${lang}.png`, Astro.site);
 const enUrl = lang === 'en' ? canonical : altUrl ? new URL(altUrl, Astro.site) : undefined;
-const siteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'sapfde',
-  url: Astro.site?.href,
-  inLanguage: ['en', 'es'],
-  description: ui.en.tagline,
-};
-const isHome = Astro.url.pathname === routes[lang].home;
+const isHome = Astro.url.pathname === r.home;
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'sapfde', url: Astro.site?.href, inLanguage: ['en', 'es'], description: ui.en.tagline };
+const ld = [isHome ? siteLd : null, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
+const topics = await liveTopics(lang);
+const subscribeHref = `${r.home}#newsletter`;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    // Set the theme before first paint to avoid a flash. Preference: light | dark | system (default).
+    (function () {
+      var p = 'system'; try { p = localStorage.getItem('theme') || 'system'; } catch (e) {}
+      var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePref = p;
+    })();
+  </script>
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
   {altUrl && <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />}
   {enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
@@ -61,80 +75,238 @@ const isHome = Astro.url.pathname === routes[lang].home;
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="sapfde" href="/rss.xml" />
-  {isHome && <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />}
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
 </head>
 <body>
-  <header class="wrap masthead">
-    <div class="top">
-      <div class="brand">
-        <a href={routes[lang].home} class="x logo">sapfde</a>
-        <span class="s tagline">{t.tagline}</span>
-      </div>
-      <div class="actions">
-        <a href={routes[lang].search} class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>{t.search}</a>
-        <a href={otherUrl} hreflang={other} lang={other} class="u lang">{t.otherLang}</a>
-        <a href={`${routes[lang].home}#subscribe`} class="btn">{t.subscribe}</a>
+  <a href="#main" class="skip">{t.skip}</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href={r.home} class="logo" aria-label="sapfde">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="currentColor" /><rect x="5" y="5" width="3" height="12" rx="1" fill="#22c55e" /><rect x="9.5" y="5" width="3" height="12" rx="1" fill="#f59e0b" /><rect x="14" y="5" width="3" height="12" rx="1" fill="#ef4444" /></svg>
+        <span>sapfde</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <div class="menu-wrap">
+          <button type="button" class="nav-link" aria-expanded="false" aria-controls="guides-menu" data-menu data-active={section === 'guides' ? '' : undefined}>
+            {t.nav.guides}<Icon name="chevron-down" size={16} />
+          </button>
+          <div id="guides-menu" class="menu" hidden>
+            <ul>
+              {topics.map(({ topic, count }) => (
+                <li><a href={topicUrl(lang, topic)}><span>{t.topics[topic]}</span><span class="count">{count}</span></a></li>
+              ))}
+            </ul>
+            <a href={r.guide} class="menu-all">{t.nav.allGuides}<Icon name="arrow-right" size={16} /></a>
+          </div>
+        </div>
+        <a href={r.roadmaps} class="nav-link" aria-current={section === 'roadmaps' ? 'page' : undefined}>{t.nav.roadmaps}</a>
+        <a href={r.jobs} class="nav-link" aria-current={section === 'jobs' ? 'page' : undefined}>{t.nav.jobs}</a>
+      </nav>
+
+      <div class="tools">
+        <button type="button" class="search-btn" data-palette-open aria-haspopup="dialog" aria-label={t.nav.search}>
+          <Icon name="search" size={16} /><span class="search-label">{t.nav.search}</span><kbd class="search-kbd" data-kbd>Ctrl K</kbd>
+        </button>
+        <a href={otherUrl} hreflang={other} lang={other} class="icon-btn lang-link" aria-label={`${t.langLabel}: ${t.otherLang}`} title={t.otherLang}>{t.otherLangShort}</a>
+        <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label={t.theme.label} data-labels={JSON.stringify(t.theme)}>
+          <span class="ti ti-light"><Icon name="sun" /></span><span class="ti ti-dark"><Icon name="moon" /></span><span class="ti ti-system"><Icon name="monitor" /></span>
+        </button>
+        <a href={subscribeHref} class="btn btn-primary btn-sm subscribe">{t.nav.subscribe}</a>
+        <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-mobile-toggle aria-label={t.nav.menu}>
+          <span class="mi-open"><Icon name="menu" size={22} /></span><span class="mi-close"><Icon name="x" size={22} /></span>
+        </button>
       </div>
     </div>
-    <nav aria-label={t.sections} class="sections">
-      <a href={routes[lang].guide}>{t.allGuides}</a>
-      {TOPICS.map((tp) => <a href={topicUrl(lang, tp)}>{t.topicsShort[tp]}</a>)}
-      <a href={routes[lang].jobs}>{t.jobs}</a>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
+      <div class="wrap">
+        <p class="mn-title">{t.nav.guides}</p>
+        <ul class="mn-topics">
+          {topics.map(({ topic }) => <li><a href={topicUrl(lang, topic)}>{t.topics[topic]}</a></li>)}
+          <li><a href={r.guide} class="mn-all">{t.nav.allGuides}</a></li>
+        </ul>
+        <ul class="mn-main">
+          <li><a href={r.roadmaps}>{t.nav.roadmaps}</a></li>
+          <li><a href={r.jobs}>{t.nav.jobs}</a></li>
+          <li><a href={otherUrl} hreflang={other} lang={other}>{t.otherLang}</a></li>
+        </ul>
+        <a href={subscribeHref} class="btn btn-primary mn-sub">{t.nav.subscribe}</a>
+      </div>
     </nav>
   </header>
 
-  <slot />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
 
   <footer class="site-footer">
-    <div class="wrap inner">
-      <div class="line">
-        <a href={routes[lang].home} class="x logo">sapfde</a>
-        <nav aria-label={t.sections}>
-          <a href={routes[lang].guide}>{t.allGuides}</a>
-          <a href={routes[lang].jobs}>{t.jobs}</a>
-          <a href={routes[lang].verify}>{t.howWeVerify}</a>
-          <a href={site.correctionsUrl}>{t.correctionLink}</a>
-          <a href={routes[lang].write}>{t.write}</a>
-          <a href={routes[lang].advertise}>{t.advertise}</a>
-          <a href={routes[lang].postRole}>{t.postRole}</a>
-          <a href={routes[lang].legal}>{t.legal}</a>
-          <a href="/rss.xml">RSS</a>
+    <div class="wrap">
+      <div class="f-top">
+        <div class="f-brand">
+          <a href={r.home} class="logo"><span>sapfde</span></a>
+          <p>{t.tagline}</p>
+        </div>
+        <nav class="f-cols" aria-label="Footer">
+          <div>
+            <h2>{t.footer.explore}</h2>
+            <ul>
+              <li><a href={r.guide}>{t.nav.guides}</a></li>
+              <li><a href={r.roadmaps}>{t.nav.roadmaps}</a></li>
+              <li><a href={r.jobs}>{t.nav.jobs}</a></li>
+              <li><a href={r.search}>{t.nav.search}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t.footer.resources}</h2>
+            <ul>
+              <li><a href={r.verify}>{t.footer.verify}</a></li>
+              {PATHS.map((p) => <li><a href={`${r.path}${p}/`}>{t.paths[p].title}</a></li>)}
+              <li><a href="/rss.xml">{t.footer.rss}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t.footer.company}</h2>
+            <ul>
+              <li><a href={r.write}>{t.footer.write}</a></li>
+              <li><a href={issueUrl(lang === 'es' ? 'Problema en sapfde' : 'Problem on sapfde')} rel="noopener">{t.footer.corrections}</a></li>
+              {commerceOpen && <li><a href={r.advertise}>{t.footer.advertise}</a></li>}
+              {commerceOpen && <li><a href={r.postRole}>{t.footer.postRole}</a></li>}
+              <li><a href={site.repo} rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t.footer.legal}</h2>
+            <ul>
+              <li><a href={r.legal}>{t.footer.legalNotice}</a></li>
+              <li><a href={`${r.legal}#privacy`}>{t.footer.privacy}</a></li>
+            </ul>
+          </div>
         </nav>
       </div>
-      <p>{t.footerNote}</p>
+      <p class="f-note">{t.footer.note}</p>
     </div>
   </footer>
+
+  <CommandPalette lang={lang} />
+
   {site.analyticsToken && (
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
   )}
+
+  <script is:inline define:vars={{ copied: t.guide.copied, copyLabel: t.guide.copy }}>
+    (function () {
+      var html = document.documentElement;
+      // Theme toggle: light -> dark -> system
+      var btn = document.querySelector('[data-theme-toggle]');
+      var labels = btn ? JSON.parse(btn.getAttribute('data-labels')) : {};
+      function apply(p) {
+        var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        html.dataset.theme = dark ? 'dark' : 'light'; html.dataset.themePref = p;
+        if (btn) btn.setAttribute('aria-label', labels.label + ': ' + labels[p]);
+      }
+      apply(html.dataset.themePref || 'system');
+      if (btn) btn.addEventListener('click', function () {
+        var order = ['light', 'dark', 'system'];
+        var next = order[(order.indexOf(html.dataset.themePref || 'system') + 1) % 3];
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        apply(next);
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if ((html.dataset.themePref || 'system') === 'system') apply('system'); });
+
+      // Guides dropdown
+      document.querySelectorAll('[data-menu]').forEach(function (b) {
+        var panel = document.getElementById(b.getAttribute('aria-controls'));
+        function set(open) { b.setAttribute('aria-expanded', String(open)); panel.hidden = !open; }
+        b.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
+        document.addEventListener('click', function (e) { if (!panel.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { set(false); b.focus(); } });
+      });
+
+      // Mobile navigation
+      var mt = document.querySelector('[data-mobile-toggle]');
+      var mn = document.getElementById('mobile-nav');
+      if (mt && mn) mt.addEventListener('click', function () {
+        var open = mt.getAttribute('aria-expanded') !== 'true';
+        mt.setAttribute('aria-expanded', String(open)); mn.hidden = !open;
+      });
+
+      // Keyboard hint for the platform
+      if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('[data-kbd]').forEach(function (k) { k.textContent = '⌘K'; });
+
+      // Copy buttons on code blocks
+      document.querySelectorAll('[data-copy]').forEach(function (b) { b.textContent = copyLabel; });
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-copy]');
+        if (!b) return;
+        var pre = b.closest('.codeblock').querySelector('pre');
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          b.textContent = copied; setTimeout(function () { b.textContent = copyLabel; }, 1500);
+        }, function () {});
+      });
+    })();
+  </script>
 </body>
 </html>
 
 <style>
-  .masthead { padding-top: 22px; }
-  .top { display: flex; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 16px; }
-  .brand { display: flex; flex-direction: column; gap: 4px; }
-  .logo { font-size: 32px; line-height: 1; font-weight: 850; letter-spacing: -0.02em; }
-  .logo:hover { text-decoration: none; }
-  .tagline { font-size: 14px; color: var(--muted); }
-  .actions { margin-left: auto; display: flex; gap: 20px; align-items: center; }
-  .lang { font-size: 14px; color: var(--muted); }
-  .search { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 3px; font-size: 15px; font-weight: 600; }
-  .search:hover { text-decoration: none; border-color: var(--ink); }
-  .sections { display: flex; gap: 6px 22px; flex-wrap: wrap; align-items: center; min-height: 48px; padding: 8px 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
-  .site-footer { background: #000; color: #bdbdbd; margin-top: 24px; }
-  .site-footer .inner { padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; font-size: 14px; }
-  .site-footer .line { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; }
-  .site-footer .logo { font-size: 24px; color: #fff; }
-  .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-  .site-footer nav a { color: #fff; }
-  .site-footer p { margin: 0; padding-top: 18px; border-top: 1px solid #333; line-height: 1.6; max-width: 900px; }
-  @media (max-width: 640px) {
-    .masthead { padding-top: 14px; }
-    .logo { font-size: 26px; }
-    .tagline { font-size: 12px; }
-    .actions { margin-left: 0; width: 100%; justify-content: space-between; }
-    .sections { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 0 -24px; padding: 8px 24px; }
+  .site-header { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; gap: var(--s3); min-height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font: 650 19px var(--font-head); letter-spacing: -0.03em; color: var(--text); }
+  .logo:hover { color: var(--text); }
+  .main-nav { display: flex; align-items: center; gap: 4px; }
+  .nav-link { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-2); font: 550 15px var(--font-body); cursor: pointer; }
+  .nav-link:hover, .nav-link[aria-expanded='true'] { background: var(--surface); color: var(--text); }
+  .nav-link[aria-current='page'], .nav-link[data-active] { color: var(--text); font-weight: 650; }
+  .nav-link .icon { transition: transform 150ms var(--ease); }
+  .nav-link[aria-expanded='true'] .icon { transform: rotate(180deg); }
+  .menu-wrap { position: relative; }
+  .menu { position: absolute; top: calc(100% + 8px); left: 0; width: 300px; padding: var(--s1); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); box-shadow: var(--shadow-md); }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li a { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--radius-sm); font-size: 15px; color: var(--text-2); }
+  .menu li a:hover { background: var(--surface); color: var(--text); }
+  .count { font-size: 12px; color: var(--muted); }
+  .menu-all { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 10px 12px 6px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--link); }
+  .tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .search-btn { display: inline-flex; align-items: center; gap: var(--s1); min-height: 40px; min-width: 200px; padding: 0 8px 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--muted); font: 450 14px var(--font-body); cursor: pointer; }
+  .search-btn:hover { border-color: var(--text); color: var(--text); }
+  .search-kbd { margin-left: auto; }
+  .lang-link { font: 650 13px var(--font-body); }
+  .lang-link:hover { color: var(--text); }
+  .ti { display: none; }
+  :global([data-theme-pref='light']) .ti-light, :global([data-theme-pref='dark']) .ti-dark, :global([data-theme-pref='system']) .ti-system { display: inline-flex; }
+  .subscribe { margin-left: 4px; }
+  .menu-btn { display: none; }
+  .mi-close { display: none; }
+  .menu-btn[aria-expanded='true'] .mi-open { display: none; }
+  .menu-btn[aria-expanded='true'] .mi-close { display: inline-flex; }
+  .mobile-nav { border-top: 1px solid var(--border); background: var(--bg); max-height: calc(100vh - 64px); overflow-y: auto; }
+  .mobile-nav .wrap { padding-top: var(--s2); padding-bottom: var(--s3); }
+  .mn-title { font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .mobile-nav ul { list-style: none; margin: var(--s1) 0 0; padding: 0; }
+  .mobile-nav li a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--border); font-size: 16px; color: var(--text); }
+  .mn-all { color: var(--link) !important; font-weight: 600; }
+  .mn-main { margin-top: var(--s2) !important; }
+  .mn-main a { font-weight: 600; }
+  .mn-sub { width: 100%; margin-top: var(--s3); }
+  @media (max-width: 1080px) { .search-btn { min-width: 0; } .search-kbd, .search-label { display: none; } }
+  @media (max-width: 860px) {
+    .main-nav, .subscribe, .lang-link { display: none; }
+    .menu-btn { display: inline-flex; }
+    .search-btn { border: 0; width: 44px; height: 44px; padding: 0; justify-content: center; }
   }
+  @media (min-width: 861px) { .mobile-nav { display: none; } }
+
+  .site-footer { margin-top: var(--s12); padding: var(--s8) 0 var(--s5); border-top: 1px solid var(--border); background: var(--surface); }
+  .f-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--s5); }
+  .f-brand p { margin-top: var(--s1); max-width: 260px; font-size: 14px; color: var(--muted); }
+  .f-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+  .f-cols h2 { font: 650 13px var(--font-body); letter-spacing: 0.02em; color: var(--text); margin-bottom: 12px; }
+  .f-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .f-cols a { display: inline-flex; min-height: 28px; align-items: center; font-size: 14px; color: var(--text-2); }
+  .f-cols a:hover { color: var(--link); }
+  .f-note { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); max-width: 900px; }
+  @media (max-width: 900px) { .f-top { grid-template-columns: 1fr; } .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .f-cols { grid-template-columns: 1fr; } }
 </style>

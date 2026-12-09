@@ -1,25 +1,24 @@
 ---
-// The three business pages (advertise, post a role, legal notice) in both languages.
+// The business pages (advertise, post a role) and the legal notice, in both languages.
+// Commercial pages stay closed (noindex, short note) until the owner sets site.salesEmail.
+// Prices, audience numbers and legal details come from `site` in src/i18n.ts; empty values are hidden, never faked.
 import Base from '../layouts/Base.astro';
-import { routes, site, salesMailto, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+import { routes, site, commerceOpen, salesMailto, issueUrl, type Lang } from '../i18n';
 
 interface Props { lang: Lang; page: 'advertise' | 'postRole' | 'legal' }
 const { lang, page } = Astro.props;
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const p = site.prices;
-
+const es = lang === 'es';
 const buy = (key: 'jobStandard' | 'jobFeatured', subject: string) => site.checkout[key] || salesMailto(subject);
+const askRates = es ? 'Pide tarifas' : 'Ask for rates';
 
 const copy = {
   en: {
     advertise: {
       title: 'Advertise on sapfde',
       intro: 'sapfde is read by SAP consultants moving into engineering, engineers new to SAP, and the people who hire Forward Deployed Engineers. It is a small, specific audience, and that is the point.',
-      audience: [
-        ['[SUBSCRIBERS]', 'newsletter subscribers'],
-        ['[MONTHLY READERS]', 'readers a month'],
-        ['[OPEN RATE]', 'newsletter open rate'],
-      ],
       audienceNote: 'Numbers from Cloudflare Web Analytics and the newsletter provider, updated monthly.',
       formatsTitle: 'Formats',
       formats: [
@@ -57,9 +56,7 @@ const copy = {
     legal: {
       title: 'Legal notice',
       blocks: [
-        ['Owner', '[FULL NAME OR COMPANY NAME]\n[ADDRESS]\n[TAX ID / NIF / VAT NUMBER]\nEmail: [YOUR EMAIL]'],
         ['Independence', 'sapfde.com is an independent publication. It is not affiliated with, sponsored or endorsed by SAP SE. SAP, S/4HANA, SAP BTP, Joule and other SAP product names are trademarks of SAP SE in Germany and other countries.'],
-        ['Privacy', 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites. If you subscribe to the newsletter, [NEWSLETTER PROVIDER] stores your email address. Payments are processed by Stripe; we never see your card details. To ask what we hold about you, or to delete it, email [YOUR EMAIL].'],
         ['Sponsored content', 'Paid placements are labelled "Sponsor" or "Featured". Sponsors have no say over guides.'],
       ],
     },
@@ -68,11 +65,6 @@ const copy = {
     advertise: {
       title: 'Anúnciate en sapfde',
       intro: 'A sapfde lo leen consultores SAP que se pasan a la ingeniería, ingenieros que empiezan con SAP y quienes contratan Forward Deployed Engineers. Es un público pequeño y muy concreto, y esa es la gracia.',
-      audience: [
-        ['[SUSCRIPTORES]', 'suscriptores a la newsletter'],
-        ['[LECTORES AL MES]', 'lectores al mes'],
-        ['[TASA DE APERTURA]', 'tasa de apertura'],
-      ],
       audienceNote: 'Datos de Cloudflare Web Analytics y del proveedor de la newsletter, actualizados cada mes.',
       formatsTitle: 'Formatos',
       formats: [
@@ -110,92 +102,121 @@ const copy = {
     legal: {
       title: 'Aviso legal',
       blocks: [
-        ['Titular', '[NOMBRE COMPLETO O RAZÓN SOCIAL]\n[DIRECCIÓN]\n[NIF / CIF / IVA]\nCorreo: [TU CORREO]'],
         ['Independencia', 'sapfde.com es una publicación independiente, sin relación con SAP SE ni patrocinio o respaldo de SAP SE. SAP, S/4HANA, SAP BTP, Joule y otros nombres de productos SAP son marcas registradas de SAP SE en Alemania y otros países.'],
-        ['Privacidad', 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios. Si te suscribes a la newsletter, [PROVEEDOR DE NEWSLETTER] guarda tu correo. Los pagos los procesa Stripe; nunca vemos los datos de tu tarjeta. Para saber qué datos tenemos tuyos o borrarlos, escribe a [TU CORREO].'],
         ['Contenido patrocinado', 'Lo pagado lleva la etiqueta "Patrocinado" o "Destacada". Los patrocinadores no tienen ninguna influencia sobre las guías.'],
       ],
     },
   },
 }[lang];
 const c = copy[page] as any;
-const altKey = page === 'postRole' ? 'postRole' : page;
+const closed = page !== 'legal' && !commerceOpen;
+const audience = [
+  [site.audience.subscribers, es ? 'suscriptores a la newsletter' : 'newsletter subscribers'],
+  [site.audience.monthlyReaders, es ? 'lectores al mes' : 'readers a month'],
+  [site.audience.openRate, es ? 'tasa de apertura' : 'newsletter open rate'],
+].filter(([n]) => n);
+const o = site.owner;
+const ownerLines = [o.name, o.address, o.taxId, o.email && `${es ? 'Correo' : 'Email'}: ${o.email}`].filter(Boolean);
+const contact = o.email || site.salesEmail;
+const privacy: string[] = [
+  es ? 'sapfde no usa cookies ni pide datos personales para leer el sitio.' : 'sapfde sets no cookies and asks for no personal data to read the site.',
+  site.analyticsToken && (es ? 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios.' : 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites.'),
+  site.newsletterProvider && (es ? `Si te suscribes a la newsletter, ${site.newsletterProvider} guarda tu correo.` : `If you subscribe to the newsletter, ${site.newsletterProvider} stores your email address.`),
+  (site.checkout.jobStandard || site.checkout.jobFeatured) && (es ? 'Los pagos los procesa Stripe; nunca vemos los datos de tu tarjeta.' : 'Payments are processed by Stripe; we never see your card details.'),
+  es ? 'Las sugerencias y correcciones se envían como issues públicas en GitHub, bajo tu cuenta de GitHub.' : 'Suggestions and corrections are sent as public GitHub issues, under your GitHub account.',
+  contact && (es ? `Para cualquier consulta sobre tus datos, escribe a ${contact}.` : `For any question about your data, email ${contact}.`),
+].filter(Boolean) as string[];
 ---
-<Base lang={lang} title={c.title} description={c.intro ?? c.title} altUrl={routes[other][altKey]}>
-  <main class="wrap money">
-    <h1 class="x">{c.title}</h1>
-    {c.intro && <p class="s intro">{c.intro}</p>}
+<Base lang={lang} title={c.title} description={c.intro ?? c.title} altUrl={routes[other][page]} noindex={closed}>
+  <div class="wrap page-narrow money">
+    <h1 class="h1">{c.title}</h1>
 
-    {page === 'advertise' && (
-      <>
-        <div class="stats">
-          {c.audience.map(([n, l]: string[]) => <div><strong class="x">{n}</strong><span>{l}</span></div>)}
+    {closed && (
+      <div class="closed">
+        <Icon name="info" size={20} />
+        <div>
+          <p><strong>{es ? 'Todavía no aceptamos ' + (page === 'advertise' ? 'patrocinios' : 'ofertas de pago') + '.' : 'We are not taking ' + (page === 'advertise' ? 'sponsors' : 'paid job posts') + ' yet.'}</strong></p>
+          <p>{es ? 'Esta página se abrirá cuando lo hagamos. Mientras tanto, las guías y la lista de empleo siguen siendo gratuitas.' : 'This page will open when we do. Until then, the guides and the jobs list stay free.'}</p>
+          <p class="links"><a href={routes[lang].jobs} class="link-arrow">{es ? 'Ver empleo' : 'See jobs'}<Icon name="arrow-right" size={16} /></a><a href={routes[lang].guide} class="link-arrow">{es ? 'Leer las guías' : 'Read the guides'}<Icon name="arrow-right" size={16} /></a></p>
         </div>
-        <p class="note">{c.audienceNote}</p>
-        <h2 class="sec-title">{c.formatsTitle}</h2>
+      </div>
+    )}
+
+    {!closed && c.intro && <p class="lead">{c.intro}</p>}
+
+    {!closed && page === 'advertise' && (
+      <>
+        {audience.length > 0 && (
+          <>
+            <dl class="stats">{audience.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+            <p class="muted small">{c.audienceNote}</p>
+          </>
+        )}
+        <h2 class="h3">{c.formatsTitle}</h2>
         <div class="rows">
           {c.formats.map(([name, text, price, unit]: string[]) => (
-            <div class="row"><div><strong>{name}</strong><span class="s">{text}</span></div><div class="price"><strong>{price}</strong><span>{unit}</span></div></div>
+            <div class="row"><div><strong>{name}</strong><span>{text}</span></div><div class="price">{price ? <><strong>{price}</strong><span>{unit}</span></> : <span>{askRates}</span>}</div></div>
           ))}
         </div>
-        <h2 class="sec-title">{c.rulesTitle}</h2>
-        <ul class="s rules">{c.rules.map((r: string) => <li>{r}</li>)}</ul>
-        <p><a href={salesMailto(c.ctaSubject)} class="btn">{c.cta}</a></p>
+        <h2 class="h3">{c.rulesTitle}</h2>
+        <ul class="list">{c.rules.map((r: string) => <li>{r}</li>)}</ul>
+        <p><a href={salesMailto(c.ctaSubject)} class="btn btn-primary">{c.cta}</a></p>
       </>
     )}
 
-    {page === 'postRole' && (
+    {!closed && page === 'postRole' && (
       <>
         <div class="plans">
           {c.plans.map(([name, text, price, key]: string[]) => (
             <div class="plan">
-              <strong class="x">{name}</strong>
-              <span class="s">{text}</span>
-              <span class="planprice">{price}</span>
-              <a href={buy(key as any, `${c.title}: ${name}`)} class="btn">{c.buy}</a>
+              <strong class="plan-name">{name}</strong>
+              <span>{text}</span>
+              <span class="plan-price">{price || askRates}</span>
+              <a href={buy(key as any, `${c.title}: ${name}`)} class="btn btn-primary">{c.buy}</a>
             </div>
           ))}
         </div>
-        <h2 class="sec-title">{c.stepsTitle}</h2>
-        <ol class="s rules">{c.steps.map((s: string) => <li>{s}</li>)}</ol>
-        <p class="s note">{c.free}</p>
+        <h2 class="h3">{c.stepsTitle}</h2>
+        <ol class="list">{c.steps.map((s: string) => <li>{s}</li>)}</ol>
+        <p class="muted">{c.free}</p>
       </>
     )}
 
     {page === 'legal' && (
       <div class="rows">
-        {c.blocks.map(([h, text]: string[]) => (
-          <div class="legal"><h2>{h}</h2><p class="s">{text}</p></div>
+        {ownerLines.length > 0 && <section class="legal"><h2 class="h3">{es ? 'Titular' : 'Owner'}</h2><p>{ownerLines.join('\n')}</p></section>}
+        {c.blocks.filter(([h]: string[]) => commerceOpen || !/Sponsor|patrocinado/i.test(h)).map(([h, text]: string[]) => (
+          <section class="legal"><h2 class="h3">{h}</h2><p>{text}</p></section>
         ))}
+        <section class="legal" id="privacy"><h2 class="h3">{es ? 'Privacidad' : 'Privacy'}</h2>{privacy.map((x) => <p>{x}</p>)}</section>
+        {!contact && (
+          <section class="legal"><h2 class="h3">{es ? 'Contacto' : 'Contact'}</h2><p><a href={issueUrl(es ? 'Contacto' : 'Contact')} class="u" rel="noopener">{es ? 'Abre una issue en GitHub' : 'Open a GitHub issue'}</a></p></section>
+        )}
       </div>
     )}
-  </main>
+  </div>
 </Base>
 <style>
-  .money > * { max-width: 900px; }
-  .money { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 20px; }
-  h1 { margin: 0; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
-  .intro { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text); max-width: 720px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; margin-top: 8px; }
-  .stats div { border-top: 3px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
-  .stats strong { font-size: 26px; font-weight: 800; overflow-wrap: anywhere; }
-  .stats span { font-size: 14px; color: var(--muted); }
-  .note { margin: 0; font-size: 14px; color: var(--muted); }
-  .sec-title { margin-top: 20px; }
+  .closed { display: flex; gap: 12px; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .closed :global(.icon) { flex: none; margin-top: 2px; color: var(--primary); }
+  .closed > div { display: flex; flex-direction: column; gap: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--s2); margin: 0; }
+  .stats div { display: flex; flex-direction: column-reverse; gap: 4px; padding-top: 12px; border-top: 2px solid var(--text); }
+  .stats dd { margin: 0; font: 650 28px var(--font-head); }
+  .stats dt { font-size: 14px; color: var(--muted); }
   .rows { display: flex; flex-direction: column; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
-  .row > div:first-child { flex: 1 1 420px; display: flex; flex-direction: column; gap: 4px; }
-  .row strong { font-size: 18px; }
-  .row .s { font-size: 16px; line-height: 1.5; color: var(--text); }
-  .price { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; }
-  .price span { font-size: 13px; color: var(--muted); }
-  .rules { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px; }
-  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-  .plan { border: 1px solid var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .plan .x { font-size: 24px; font-weight: 800; }
-  .plan .s { font-size: 16px; line-height: 1.5; color: var(--text); flex: 1; }
-  .planprice { font-size: 22px; font-weight: 800; }
-  .legal { padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
-  .legal h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
-  .legal p { margin: 0; white-space: pre-line; font-size: 17px; line-height: 1.6; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: var(--s2) 0; border-bottom: 1px solid var(--border); }
+  .row > div:first-child { flex: 1 1 380px; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
+  .row strong { color: var(--text); }
+  .price { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; color: var(--muted); font-size: 14px; }
+  .price strong { font-size: 18px; color: var(--text); }
+  .list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--s2); }
+  .plan { display: flex; flex-direction: column; gap: 10px; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); }
+  .plan > span:nth-child(2) { flex: 1; color: var(--text-2); }
+  .plan-name { font: 650 20px var(--font-head); }
+  .plan-price { font-size: 18px; font-weight: 650; }
+  .legal { padding: var(--s3) 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .legal p { white-space: pre-line; color: var(--text-2); }
 </style>

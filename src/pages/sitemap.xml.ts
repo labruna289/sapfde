@@ -1,16 +1,21 @@
 import type { APIRoute } from 'astro';
 
 import { getGuides } from '../lib/guides';
-import { guideUrl, topicUrl, pathUrl, routes } from '../i18n';
-import { TOPICS, PATHS } from '../content.config';
+import { liveTopics } from '../lib/topics';
+import { guideUrl, topicUrl, pathUrl, roadmapUrl, routes, commerceOpen } from '../i18n';
+import { PATHS } from '../content.config';
+import { roadmaps } from '../data/roadmaps';
 
+// Only indexable pages: no search page, no empty topics, no closed commercial pages.
 export const GET: APIRoute = async ({ site }) => {
   const urls: string[] = [];
   for (const lang of ['en', 'es'] as const) {
     const r = routes[lang];
-    urls.push(r.home, r.guide, r.jobs, r.verify, r.advertise, r.postRole, r.legal, r.search, r.write);
-    TOPICS.forEach((t) => urls.push(topicUrl(lang, t)));
+    urls.push(r.home, r.guide, r.roadmaps, r.jobs, r.verify, r.legal, r.write);
+    if (commerceOpen) urls.push(r.advertise, r.postRole);
+    (await liveTopics(lang)).forEach(({ topic }) => urls.push(topicUrl(lang, topic)));
     PATHS.forEach((p) => urls.push(pathUrl(lang, p)));
+    roadmaps.forEach((rm) => urls.push(roadmapUrl(lang, rm.slug[lang])));
     (await getGuides(lang)).forEach((g) => urls.push(guideUrl(lang, g.data.slug)));
   }
   const body = urls.map((u) => `<url><loc>${new URL(u, site).href}</loc></url>`).join('');

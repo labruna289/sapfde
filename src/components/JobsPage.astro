@@ -1,42 +1,294 @@
 ---
+// Jobs portal. Filtering runs in the browser over the static list; nothing is sent anywhere.
+// Filters for fields that no current posting states are shown disabled, so nobody filters on invented data.
+// No JobPosting schema: our curated entries lack datePosted and full descriptions, which Google requires.
 import Base from '../layouts/Base.astro';
-import { ui, formatDate, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+import { ui, routes, formatDate, commerceOpen, type Lang } from '../i18n';
 import { liveJobs, jobsChecked } from '../lib/jobs';
-import { routes } from '../i18n';
+
 interface Props { lang: Lang; altUrl: string }
 const { lang, altUrl } = Astro.props;
 const t = ui[lang];
-const checked = formatDate(new Date(jobsChecked), lang);
+const j = t.jobs;
 const jobs = liveJobs();
+const countryName: Record<string, { en: string; es: string }> = {
+  'United States': { en: 'United States', es: 'Estados Unidos' },
+  India: { en: 'India', es: 'India' },
+  Germany: { en: 'Germany', es: 'Alemania' },
+  Spain: { en: 'Spain', es: 'España' },
+  'United Kingdom': { en: 'United Kingdom', es: 'Reino Unido' },
+};
+const cn = (c: string) => countryName[c]?.[lang] ?? c;
+const uniq = (xs: (string | null | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b));
+const techs = uniq(jobs.flatMap((x) => x.technologies));
+const countries = uniq(jobs.map((x) => x.country));
+const companies = uniq(jobs.map((x) => x.company));
+const seniorities = uniq(jobs.map((x) => x.seniority));
+const hasMode = jobs.some((x) => x.workMode);
+const hasContract = jobs.some((x) => x.contract);
+const hasSalary = jobs.some((x) => x.salary);
+const modeLabel = { remote: j.remote, hybrid: j.hybrid, onsite: j.onsite } as const;
+const contractLabel = { permanent: j.permanent, freelance: j.freelance } as const;
+const money = (s: NonNullable<(typeof jobs)[number]['salary']>) =>
+  new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', { style: 'currency', currency: s.currency, maximumFractionDigits: 0 }).format(s.min) +
+  (s.max ? `–${new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 0 }).format(s.max)}` : '+');
+const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTpl: j.results(99), remove: j.remove, save: j.save, saved: j.saved, any: j.any };
 ---
-<Base lang={lang} title={t.fdeRoles} description={t.jobsIntro} altUrl={altUrl}>
-  <main class="wrap jobs">
-    <h1 class="x">{t.fdeRoles}</h1>
-    <p class="s intro">{t.jobsIntro} {lang === 'es' ? 'Última revisión:' : 'Last checked:'} {checked}.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th scope="col">{lang === 'es' ? 'Puesto' : 'Role'}</th><th scope="col">{lang === 'es' ? 'Empresa' : 'Company'}</th><th scope="col">{lang === 'es' ? 'Ubicación' : 'Location'}</th></tr></thead>
-        <tbody>
-          {jobs.map((j) => (
-            <tr><td>{j.featured && <span class="feat">{t.featured}</span>}<a href={j.url} rel={j.source === 'paid' ? 'sponsored noopener' : 'noopener'}>{j.role}</a></td><td>{j.company}</td><td class="muted">{j.location[lang]}</td></tr>
+<Base lang={lang} title={j.title} description={j.intro} altUrl={altUrl} section="jobs">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="h1">{j.title}</h1>
+      <p class="lead">{j.intro}</p>
+      <p class="muted small"><Icon name="calendar" size={14} /> {j.checked}: <time datetime={jobsChecked}>{formatDate(new Date(jobsChecked), lang)}</time></p>
+    </header>
+
+    <div class="jobs-layout">
+      <details class="fpanel" data-fpanel open>
+      <summary class="fsum"><Icon name="filter" size={16} />{j.filters}<Icon name="chevron-down" size={16} class="chev" /></summary>
+      <form class="filters" data-jobs-form aria-label={j.filters} onsubmit="return false">
+        <div class="f">
+          <label class="label" for="f-q">{j.keyword}</label>
+          <div class="with-icon"><Icon name="search" size={16} /><input id="f-q" name="q" type="search" class="field" placeholder={j.keywordPh} autocomplete="off" /></div>
+        </div>
+        <div class="f">
+          <label class="label" for="f-tech">{j.technology}</label>
+          <select id="f-tech" name="tech" class="field"><option value="">{j.any}</option>{techs.map((x) => <option value={x}>{x}</option>)}</select>
+        </div>
+        <div class="f">
+          <label class="label" for="f-country">{j.country}</label>
+          <select id="f-country" name="country" class="field"><option value="">{j.any}</option>{countries.map((x) => <option value={x}>{cn(x)}</option>)}</select>
+        </div>
+        <div class="f">
+          <label class="label" for="f-company">{j.company}</label>
+          <select id="f-company" name="company" class="field"><option value="">{j.any}</option>{companies.map((x) => <option value={x}>{x}</option>)}</select>
+        </div>
+        <fieldset class="f" disabled={!hasMode}>
+          <legend class="label">{j.mode}</legend>
+          {(['remote', 'hybrid', 'onsite'] as const).map((m) => <label class="check"><input type="checkbox" name="mode" value={m} />{modeLabel[m]}</label>)}
+          {!hasMode && <p class="nodata">{j.noData}</p>}
+        </fieldset>
+        <fieldset class="f" disabled={!hasContract}>
+          <legend class="label">{j.contract}</legend>
+          {(['permanent', 'freelance'] as const).map((m) => <label class="check"><input type="checkbox" name="contract" value={m} />{contractLabel[m]}</label>)}
+          {!hasContract && <p class="nodata">{j.noData}</p>}
+        </fieldset>
+        <div class="f">
+          <label class="label" for="f-sen">{j.seniority}</label>
+          <select id="f-sen" name="seniority" class="field" disabled={!seniorities.length}><option value="">{seniorities.length ? j.any : '—'}</option>{seniorities.map((x) => <option value={x}>{x}</option>)}</select>
+          {!seniorities.length && <p class="nodata">{j.noData}</p>}
+        </div>
+        <div class="f">
+          <label class="label" for="f-sal">{j.salary}</label>
+          <input id="f-sal" name="salary" type="number" min="0" step="10000" inputmode="numeric" class="field" disabled={!hasSalary} placeholder={hasSalary ? '' : '—'} />
+          {!hasSalary && <p class="nodata">{j.noData}</p>}
+        </div>
+        <label class="check saved-only"><input type="checkbox" name="saved" /><Icon name="bookmark" size={16} />{j.savedOnly}</label>
+      </form>
+      </details>
+
+      <section class="results" aria-labelledby="results-count">
+        <div class="r-head">
+          <p id="results-count" class="count" aria-live="polite" data-count>{j.results(jobs.length)}</p>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear hidden><Icon name="x" size={16} />{j.clear}</button>
+        </div>
+        <ul class="active" data-chips aria-label={j.activeFilters}></ul>
+
+        <ul class="list" data-list>
+          {jobs.map((x) => (
+            <li
+              class="job"
+              data-job={x.id}
+              data-text={`${x.role} ${x.company} ${x.location.en} ${x.location.es} ${x.technologies.join(' ')}`.toLowerCase()}
+              data-tech={x.technologies.join('|')}
+              data-country={x.country ?? ''}
+              data-company={x.company}
+              data-mode={x.workMode ?? ''}
+              data-contract={x.contract ?? ''}
+              data-seniority={x.seniority ?? ''}
+              data-salary={x.salary?.min ?? ''}
+            >
+              <div class="j-main">
+                <h2 class="j-role"><a href={x.url} rel={x.source === 'paid' ? 'sponsored noopener' : 'noopener'} target="_blank">{x.role}<Icon name="external-link" size={15} /></a></h2>
+                <p class="j-facts">
+                  <span><Icon name="building-2" size={15} />{x.company}</span>
+                  <span><Icon name="map-pin" size={15} />{x.location[lang]}</span>
+                  {x.workMode && <span>{modeLabel[x.workMode]}</span>}
+                  {x.contract && <span>{contractLabel[x.contract]}</span>}
+                  {x.salary && <span>{money(x.salary)}</span>}
+                  {x.posted && <span>{j.posted} {formatDate(new Date(x.posted), lang, true)}</span>}
+                  {x.source === 'paid' && <span class="chip">{lang === 'es' ? 'Patrocinado' : 'Sponsored'}</span>}
+                </p>
+                {x.technologies.length > 0 && <p class="j-tech">{x.technologies.map((tt) => <span class="chip">{tt}</span>)}</p>}
+              </div>
+              <button type="button" class="icon-btn save" data-save={x.id} aria-pressed="false" aria-label={`${j.save}: ${x.role}`}>
+                <Icon name="bookmark" size={20} class="off" /><Icon name="bookmark-check" size={20} class="on" />
+              </button>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+
+        <div class="empty" data-empty hidden>
+          <Icon name="filter" size={24} />
+          <p><strong>{j.empty}</strong></p>
+          <p class="muted">{j.emptyHint}</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-clear>{j.clear}</button>
+        </div>
+
+        <aside class="pay">
+          <Icon name="info" size={16} />
+          <p>{j.pay}</p>
+        </aside>
+        {commerceOpen && <p class="post"><a href={routes[lang].postRole} class="link-arrow">{j.postRole}<Icon name="arrow-right" size={16} /></a></p>}
+      </section>
     </div>
-    <p class="s pay">{t.pay}</p>
-    <p class="hire"><a href={routes[lang].postRole} class="btn">{t.postRole}</a></p>
-  </main>
+  </div>
 </Base>
+<script type="application/json" id="jobs-strings" set:html={JSON.stringify({ ...strings, countries: Object.fromEntries(countries.map((c) => [c, cn(c)])), modes: modeLabel, contracts: contractLabel, labels: { tech: j.technology, country: j.country, company: j.company, seniority: j.seniority, salary: j.salary, saved: j.savedOnly, q: j.keyword }, lang })} />
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-jobs-form]');
+    if (!form) return;
+    var S = JSON.parse(document.getElementById('jobs-strings').textContent);
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-job]'));
+    var chips = document.querySelector('[data-chips]');
+    var count = document.querySelector('[data-count]');
+    var empty = document.querySelector('[data-empty]');
+    var clears = document.querySelectorAll('[data-clear]');
+    var KEY = 'sapfde:saved-jobs';
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+    function results(n) { return S.lang === 'es' ? (n === 1 ? '1 puesto' : n + ' puestos') : (n === 1 ? '1 role' : n + ' roles'); }
+
+    function state() {
+      var f = new FormData(form);
+      return {
+        q: (f.get('q') || '').toString().trim().toLowerCase(),
+        tech: f.get('tech') || '', country: f.get('country') || '', company: f.get('company') || '',
+        seniority: f.get('seniority') || '', salary: Number(f.get('salary') || 0),
+        mode: f.getAll('mode'), contract: f.getAll('contract'), saved: f.get('saved') === 'on',
+      };
+    }
+    function apply() {
+      var s = state(), shown = 0;
+      items.forEach(function (li) {
+        var d = li.dataset, ok = true;
+        if (s.q) ok = s.q.split(/\s+/).every(function (w) { return d.text.indexOf(w) > -1; });
+        if (ok && s.tech) ok = d.tech.split('|').indexOf(s.tech) > -1;
+        if (ok && s.country) ok = d.country === s.country;
+        if (ok && s.company) ok = d.company === s.company;
+        if (ok && s.seniority) ok = d.seniority === s.seniority;
+        if (ok && s.salary) ok = Number(d.salary || 0) >= s.salary;
+        if (ok && s.mode.length) ok = s.mode.indexOf(d.mode) > -1;
+        if (ok && s.contract.length) ok = s.contract.indexOf(d.contract) > -1;
+        if (ok && s.saved) ok = saved.indexOf(d.job) > -1;
+        li.hidden = !ok; if (ok) shown++;
+      });
+      count.textContent = results(shown);
+      empty.hidden = shown > 0;
+      renderChips(s);
+    }
+    function chip(label, clear) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip chip-x';
+      b.setAttribute('aria-label', S.remove + ': ' + label);
+      b.textContent = label + ' ×';
+      b.addEventListener('click', function () { clear(); apply(); });
+      li.appendChild(b); chips.appendChild(li);
+    }
+    function renderChips(s) {
+      chips.textContent = '';
+      var el = form.elements;
+      if (s.q) chip(S.labels.q + ': ' + s.q, function () { el.q.value = ''; });
+      if (s.tech) chip(s.tech, function () { el.tech.value = ''; });
+      if (s.country) chip(S.countries[s.country] || s.country, function () { el.country.value = ''; });
+      if (s.company) chip(s.company, function () { el.company.value = ''; });
+      if (s.seniority) chip(s.seniority, function () { el.seniority.value = ''; });
+      if (s.salary) chip(S.labels.salary + ' ≥ ' + s.salary, function () { el.salary.value = ''; });
+      s.mode.forEach(function (m) { chip(S.modes[m], function () { form.querySelector('[name=mode][value=' + m + ']').checked = false; }); });
+      s.contract.forEach(function (m) { chip(S.contracts[m], function () { form.querySelector('[name=contract][value=' + m + ']').checked = false; }); });
+      if (s.saved) chip(S.labels.saved, function () { el.saved.checked = false; });
+      var any = chips.children.length > 0;
+      clears[0].hidden = !any;
+    }
+    function syncSaved() {
+      document.querySelectorAll('[data-save]').forEach(function (b) {
+        var on = saved.indexOf(b.dataset.save) > -1;
+        b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    form.addEventListener('input', apply);
+    form.addEventListener('change', apply);
+    clears.forEach(function (b) { b.addEventListener('click', function () { form.reset(); apply(); }); });
+    document.querySelectorAll('[data-save]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.save, i = saved.indexOf(id);
+        if (i > -1) saved.splice(i, 1); else saved.push(id);
+        persist(); syncSaved(); apply();
+      });
+    });
+    var panel = document.querySelector('[data-fpanel]');
+    if (panel && window.matchMedia('(max-width: 900px)').matches) panel.open = false;
+    syncSaved(); apply();
+  })();
+</script>
+
 <style>
-  .jobs { padding-top: 40px; padding-bottom: 72px; }
-  h1 { margin: 0 0 12px; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
-  .intro { margin: 0 0 24px; font-size: 18px; color: var(--muted); }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 640px; }
-  th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
-  td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule-soft); }
-  td:first-child { font-weight: 600; }
-  .feat { display: inline-block; margin-right: 8px; padding: 1px 6px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; vertical-align: 2px; }
-  .hire { margin: 28px 0 0; }
-  .pay { margin: 24px 0 0; font-size: 17px; line-height: 1.6; max-width: 820px; }
+  .page-head :global(.icon) { vertical-align: -2px; }
+  .jobs-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--s6); align-items: start; padding-bottom: var(--s8); }
+  .fpanel { position: sticky; top: 88px; }
+  .fsum { display: none; }
+  .filters { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); }
+  .f { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .f legend { padding: 0; }
+  fieldset.f { display: flex; flex-direction: column; gap: 4px; }
+  fieldset:disabled .check { color: var(--muted); }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14.5px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--primary); }
+  .nodata { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .field:disabled { background: var(--surface); color: var(--muted); }
+  .with-icon { position: relative; }
+  .with-icon :global(.icon) { position: absolute; left: 12px; top: 14px; color: var(--muted); }
+  .with-icon .field { padding-left: 36px; }
+  .saved-only { padding-top: var(--s2); border-top: 1px solid var(--border); font-weight: 550; }
+  .r-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+  .count { font-weight: 620; }
+  .active { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--s2); padding: 0; }
+  .active:empty { display: none; }
+  .active :global(.chip-x) { border: 0; cursor: pointer; background: color-mix(in srgb, var(--primary) 12%, var(--bg)); color: var(--text); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .job { display: flex; gap: var(--s2); align-items: flex-start; justify-content: space-between; padding: var(--s3) 0; border-bottom: 1px solid var(--border); }
+  .job[hidden] { display: none; }
+  .j-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .j-role { font-size: 18px; font-weight: 620; line-height: 1.35; }
+  .j-role a { display: inline; color: var(--text); }
+  .j-role a:hover { color: var(--link); }
+  .j-role :global(.icon) { margin-left: 6px; color: var(--muted); vertical-align: -2px; }
+  .j-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+  .j-facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .j-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .save { flex: none; border: 1px solid var(--border); }
+  .save :global(.on) { display: none; }
+  .save[aria-pressed='true'] { color: var(--primary); border-color: var(--primary); }
+  .save[aria-pressed='true'] :global(.on) { display: block; }
+  .save[aria-pressed='true'] :global(.off) { display: none; }
+  .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: var(--s3); padding: var(--s4); border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
+  .empty[hidden] { display: none; }
+  .empty strong { color: var(--text); }
+  .pay { display: flex; gap: 10px; margin-top: var(--s4); padding: var(--s2); border-radius: var(--radius); background: var(--surface); font-size: 14px; color: var(--text-2); }
+  .pay :global(.icon) { flex: none; margin-top: 3px; color: var(--accent); }
+  .post { margin-top: var(--s3); }
+  @media (max-width: 900px) {
+    .jobs-layout { grid-template-columns: 1fr; gap: var(--s3); }
+    .fpanel { position: static; border: 1px solid var(--border); border-radius: var(--radius); }
+    .fsum { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 var(--s2); font-weight: 600; cursor: pointer; list-style: none; }
+    .fsum::-webkit-details-marker { display: none; }
+    .fsum :global(.chev) { margin-left: auto; transition: transform 150ms var(--ease); }
+    .fpanel[open] .fsum :global(.chev) { transform: rotate(180deg); }
+    .filters { border: 0; border-top: 1px solid var(--border); border-radius: 0; display: grid; grid-template-columns: 1fr 1fr; padding: var(--s2); }
+    .filters > .f:first-child, .saved-only { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) { .filters { grid-template-columns: 1fr; } }
 </style>

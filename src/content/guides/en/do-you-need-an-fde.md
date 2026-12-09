@@ -11,6 +11,11 @@ path: hiring
 pathOrder: 1
 readMinutes: 6
 reviewAsk: Needs a delivery manager or partner lead who has staffed FDE work.
+level: beginner
+objectives:
+  - "Decide whether an FDE is the right hire"
+  - "Prepare access and ownership before day one"
+  - "Judge the first month fairly"
 history:
   - date: 2026-12-09
     status: DEV

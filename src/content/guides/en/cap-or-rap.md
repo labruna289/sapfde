@@ -11,6 +11,20 @@ path: engineer
 pathOrder: 2
 readMinutes: 6
 reviewAsk: Needs a developer who has shipped both CAP and RAP applications.
+level: intermediate
+technologies:
+  - "CAP"
+  - "RAP"
+  - "ABAP Cloud"
+  - "CDS"
+prerequisites:
+  - "SAP for software engineers, or equivalent experience"
+objectives:
+  - "Know when RAP fits and when CAP fits"
+  - "Ask the five questions that decide it"
+  - "Recognise the combined RAP + CAP pattern"
+references:
+  - { title: "CAP documentation (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
     status: DEV

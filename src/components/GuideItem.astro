@@ -1,31 +1,38 @@
 ---
-// One guide in a list: topic tag above the title, then date, reading time and status.
-// Pattern taken from SAP PRESS and Discovering ABAP listings.
+// A guide in a list. Variants: "row" (catalog), "card" (featured), "compact" (sidebars).
 import { ui, guideUrl, topicUrl, formatDate, type Lang } from '../i18n';
 import { lastChange, type Guide } from '../lib/guides';
 import Status from './Status.astro';
-interface Props { guide: Guide; lang: Lang; dek?: boolean; size?: 'm' | 's' }
-const { guide: g, lang, dek = true, size = 'm' } = Astro.props;
+interface Props { guide: Guide; lang: Lang; variant?: 'row' | 'card' | 'compact'; headingLevel?: 2 | 3 }
+const { guide: g, lang, variant = 'row', headingLevel = 3 } = Astro.props;
 const t = ui[lang];
 const changed = lastChange(g);
+const H = headingLevel === 2 ? 'h2' : 'h3';
 ---
-<article class={`gi ${size}`}>
-  <a href={topicUrl(lang, g.data.topic)} class="tag">{t.topicsShort[g.data.topic]}</a>
-  <a href={guideUrl(lang, g.data.slug)} class="title">{g.data.title}</a>
-  {dek && <p class="s dek">{g.data.description}</p>}
-  <p class="meta">
-    {changed > 0 && <span>{t.updated} {formatDate(new Date(changed), lang, true)}</span>}
-    <span>{g.data.readMinutes} min</span>
-    <Status lang={lang} status={g.data.status} verified={g.data.verified} short />
-  </p>
+<article class={`gi ${variant}`}>
+  {variant !== 'compact' && <a href={topicUrl(lang, g.data.topic)} class="tag">{t.topics[g.data.topic]}</a>}
+  <H class="title"><a href={guideUrl(lang, g.data.slug)}>{g.data.title}</a></H>
+  {variant !== 'compact' && <p class="dek">{g.data.description}</p>}
+  <div class="meta">
+    <Status lang={lang} status={g.data.status} />
+    {g.data.level && variant !== 'compact' && <span>{t.level[g.data.level]}</span>}
+    <span>{g.data.readMinutes} {t.guide.read}</span>
+    {changed > 0 && variant !== 'compact' && <span>{t.guide.updated} <time datetime={new Date(changed).toISOString().slice(0, 10)}>{formatDate(new Date(changed), lang, true)}</time></span>}
+  </div>
 </article>
 <style>
-  .gi { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-top: 1px solid var(--rule-soft); }
-  .tag { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--prd); }
-  .title { font-size: 21px; line-height: 1.25; font-weight: 700; }
-  .s.title { font-size: 17px; }
-  .gi.s .title { font-size: 17px; line-height: 1.3; }
-  .dek { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
-  .meta { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 13px; color: var(--muted); }
-  .meta :global(.status) { font-size: 12px; }
+  .gi { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .title { font-size: 19px; font-weight: 620; line-height: 1.3; letter-spacing: -0.015em; }
+  .title a::after { content: ''; position: absolute; inset: 0; }
+  .title a:hover { color: var(--link); }
+  .tag { position: relative; z-index: 1; align-self: flex-start; }
+  .dek { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+  .row { padding: var(--s3) 0; border-top: 1px solid var(--border); }
+  .card { height: 100%; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease); }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .card .title { font-size: 20px; }
+  .card .meta { margin-top: auto; padding-top: 8px; }
+  .compact { padding: 12px 0; border-top: 1px solid var(--border); gap: 6px; }
+  .compact .title { font-size: 15.5px; font-weight: 600; }
 </style>

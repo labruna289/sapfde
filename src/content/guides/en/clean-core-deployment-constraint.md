@@ -9,6 +9,17 @@ author: editor
 topic: clean-core
 readMinutes: 7
 reviewAsk: Needs an architect who has run a clean core assessment.
+level: intermediate
+technologies:
+  - "Clean Core"
+  - "ABAP Cloud"
+  - "SAP BTP"
+prerequisites:
+  - "Basic idea of S/4HANA extensions"
+objectives:
+  - "Explain clean core levels A to D"
+  - "Choose between on-stack and side-by-side"
+  - "Argue for an upgrade-safe option with the customer"
 history:
   - date: 2026-12-09
     status: DEV

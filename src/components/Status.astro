@@ -1,8 +1,13 @@
 ---
-import { ui, formatDate, type Lang } from '../i18n';
-interface Props { lang: Lang; status: 'DEV' | 'QAS' | 'PRD'; verified?: Date; short?: boolean }
-const { lang, status, verified, short = false } = Astro.props;
-const t = ui[lang];
-const label = status === 'PRD' && verified ? `${t.status.PRD} ${formatDate(verified, lang, short)}` : t.status[status];
+// Editorial status badge: colour + icon + words, never colour alone.
+import { ui, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; status: 'DEV' | 'QAS' | 'PRD'; plain?: boolean }
+const { lang, status, plain = false } = Astro.props;
+const s = ui[lang].status[status];
+const icon = { DEV: 'flask-conical', QAS: 'scan-search', PRD: 'shield-check' }[status];
 ---
-<span class={`status ${status}`}>{label}</span>
+<span class={`status ${status}${plain ? ' plain' : ''}`} title={s.long}>
+  <Icon name={icon} size={14} />{s.short}<span class="sn">· {s.name}</span>
+</span>
+<style>.sn { font-weight: 500; }</style>

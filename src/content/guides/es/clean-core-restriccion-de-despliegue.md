@@ -9,6 +9,17 @@ author: editor
 topic: clean-core
 readMinutes: 7
 reviewAsk: Busca a un arquitecto que haya hecho una evaluación clean core.
+level: intermediate
+technologies:
+  - "Clean Core"
+  - "ABAP Cloud"
+  - "SAP BTP"
+prerequisites:
+  - "Nociones básicas de extensiones en S/4HANA"
+objectives:
+  - "Explicar los niveles clean core de la A a la D"
+  - "Elegir entre on-stack y side-by-side"
+  - "Defender ante el cliente una opción segura para las actualizaciones"
 history:
   - date: 2026-12-09
     status: DEV

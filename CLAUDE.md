@@ -23,8 +23,12 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - `published: false` keeps a file off the site (outlines, unfinished drafts).
 - `reviewAsk`: one line saying what kind of reviewer a DEV or QAS guide needs. It appears on the home page.
 - Margin notes: `<aside class="note"><strong>Term</strong> explanation.</aside>` right before the paragraph that uses the term, so it lines up with it.
+- Callouts: `<aside class="callout note|warning|best|pattern"><p>…</p></aside>` (information, warning, best practice, pattern). Decision trees: `<ol class="decision">`. Tables scroll inside their box on small screens.
+- Guide metadata shown on the page: `level`, `prerequisites`, `technologies`, `objectives`, `references` (official SAP links only), `sapVersions` (PRD only).
+- Roadmaps: `src/data/roadmaps.ts`. Each step links guides by `translationKey`. Publish a roadmap only when its steps have real guides or practice projects.
+- Owner settings (newsletter, sales email, legal details, prices, analytics): `site` in `src/i18n.ts`. Empty values hide the feature. See `OWNER-CHECKLIST.md`.
 - The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
-- Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Update `checked`.
+- Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Fill `workMode`, `contract`, `seniority`, `salary` and `posted` only when the posting states them; otherwise `null`. Update `checked`.
 - Authors: `src/data/authors.json` (name, role per language, link). Guides refer to an author by key. Never invent an author or a role.
 - Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
@@ -33,7 +37,7 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 
 The site earns from four things: newsletter sponsors, the site sponsor slot, paid job posts and FDE partner listings. Prices and payment links are in `src/i18n.ts` (`site.prices`, `site.checkout`).
 
-- **Sponsors** go in `src/data/sponsors.json` (`home` and `guides` slots, with `from` and `to` dates). They are always labelled. Never put a sponsor, affiliate link or paid mention inside guide text, and never let a sponsor affect a guide's status.
+- **Sponsors** go in `src/data/sponsors.json` (`home` and `guides` slots, with `from` and `to` dates). They are always labelled. Never put a sponsor, affiliate link or paid mention inside guide text, and never let a sponsor affect a guide's status. The sponsor slot is not rendered at the moment; it comes back when the owner opens sales (`site.salesEmail`).
 - **Paid jobs** go in `src/data/jobs.json` with `"source": "paid"`, an `expires` date 30 days after publishing, and `"featured": true` for featured posts. Check the role fits (building and running software in customer SAP landscapes) and the link works before adding it.
 - Never publish a sponsor or paid job unless the owner says it has been paid.
 - After a sponsor or paid job ends, remove it in a PR.

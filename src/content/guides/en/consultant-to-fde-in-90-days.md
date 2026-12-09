@@ -11,6 +11,21 @@ path: consultant
 pathOrder: 2
 readMinutes: 7
 reviewAsk: Needs someone who has made the move from SAP consultant to engineer.
+level: beginner
+technologies:
+  - "Python"
+  - "Git"
+  - "CAP"
+  - "SAP BTP"
+prerequisites:
+  - "Experience as an SAP consultant"
+objectives:
+  - "Follow a 90-day plan from first script to deployed service"
+  - "Build a portfolio repository"
+  - "Present your consulting experience as an asset"
+references:
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "CAP documentation (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
     status: DEV

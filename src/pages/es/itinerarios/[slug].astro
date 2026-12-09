@@ -1,0 +1,9 @@
+---
+import RoadmapPage from '../../../components/RoadmapPage.astro';
+import { roadmaps } from '../../../data/roadmaps';
+export function getStaticPaths() {
+  return roadmaps.map((roadmap) => ({ params: { slug: roadmap.slug.es }, props: { roadmap } }));
+}
+const { roadmap } = Astro.props;
+---
+<RoadmapPage lang="es" roadmap={roadmap} />

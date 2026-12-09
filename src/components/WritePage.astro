@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { routes, salesMailto, type Lang } from '../i18n';
+import { routes, site, salesMailto, issueUrl, type Lang } from '../i18n';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'en' ? 'es' : 'en';
@@ -58,23 +59,18 @@ const c = {
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.intro} altUrl={routes[other].write}>
-  <main class="wrap write">
-    <h1 class="x">{c.title}</h1>
-    <p class="s intro">{c.intro}</p>
-    <h2 class="sec-title">{c.wantTitle}</h2>
-    <ul class="s">{c.want.map((x) => <li>{x}</li>)}</ul>
-    <h2 class="sec-title">{c.howTitle}</h2>
-    <ol class="s">{c.how.map((x) => <li>{x}</li>)}</ol>
-    <h2 class="sec-title">{c.rulesTitle}</h2>
-    <ul class="s">{c.rules.map((x) => <li>{x}</li>)}</ul>
-    <p><a href={salesMailto(c.subject)} class="btn">{c.cta}</a></p>
-  </main>
+  <div class="wrap page-narrow">
+    <h1 class="h1">{c.title}</h1>
+    <p class="lead">{c.intro}</p>
+    <div class="prose">
+      <h2>{c.wantTitle}</h2>
+      <ul>{c.want.map((x) => <li>{x}</li>)}</ul>
+      <h2>{c.howTitle}</h2>
+      <ol>{c.how.map((x) => <li>{x}</li>)}</ol>
+      <h2>{c.rulesTitle}</h2>
+      <ul>{c.rules.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <p><a href={site.salesEmail ? salesMailto(c.subject) : issueUrl(c.subject)} class="btn btn-primary" rel="noopener">{c.cta}<Icon name="arrow-right" size={16} /></a></p>
+    {!site.salesEmail && <p class="muted small">{lang === 'es' ? 'Se abre una issue en GitHub. Si prefieres no publicar la idea, escribe solo el tema y te contactamos.' : 'Opens a GitHub issue. If you would rather not post the idea in public, give just the topic and we will get in touch.'}</p>}
+  </div>
 </Base>
-<style>
-  .write { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 18px; }
-  .write > * { max-width: 760px; }
-  h1 { margin: 0; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
-  .intro { margin: 0; font-size: 20px; line-height: 1.55; }
-  .sec-title { margin-top: 16px; }
-  ul, ol { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px; }
-</style>

@@ -11,6 +11,20 @@ path: engineer
 pathOrder: 2
 readMinutes: 6
 reviewAsk: Busca a un desarrollador que haya entregado aplicaciones con CAP y con RAP.
+level: intermediate
+technologies:
+  - "CAP"
+  - "RAP"
+  - "ABAP Cloud"
+  - "CDS"
+prerequisites:
+  - "SAP para ingenieros de software, o experiencia equivalente"
+objectives:
+  - "Saber cuándo encaja RAP y cuándo CAP"
+  - "Hacer las cinco preguntas que lo deciden"
+  - "Reconocer el patrón combinado RAP + CAP"
+references:
+  - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
     status: DEV

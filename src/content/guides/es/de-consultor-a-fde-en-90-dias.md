@@ -11,6 +11,21 @@ path: consultant
 pathOrder: 2
 readMinutes: 7
 reviewAsk: Busca a alguien que haya pasado de consultor SAP a ingeniero.
+level: beginner
+technologies:
+  - "Python"
+  - "Git"
+  - "CAP"
+  - "SAP BTP"
+prerequisites:
+  - "Experiencia como consultor SAP"
+objectives:
+  - "Seguir un plan de 90 días, del primer script a un servicio desplegado"
+  - "Construir un repositorio para tu portfolio"
+  - "Presentar tu experiencia de consultor como una ventaja"
+references:
+  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
     status: DEV

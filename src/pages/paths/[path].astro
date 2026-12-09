@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 const { path } = Astro.params as { path: (typeof PATHS)[number] };
 const guides = inPath(await getGuides('en'), path);
 ---
-<GuideList lang="en" title={ui.en.pathTitles[path]} guides={guides} ordered altUrl={`/es/rutas/${path}/`} />
+<GuideList lang="en" title={ui.en.paths[path].title} intro={ui.en.paths[path].what} guides={guides} ordered altUrl={`/es/rutas/${path}/`} />

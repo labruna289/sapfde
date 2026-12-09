@@ -11,6 +11,11 @@ path: hiring
 pathOrder: 1
 readMinutes: 6
 reviewAsk: Busca a un responsable de delivery o de partner que haya formado equipos FDE.
+level: beginner
+objectives:
+  - "Decidir si un FDE es la contratación adecuada"
+  - "Preparar accesos y responsables antes del primer día"
+  - "Valorar con criterio el primer mes"
 history:
   - date: 2026-12-09
     status: DEV
