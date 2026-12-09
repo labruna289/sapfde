@@ -17,8 +17,25 @@ const guides = await getGuides(lang);
 const path = d.path ? inPath(guides, d.path) : [];
 const next = path.find((g) => (g.data.pathOrder ?? 0) > (d.pathOrder ?? 0));
 const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime());
+const real = (s?: string) => (s && !s.includes('[') ? s : undefined);
+const dates = [d.verified, ...d.history.map((h) => h.date)].filter(Boolean) as Date[];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: d.title,
+  description: d.description,
+  inLanguage: lang,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(`/og-${lang}.png`, Astro.site).href,
+  ...(dates.length && {
+    datePublished: new Date(Math.min(...dates.map((x) => x.getTime()))).toISOString(),
+    dateModified: new Date(Math.max(...dates.map((x) => x.getTime()))).toISOString(),
+  }),
+  ...(real(d.author) && { author: { '@type': 'Person', name: d.author } }),
+  publisher: { '@type': 'Organization', name: 'sapfde', url: Astro.site?.href, logo: new URL('/icon-512.png', Astro.site).href },
+};
 ---
-<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl}>
+<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd}>
   <main class="wrap guide">
     {path.length > 0 && (
       <nav aria-label={t.pathTitles[d.path!]} class="pathnav">

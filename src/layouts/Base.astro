@@ -9,13 +9,27 @@ interface Props {
   description: string;
   // URL of the same page in the other language, if it exists
   altUrl?: string;
+  ogType?: 'website' | 'article';
+  // Structured data for search engines (schema.org), added as JSON-LD
+  jsonLd?: Record<string, unknown>;
 }
-const { lang, title, description, altUrl } = Astro.props;
+const { lang, title, description, altUrl, ogType = 'website', jsonLd } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherUrl = altUrl ?? routes[other].home;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} — sapfde`;
+const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+const enUrl = lang === 'en' ? canonical : altUrl ? new URL(altUrl, Astro.site) : undefined;
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'sapfde',
+  url: Astro.site?.href,
+  inLanguage: ['en', 'es'],
+  description: ui.en.tagline,
+};
+const isHome = Astro.url.pathname === routes[lang].home;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -27,11 +41,28 @@ const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} —
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
   {altUrl && <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />}
+  {enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="sapfde" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="sapfde" href="/rss.xml" />
+  {isHome && <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />}
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body>
   <header class="wrap masthead">
