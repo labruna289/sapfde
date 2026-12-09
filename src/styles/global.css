@@ -28,10 +28,14 @@
   --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
   --shadow-md: 0 8px 24px rgba(11, 18, 32, 0.08), 0 1px 2px rgba(11, 18, 32, 0.06);
 
-  /* Editorial status: SAP landscape colours, always paired with an icon and a word */
-  --dev: #15803d; --dev-bg: #dcfce7;
+  /* Editorial status, always paired with an icon and a word.
+     DEV is neutral (a draft is not approved), QAS amber (in review), PRD green (verified). */
+  --dev: #475569; --dev-bg: #eef2f6;
   --qas: #a35208; --qas-bg: #fef3c7;
-  --prd: #b91c1c; --prd-bg: #fee2e2;
+  --prd: #15803d; --prd-bg: #dcfce7;
+
+  /* Category hues for illustrations: data, development, integration, AI */
+  --c-data: #0f766e; --c-dev: #2563eb; --c-int: #7c3aed; --c-ai: #c2410c; --c-core: #475569;
 
   /* Type */
   --font-head: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
@@ -39,7 +43,14 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
   /* Spacing: multiples of 8 */
-  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s7: 56px; --s8: 64px; --s9: 72px; --s10: 80px; --s12: 96px;
+
+  /* Layout rhythm: every page section uses these, so the rhythm changes in one place */
+  --hero-y: 64px;          /* hero vertical padding, desktop */
+  --section-y: 56px;       /* space between page sections, desktop */
+  --title-gap: 8px;        /* section title → description */
+  --head-gap: 28px;        /* section header → content */
+  --card-pad: 22px;        /* inside cards */
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 14px;
@@ -55,20 +66,21 @@
   --accent: #2dd4bf;
   --accent-soft: rgba(45, 212, 191, 0.14);
   --bg: #0b1220;
-  --surface: #111a2e;
-  --surface-2: #17223a;
-  --border: #1e2a45;
-  --border-strong: #2c3a5a;
+  --surface: #121b2e;   /* raised a step from the page so panels read as panels, not just outlines */
+  --surface-2: #1a2540;
+  --border: #233050;
+  --border-strong: #33436a;
   --text: #e8edf5;
-  --text-2: #c3cddc;
-  --muted: #96a3b8;
+  --text-2: #cdd5e2;
+  --muted: #a3afc3;
   --focus: #93c5fd;
   --code-bg: #0e1729;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --dev: #4ade80; --dev-bg: rgba(74, 222, 128, 0.12);
+  --dev: #cbd5e1; --dev-bg: rgba(148, 163, 184, 0.16);
   --qas: #fbbf24; --qas-bg: rgba(251, 191, 36, 0.12);
-  --prd: #f87171; --prd-bg: rgba(248, 113, 113, 0.12);
+  --prd: #4ade80; --prd-bg: rgba(74, 222, 128, 0.12);
+  --c-data: #2dd4bf; --c-dev: #60a5fa; --c-int: #a78bfa; --c-ai: #fb923c; --c-core: #94a3b8;
   color-scheme: dark;
 }
 
@@ -149,10 +161,11 @@ kbd { display: inline-flex; align-items: center; min-width: 22px; height: 22px; 
 .status.plain { background: none; padding: 0; min-height: 0; }
 
 /* ---------- Section scaffolding ---------- */
-.section { padding: var(--s8) 0; }
-.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s5); }
-.section-head p { max-width: 560px; color: var(--muted); margin-top: var(--s1); }
-@media (max-width: 720px) { .section { padding: var(--s6) 0; } }
+ /* Each section carries half the gap above and below, so two neighbours are --section-y apart */
+.section { padding-block: calc(var(--section-y) / 2); }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--head-gap); }
+.section-head p { max-width: 680px; color: var(--muted); margin-top: var(--title-gap); }
+@media (max-width: 720px) { :root { --hero-y: 32px; --section-y: 40px; --head-gap: 20px; --card-pad: 18px; } }
 
 /* ---------- Article prose ---------- */
 .prose { max-width: var(--read); font-size: 17.5px; line-height: 1.75; color: var(--text-2); }

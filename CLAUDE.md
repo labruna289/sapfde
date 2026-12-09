@@ -26,6 +26,10 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Callouts: `<aside class="callout note|warning|best|pattern"><p>…</p></aside>` (information, warning, best practice, pattern). Decision trees: `<ol class="decision">`. Tables scroll inside their box on small screens.
 - Guide metadata shown on the page: `level`, `prerequisites`, `technologies`, `objectives`, `references` (official SAP links only), `sapVersions` (PRD only).
 - Roadmaps: `src/data/roadmaps.ts`. Each step links guides by `translationKey`. Publish a roadmap only when its steps have real guides or practice projects.
+- Home diagram: `src/components/HeroDiagram.astro`. Blocks link to a topic only when that topic has published guides. Keep relationships technically correct.
+- Category drawings: `src/components/CategoryArt.astro` (one per topic). Logo: `src/components/Logo.astro`; concepts and the previous logo are in `public/brand/`.
+- Spacing tokens (`--hero-y`, `--section-y`, `--head-gap`, `--title-gap`, `--card-pad`) live at the top of `src/styles/global.css`.
+- Status colours: DEV neutral grey, QAS amber, PRD green. Green means verified; do not use it for anything else editorial.
 - Owner settings (newsletter, sales email, legal details, prices, analytics): `site` in `src/i18n.ts`. Empty values hide the feature. See `OWNER-CHECKLIST.md`.
 - The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
 - Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Fill `workMode`, `contract`, `seniority`, `salary` and `posted` only when the posting states them; otherwise `null`. Update `checked`.

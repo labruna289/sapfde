@@ -1,0 +1,167 @@
+---
+// The SAP landscape an FDE works in, drawn as a system diagram.
+// Blocks with published guides link to them; blocks without guides are plain, never dead links.
+// Relationships shown: S/4HANA exposes APIs and events to Integration; CAP apps on BTP consume them;
+// S/4HANA shares data products with Business Data Cloud (SAP Datasphere); agents built with Joule
+// are grounded in that data. RAP runs on the S/4HANA stack; clean core keeps the core upgrade-safe.
+import { ui, topicUrl, guideUrl, type Lang } from '../i18n';
+import { liveTopics } from '../lib/topics';
+import { getGuides } from '../lib/guides';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const live = new Set((await liveTopics(lang)).map((x) => x.topic));
+const guides = await getGuides(lang);
+const guideBy = (key: string) => guides.find((g) => g.data.translationKey === key);
+const topicHref = (topic: string) => (live.has(topic as any) ? topicUrl(lang, topic) : undefined);
+const rapGuide = guideBy('cap-or-rap');
+
+type Kind = 'core' | 'dev' | 'int' | 'ai' | 'data';
+interface Node { id: string; x: number; y: number; w: number; h: number; title: string; sub: string; kind: Kind; href?: string }
+const nodes: Node[] = [
+  { id: 'core', x: 22, y: 104, w: 148, h: 64, title: 'Clean Core', sub: es ? 'núcleo actualizable' : 'upgrade-safe core', kind: 'core', href: topicHref('clean-core') },
+  { id: 'rap', x: 22, y: 184, w: 148, h: 64, title: 'RAP', sub: 'ABAP Cloud, on-stack', kind: 'dev', href: topicHref('abap-cloud') ?? (rapGuide ? guideUrl(lang, rapGuide.data.slug) : undefined) },
+  { id: 'int', x: 238, y: 56, w: 172, h: 56, title: 'Integration', sub: es ? 'APIs y eventos' : 'APIs and events', kind: 'int', href: topicHref('integration') },
+  { id: 'cap', x: 238, y: 124, w: 172, h: 56, title: 'CAP', sub: es ? 'apps side-by-side' : 'side-by-side apps', kind: 'dev', href: topicHref('extensions') },
+  { id: 'joule', x: 238, y: 188, w: 172, h: 48, title: 'Joule', sub: es ? 'asistente' : 'assistant', kind: 'ai', href: topicHref('agents') },
+  { id: 'agents', x: 238, y: 244, w: 172, h: 48, title: es ? 'Agentes de IA' : 'AI agents', sub: 'Joule Studio', kind: 'ai', href: topicHref('agents') },
+  { id: 'dsp', x: 478, y: 136, w: 140, h: 64, title: 'SAP Datasphere', sub: es ? 'modelos de datos' : 'data models', kind: 'data', href: topicHref('data') },
+];
+interface Edge { id: string; d: string; kind: Kind; dashed?: boolean; label: string; lx: number; ly: number; nodes: string[] }
+const edges: Edge[] = [
+  { id: 'e1', d: 'M184 136 C211 136 211 84 234 84', kind: 'int', label: 'APIs', lx: 209, ly: 110, nodes: ['core', 'rap', 'int'] },
+  { id: 'e2', d: 'M324 112 V120', kind: 'int', label: '', lx: 0, ly: 0, nodes: ['int', 'cap'] },
+  { id: 'e3', d: 'M96 64 V6 H548 V60', kind: 'data', dashed: true, label: es ? 'productos de datos' : 'data products', lx: 324, ly: 6, nodes: ['core', 'dsp'] },
+  { id: 'e4', d: 'M478 176 C446 176 446 268 414 268', kind: 'data', dashed: true, label: es ? 'contexto' : 'grounding', lx: 446, ly: 226, nodes: ['dsp', 'agents'] },
+];
+const groups = [
+  { x: 8, y: 64, w: 176, h: 200, title: 'SAP S/4HANA', cap: 'ERP' },
+  { x: 224, y: 16, w: 200, h: 288, title: 'SAP BTP', cap: es ? 'plataforma' : 'platform' },
+  { x: 464, y: 64, w: 168, h: 152, title: 'SAP Business', title2: 'Data Cloud', cap: '' },
+];
+const legend: [Kind, string][] = [
+  ['core', 'Core'],
+  ['dev', es ? 'Desarrollo' : 'Development'],
+  ['int', es ? 'Integración' : 'Integration'],
+  ['ai', es ? 'IA' : 'AI'],
+  ['data', es ? 'Datos' : 'Data'],
+];
+---
+<figure class="diagram" data-diagram>
+  <svg viewBox="0 -8 640 320" role="group" aria-label={t.home.diagramLabel}>
+    <defs>
+      <pattern id="hd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" class="dot" /></pattern>
+      {(['int', 'data'] as const).map((k) => (
+        <marker id={`hd-arr-${k}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class={`k-${k} fillk`} /></marker>
+      ))}
+    </defs>
+    <rect y="-8" width="640" height="320" rx="16" fill="url(#hd-dots)" class="grid" />
+
+    {groups.map((g) => (
+      <g class="group">
+        <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="14" />
+        <text x={g.x + 14} y={g.y + 24} class="g-title">{g.title}</text>
+        {g.title2 && <text x={g.x + 14} y={g.y + 40} class="g-title">{g.title2}</text>}
+        {g.cap && <text x={g.x + g.w - 14} y={g.y + 24} class="g-cap" text-anchor="end">{g.cap}</text>}
+      </g>
+    ))}
+
+    {edges.map((e) => (
+      <g class={`edge k-${e.kind}`} data-edge={e.nodes.join(' ')}>
+        <path d={e.d} class:list={['line', { dashed: e.dashed }]} marker-end={`url(#hd-arr-${e.kind})`} />
+        {e.label && (
+          <g class="e-label">
+            <rect x={e.lx - (e.label.length * 3.3 + 8)} y={e.ly - 9} width={e.label.length * 6.6 + 16} height="18" rx="9" />
+            <text x={e.lx} y={e.ly + 4} text-anchor="middle">{e.label}</text>
+          </g>
+        )}
+      </g>
+    ))}
+
+    {nodes.map((n) => {
+      const body = (
+        <>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="9" class="n-box" />
+          <rect x={n.x} y={n.y + 12} width="3" height={n.h - 24} rx="1.5" class="n-bar" />
+          <text x={n.x + 16} y={n.y + n.h / 2 - 3} class="n-title">{n.title}</text>
+          <text x={n.x + 16} y={n.y + n.h / 2 + 14} class="n-sub">{n.sub}</text>
+          {n.href && <path d={`M${n.x + n.w - 20} ${n.y + 14} h6 v6 M${n.x + n.w - 14} ${n.y + 14} l-6 6`} class="n-go" />}
+        </>
+      );
+      return n.href ? (
+        <a href={n.href} class={`node linked k-${n.kind}`} data-node={n.id}><title>{n.title}: {n.sub}</title>{body}</a>
+      ) : (
+        <g class={`node k-${n.kind}`} data-node={n.id}>{body}</g>
+      );
+    })}
+  </svg>
+  <figcaption>
+    <ul class="legend">
+      {legend.map(([k, label]) => <li><span class={`sw k-${k}`} aria-hidden="true"></span>{label}</li>)}
+    </ul>
+    <span class="hint">{t.home.diagramHint}</span>
+  </figcaption>
+</figure>
+
+<script is:inline>
+  // Highlight the connections of the block under the pointer or keyboard focus.
+  (function () {
+    var fig = document.querySelector('[data-diagram]');
+    if (!fig) return;
+    var edges = fig.querySelectorAll('[data-edge]');
+    function on(id) { fig.classList.add('focusing'); edges.forEach(function (e) { e.classList.toggle('lit', e.dataset.edge.split(' ').indexOf(id) > -1); }); }
+    function off() { fig.classList.remove('focusing'); edges.forEach(function (e) { e.classList.remove('lit'); }); }
+    fig.querySelectorAll('[data-node]').forEach(function (n) {
+      n.addEventListener('mouseenter', function () { on(n.dataset.node); });
+      n.addEventListener('mouseleave', off);
+      n.addEventListener('focus', function () { on(n.dataset.node); });
+      n.addEventListener('blur', off);
+    });
+  })();
+</script>
+
+<style>
+  .diagram { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+  .dot { fill: var(--border-strong); }
+  .grid { opacity: 0.55; }
+  .k-core { --k: var(--c-core); }
+  .k-dev { --k: var(--c-dev); }
+  .k-int { --k: var(--c-int); }
+  .k-ai { --k: var(--c-ai); }
+  .k-data { --k: var(--c-data); }
+  .fillk { fill: var(--k); }
+
+  .group rect { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--border-strong); stroke-width: 1; }
+  .g-title { font: 650 13.5px var(--font-head); fill: var(--text); letter-spacing: -0.01em; }
+  .g-cap { font-size: 11px; fill: var(--muted); }
+
+  .line { fill: none; stroke: var(--k); stroke-width: 1.5; opacity: 0.75; transition: opacity 150ms var(--ease), stroke-width 150ms var(--ease); }
+  .line.dashed { stroke-dasharray: 5 5; }
+  .e-label rect { fill: var(--bg); stroke: color-mix(in srgb, var(--k) 45%, transparent); }
+  .e-label text { font-size: 11px; font-weight: 600; fill: var(--k); }
+  .focusing .edge:not(.lit) .line { opacity: 0.2; }
+  .edge.lit .line { opacity: 1; stroke-width: 2.25; }
+
+  .n-box { fill: var(--bg); stroke: color-mix(in srgb, var(--k) 40%, var(--border-strong)); stroke-width: 1; transition: stroke 150ms var(--ease), fill 150ms var(--ease); }
+  .n-bar { fill: var(--k); }
+  .n-title { font: 650 13.5px var(--font-head); fill: var(--text); }
+  .n-sub { font-size: 11.5px; fill: var(--muted); }
+  .n-go { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; transition: transform 150ms var(--ease), stroke 150ms var(--ease); }
+  .node { outline: none; }
+  .linked { cursor: pointer; }
+  .linked:hover .n-box, .linked:focus-visible .n-box { stroke: var(--k); stroke-width: 1.75; fill: color-mix(in srgb, var(--k) 7%, var(--bg)); }
+  .linked:hover .n-go, .linked:focus-visible .n-go { stroke: var(--k); transform: translate(1px, -1px); }
+  .linked:focus-visible .n-box { stroke-width: 2.5; stroke: var(--focus); }
+  :global([data-theme='dark']) .n-box { fill: var(--surface); }
+  :global([data-theme='dark']) .group rect { fill: color-mix(in srgb, var(--surface-2) 35%, transparent); }
+  :global([data-theme='dark']) .e-label rect { fill: var(--surface); }
+
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 12.5px; color: var(--muted); }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--k); }
+  @media (prefers-reduced-motion: reduce) { .line, .n-box, .n-go { transition: none; } .linked:hover .n-go { transform: none; } }
+</style>

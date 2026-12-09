@@ -7,6 +7,7 @@ translationKey: joule-agent-two-weeks
 status: DEV
 author: editor
 topic: agents
+featured: true
 readMinutes: 8
 reviewAsk: Needs someone who has taken a Joule agent to production.
 level: intermediate

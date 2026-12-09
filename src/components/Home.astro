@@ -1,12 +1,14 @@
 ---
-import { ui, routes, topicUrl, pathUrl, roadmapUrl, type Lang } from '../i18n';
+import { ui, routes, site, topicUrl, pathUrl, roadmapUrl, formatDate, issueUrl, type Lang } from '../i18n';
 import { PATHS } from '../content.config';
-import { getGuides } from '../lib/guides';
+import { getGuides, inPath } from '../lib/guides';
 import { liveTopics } from '../lib/topics';
-import { liveJobs } from '../lib/jobs';
+import { liveJobs, jobsChecked } from '../lib/jobs';
 import { roadmaps, totalWeeks } from '../data/roadmaps';
 import GuideItem from './GuideItem.astro';
 import Newsletter from './Newsletter.astro';
+import HeroDiagram from './HeroDiagram.astro';
+import Status from './Status.astro';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
@@ -15,90 +17,66 @@ const t = ui[lang];
 const r = routes[lang];
 
 const guides = await getGuides(lang);
-const rank = { PRD: 0, QAS: 1, DEV: 2 } as const;
-const featured = [...guides]
-  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || rank[a.data.status] - rank[b.data.status] || (a.data.pathOrder ?? 9) - (b.data.pathOrder ?? 9))
+// Featured: one guide on the role, one technical, one on AI, data or architecture.
+const slot = (topic: string) => (topic === 'careers' ? 0 : topic === 'extensions' || topic === 'abap-cloud' || topic === 'integration' ? 1 : 2);
+const featured = guides
+  .filter((g) => g.data.featured)
+  .sort((a, b) => slot(a.data.topic) - slot(b.data.topic))
   .slice(0, 3);
-const topics = await liveTopics(lang);
+const all = await liveTopics(lang);
+const topics = all.filter((x) => x.topic !== 'careers');
+const careers = all.find((x) => x.topic === 'careers');
 const jobs = liveJobs().slice(0, 4);
-const topicIcon: Record<string, string> = { agents: 'sparkles', data: 'database', extensions: 'blocks', integration: 'cable', 'clean-core': 'shield', 'abap-cloud': 'code-xml', careers: 'briefcase' };
+const counts = { DEV: 0, QAS: 0, PRD: 0 } as Record<'DEV' | 'QAS' | 'PRD', number>;
+guides.forEach((g) => counts[g.data.status]++);
+const topicIcon: Record<string, string> = { agents: 'sparkles', data: 'database', extensions: 'blocks', integration: 'cable', 'clean-core': 'layers', 'abap-cloud': 'code-xml' };
 const pathIcon: Record<string, string> = { consultant: 'route', engineer: 'code-xml', hiring: 'users' };
+const modeLabel = { remote: t.jobs.remote, hybrid: t.jobs.hybrid, onsite: t.jobs.onsite } as const;
+const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance } as const;
+const trust = t.home.trustItems;
+const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-branch', open: 'message-square' } as const;
 ---
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">{t.home.eyebrow}</p>
-      <h1 class="h-display">{t.home.title}</h1>
+      <h1 class:list={['h-display hero-title', { long: t.home.titleB.length > 20 }]}><span>{t.home.titleA}</span> <span class="hl">{t.home.titleB}</span></h1>
       <p class="lead">{t.home.text}</p>
       <div class="ctas">
-        <a href={r.guide} class="btn btn-primary">{t.home.cta1}<Icon name="arrow-right" size={16} /></a>
-        <a href="#paths" class="btn btn-secondary">{t.home.cta2}</a>
+        <a href={r.guide} class="btn btn-primary btn-lg">{t.home.cta1}<Icon name="arrow-right" size={16} class="arr" /></a>
+        <a href="#paths" class="btn btn-secondary btn-lg cta2">{t.home.cta2}</a>
       </div>
     </div>
-
-    <figure class="hero-art">
-      <svg viewBox="0 0 560 360" role="img" aria-label={t.home.diagramLabel}>
-        <defs>
-          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--border-strong)" /></pattern>
-          <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="var(--muted)" /></marker>
-        </defs>
-        <rect width="560" height="360" rx="14" fill="url(#dots)" opacity="0.7" />
-        <!-- connections -->
-        <path d="M150 180 H196" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
-        <path d="M374 140 C396 140 398 92 416 90" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
-        <path d="M374 220 C396 220 398 270 416 272" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
-        <path d="M86 138 C90 52 260 34 416 72" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 5" fill="none" marker-end="url(#arr)" />
-        <text x="250" y="40" text-anchor="middle" font-size="11" fill="var(--accent)" font-family="var(--font-body)" font-weight="600">data products</text>
-        <text x="173" y="171" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--font-body)">APIs</text>
-        <text x="173" y="198" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--font-body)">events</text>
-        <!-- S/4HANA -->
-        <rect x="20" y="140" width="130" height="80" rx="10" fill="var(--bg)" stroke="var(--border-strong)" />
-        <text x="36" y="172" font-size="14" font-weight="650" fill="var(--text)" font-family="var(--font-head)">S/4HANA</text>
-        <text x="36" y="194" font-size="11" fill="var(--muted)" font-family="var(--font-body)">clean core</text>
-        <!-- SAP BTP -->
-        <rect x="200" y="86" width="174" height="188" rx="12" fill="var(--bg)" stroke="var(--primary)" stroke-width="1.5" />
-        <text x="218" y="116" font-size="15" font-weight="650" fill="var(--text)" font-family="var(--font-head)">SAP BTP</text>
-        <g font-family="var(--font-body)" font-size="12" fill="var(--text-2)">
-          <rect x="216" y="132" width="142" height="36" rx="7" fill="var(--surface)" /><text x="230" y="155">Integration</text>
-          <rect x="216" y="176" width="142" height="36" rx="7" fill="var(--surface)" /><text x="230" y="199">Extensions (CAP)</text>
-          <rect x="216" y="220" width="142" height="36" rx="7" fill="var(--surface)" /><text x="230" y="243">AI services</text>
-        </g>
-        <!-- Business Data Cloud -->
-        <rect x="420" y="50" width="122" height="76" rx="10" fill="var(--bg)" stroke="var(--border-strong)" />
-        <text x="434" y="80" font-size="13" font-weight="650" fill="var(--text)" font-family="var(--font-head)">Business</text>
-        <text x="434" y="98" font-size="13" font-weight="650" fill="var(--text)" font-family="var(--font-head)">Data Cloud</text>
-        <text x="434" y="116" font-size="11" fill="var(--muted)" font-family="var(--font-body)">Datasphere</text>
-        <!-- Joule & AI -->
-        <rect x="420" y="234" width="122" height="76" rx="10" fill="var(--bg)" stroke="var(--border-strong)" />
-        <text x="434" y="264" font-size="13" font-weight="650" fill="var(--text)" font-family="var(--font-head)">Joule</text>
-        <text x="434" y="282" font-size="13" font-weight="650" fill="var(--text)" font-family="var(--font-head)">&amp; agents</text>
-        <circle cx="526" cy="250" r="4" fill="var(--accent)" />
-      </svg>
-    </figure>
+    <div class="hero-art"><HeroDiagram lang={lang} /></div>
   </div>
 </section>
 
-<section id="paths" class="section paths-sec">
+<section id="paths" class="section paths-sec" aria-labelledby="paths-title">
   <div class="wrap">
-    <div class="section-head"><div><h2 class="h2">{t.home.pathsTitle}</h2><p>{t.home.pathsText}</p></div></div>
-    <div class="paths">
+    <div class="section-head"><div><h2 id="paths-title" class="h2">{t.home.pathsTitle}</h2><p>{t.home.pathsText}</p></div></div>
+    <ul class="paths">
       {PATHS.map((p) => (
-        <a href={pathUrl(lang, p)} class="path">
-          <span class="path-icon"><Icon name={pathIcon[p]} size={20} /></span>
-          <span class="path-who">{t.paths[p].who}</span>
-          <span class="path-what">{t.paths[p].what}</span>
-          <Icon name="arrow-right" size={18} class="path-arrow" />
-        </a>
+        <li>
+          <a href={pathUrl(lang, p)} class={`path p-${p}`}>
+            <span class="path-icon"><Icon name={pathIcon[p]} size={20} /></span>
+            <span class="path-text">
+              <span class="path-who">{t.paths[p].who}</span>
+              <span class="path-what">{t.paths[p].what}</span>
+              <span class="path-dest">{t.home.pathGuides(inPath(guides, p).length)}</span>
+            </span>
+            <Icon name="arrow-right" size={18} class="path-arrow" />
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="featured-title">
   <div class="wrap">
     <div class="section-head">
-      <div><h2 class="h2">{t.home.featuredTitle}</h2><p>{t.home.featuredText}</p></div>
-      <a href={r.guide} class="link-arrow">{t.home.allGuides}<Icon name="arrow-right" size={16} /></a>
+      <div><h2 id="featured-title" class="h2">{t.home.featuredTitle}</h2><p>{t.home.featuredText}</p></div>
+      <a href={r.guide} class="link-arrow">{t.home.allGuides}<Icon name="arrow-right" size={16} class="arr" /></a>
     </div>
     <div class="featured">
       {featured.map((g) => <GuideItem guide={g} lang={lang} variant="card" />)}
@@ -106,17 +84,54 @@ const pathIcon: Record<string, string> = { consultant: 'route', engineer: 'code-
   </div>
 </section>
 
-<section class="section tech-sec">
-  <div class="wrap tech-grid">
-    <div class="tech-intro"><h2 class="h2">{t.home.techTitle}</h2><p>{t.home.techText}</p></div>
+<section class="section" aria-labelledby="roadmaps-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 id="roadmaps-title" class="h2">{t.home.roadmapsTitle}</h2><p>{t.home.roadmapsText}</p></div>
+      <a href={r.roadmaps} class="link-arrow">{t.home.allRoadmaps}<Icon name="arrow-right" size={16} class="arr" /></a>
+    </div>
+    <div class="roadmaps">
+      {roadmaps.map((rm) => (
+        <article class="rm" data-rm={rm.slug.en} data-total={rm.modules.length}>
+          <div class="rm-head">
+            <p class="rm-aud"><Icon name="user-round" size={14} />{rm.audience[lang]}</p>
+            <h3 class="h3"><a href={roadmapUrl(lang, rm.slug[lang])} class="rm-link">{rm.title[lang]}</a></h3>
+            <p class="rm-sum">{rm.summary[lang]}</p>
+          </div>
+          <ol class="track" aria-label={t.roadmaps.modules(rm.modules.length)}>
+            {rm.modules.slice(0, 3).map((m, i) => (
+              <li class="step" data-step={m.id}><span class="node" aria-hidden="true">{i + 1}</span><span class="step-t">{m.title[lang]}</span></li>
+            ))}
+            <li class="step more"><span class="node" aria-hidden="true">…</span><span class="step-t">{t.roadmaps.more(rm.modules.length - 3)}</span></li>
+          </ol>
+          <div class="rm-progress" data-rm-progress hidden>
+            <div class="bar" aria-hidden="true"><span data-rm-fill></span></div>
+            <span class="p-text" data-rm-text></span>
+          </div>
+          <div class="rm-foot">
+            <p class="rm-meta">
+              <span><Icon name="layers" size={15} />{t.roadmaps.modules(rm.modules.length)}</span>
+              <span><Icon name="clock" size={15} />~{totalWeeks(rm)} {t.roadmaps.weeks}</span>
+              <span><Icon name="gauge" size={15} />{t.level[rm.difficulty]}</span>
+            </p>
+            <span class="btn btn-secondary btn-sm rm-cta" aria-hidden="true"><span data-rm-cta>{t.roadmaps.start}</span><Icon name="arrow-right" size={15} class="arr" /></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section tech-sec" aria-labelledby="tech-title">
+  <div class="wrap">
+    <div class="section-head"><div><h2 id="tech-title" class="h2">{t.home.techTitle}</h2><p>{t.home.techText}</p></div></div>
     <ul class="tech">
       {topics.map(({ topic, count }) => (
         <li>
           <a href={topicUrl(lang, topic)}>
-            <span class="t-icon"><Icon name={topicIcon[topic]} size={18} /></span>
+            <span class="t-top"><span class={`t-icon t-${topic}`}><Icon name={topicIcon[topic]} size={18} /></span><span class="t-count">{t.home.guidesCount(count)}</span></span>
             <span class="t-name">{t.topics[topic]}</span>
             <span class="t-desc">{t.topicDesc[topic]}</span>
-            <span class="t-count">{t.home.guidesCount(count)}</span>
           </a>
         </li>
       ))}
@@ -124,47 +139,34 @@ const pathIcon: Record<string, string> = { consultant: 'route', engineer: 'code-
   </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="jobs-title">
   <div class="wrap">
     <div class="section-head">
-      <div><h2 class="h2">{t.home.roadmapsTitle}</h2><p>{t.home.roadmapsText}</p></div>
-      <a href={r.roadmaps} class="link-arrow">{t.home.allRoadmaps}<Icon name="arrow-right" size={16} /></a>
-    </div>
-    <div class="roadmaps">
-      {roadmaps.map((rm) => (
-        <a href={roadmapUrl(lang, rm.slug[lang])} class="rm">
-          <div class="rm-head">
-            <h3 class="h3">{rm.title[lang]}</h3>
-            <p>{rm.summary[lang]}</p>
-          </div>
-          <ol class="rm-steps">
-            {rm.modules.map((m) => <li><span class="dot" aria-hidden="true"></span>{m.title[lang]}</li>)}
-          </ol>
-          <div class="rm-meta">
-            <span><Icon name="layers" size={15} />{t.roadmaps.modules(rm.modules.length)}</span>
-            <span><Icon name="clock" size={15} />~{totalWeeks(rm)} {lang === 'es' ? 'semanas' : 'weeks'}</span>
-            <span><Icon name="gauge" size={15} />{t.level[rm.difficulty]}</span>
-          </div>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div><h2 class="h2">{t.home.jobsTitle}</h2><p>{t.home.jobsText}</p></div>
-      <a href={r.jobs} class="link-arrow">{t.home.allJobs}<Icon name="arrow-right" size={16} /></a>
+      <div>
+        <h2 id="jobs-title" class="h2">{t.home.jobsTitle}</h2>
+        <p>{t.home.jobsText} <span class="checked">{t.home.jobsChecked}: <time datetime={jobsChecked}>{formatDate(new Date(jobsChecked), lang, true)}</time></span></p>
+      </div>
+      <div class="head-links">
+        {careers && <a href={topicUrl(lang, 'careers')} class="link-plain"><Icon name="briefcase" size={16} />{t.home.careersLink(careers.count)}</a>}
+        <a href={r.jobs} class="btn btn-secondary btn-sm">{t.home.allJobs}<Icon name="arrow-right" size={15} class="arr" /></a>
+      </div>
     </div>
     <ul class="jobs">
       {jobs.map((j) => (
         <li>
-          <a href={j.url} rel={j.source === 'paid' ? 'sponsored noopener' : 'noopener'} target="_blank">
-            <span class="j-role">{j.role}<Icon name="external-link" size={14} /></span>
-            <span class="j-co"><Icon name="building-2" size={15} />{j.company}</span>
-            <span class="j-loc"><Icon name="map-pin" size={15} />{j.location[lang]}</span>
+          <a href={j.url} rel={j.source === 'paid' ? 'sponsored noopener' : 'noopener'} target="_blank" class="job">
+            <span class="j-main">
+              <span class="j-role">{j.role}</span>
+              <span class="j-facts">
+                <span class="j-co"><Icon name="building-2" size={15} />{j.company}</span>
+                <span><Icon name="map-pin" size={15} />{j.location[lang]}</span>
+                {j.workMode && <span>{modeLabel[j.workMode]}</span>}
+                {j.contract && <span>{contractLabel[j.contract]}</span>}
+                {j.posted && <span>{t.jobs.posted} {formatDate(new Date(j.posted), lang, true)}</span>}
+              </span>
+            </span>
             <span class="j-tech">{j.technologies.map((x) => <span class="chip">{x}</span>)}</span>
+            <span class="j-go">{t.home.viewPosting}<Icon name="external-link" size={14} /><span class="visually-hidden"> ({lang === 'es' ? 'se abre en otra pestaña' : 'opens in a new tab'})</span></span>
           </a>
         </li>
       ))}
@@ -172,69 +174,215 @@ const pathIcon: Record<string, string> = { consultant: 'route', engineer: 'code-
   </div>
 </section>
 
-<section id="newsletter" class="section nl-sec">
+<section class="section" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="trust">
+      <div class="trust-intro">
+        <h2 id="trust-title" class="h3">{t.home.trustTitle}</h2>
+        <p>{t.home.trustText}</p>
+        <ul class="trust-list">
+          {(Object.keys(trust) as (keyof typeof trust)[]).map((k) => (
+            <li title={trust[k][1]}><Icon name={trustIcon[k]} size={16} />{trust[k][0]}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="trust-side">
+        <p class="pipe-label">{t.home.pipeline}</p>
+        <div class="pipeline" role="group" aria-label={t.home.pipeline}>
+          {(['DEV', 'QAS', 'PRD'] as const).map((s, i) => (
+            <>
+              {i > 0 && <Icon name="chevron-right" size={16} class="pipe-arrow" />}
+              <span class="pipe"><Status lang={lang} status={s} /><strong>{counts[s]}</strong></span>
+            </>
+          ))}
+        </div>
+        <p class="trust-links">
+          <a href={r.verify} class="link-arrow">{t.home.methodology}<Icon name="arrow-right" size={16} class="arr" /></a>
+          <a href={site.repo} class="link-plain" rel="noopener">GitHub<Icon name="external-link" size={14} /></a>
+          <a href={issueUrl(lang === 'es' ? 'Problema en sapfde' : 'Problem on sapfde')} class="link-plain" rel="noopener">{t.home.report}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter" class="section nl-sec" aria-label={t.newsletter.title}>
   <div class="wrap"><Newsletter lang={lang} /></div>
 </section>
 
+<script is:inline define:vars={{ L: { start: t.roadmaps.start, cont: t.roadmaps.continue, review: t.roadmaps.review }, es: lang === 'es' }}>
+  // Roadmap cards: real progress from this browser picks the call to action. Nothing is pre-filled.
+  document.querySelectorAll('[data-rm]').forEach(function (card) {
+    var done = [];
+    try { done = JSON.parse(localStorage.getItem('sapfde:roadmap:' + card.dataset.rm) || '[]'); } catch (e) {}
+    var total = Number(card.dataset.total), n = done.length;
+    card.querySelector('[data-rm-cta]').textContent = n === 0 ? L.start : n >= total ? L.review : L.cont;
+    card.querySelectorAll('[data-step]').forEach(function (s) { if (done.indexOf(s.dataset.step) > -1) s.classList.add('done'); });
+    if (n > 0) {
+      card.querySelector('[data-rm-progress]').hidden = false;
+      card.querySelector('[data-rm-fill]').style.width = Math.round(n / total * 100) + '%';
+      card.querySelector('[data-rm-text]').textContent = es ? n + ' de ' + total + ' hechos' : n + ' of ' + total + ' done';
+    }
+  });
+</script>
+
 <style>
-  .hero { padding: var(--s12) 0 var(--s8); border-bottom: 1px solid var(--border); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s6); align-items: center; }
-  .hero-copy { display: flex; flex-direction: column; gap: var(--s3); }
-  .hero-copy .lead { max-width: 560px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s1); }
-  .hero-art { margin: 0; }
-  .hero-art svg { display: block; width: 100%; height: auto; }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: var(--s8); } }
+  /* Hero */
+  .hero { padding: var(--hero-y) 0; border-bottom: 1px solid var(--border); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--s6); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: var(--s2); }
+  .hero-title { font-size: clamp(36px, 4.4vw, 62px); }
+  .hero-title span { display: block; }
+  .hero-title.long { font-size: clamp(34px, 4.3vw, 54px); }
+  .hl { color: var(--primary); }
+  .hero-copy .lead { max-width: 480px; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--s1); }
+  .btn-lg { min-height: 48px; padding: 0 22px; font-size: 15.5px; }
+  .hero-art { min-width: 0; }
+  @media (max-width: 1180px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); } }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: var(--s5); } .hero-art { max-width: 640px; } }
+  @media (max-width: 720px) {
+    .hero { padding: var(--s4) 0 var(--s5); }
+    .hero-copy { gap: 12px; }
+    .hero-title { font-size: clamp(34px, 10.5vw, 44px); }
+    .hero-copy .lead { font-size: 16.5px; }
+    .hero-art { display: none; }
+    .cta2 { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  }
 
-  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-  .path { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 4px 16px; padding: var(--s4) var(--s3); color: var(--text); }
-  .path + .path { border-left: 1px solid var(--border); }
-  .path:hover { background: var(--surface); color: var(--text); }
-  .path-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius); background: var(--surface); color: var(--primary); }
-  .path:hover .path-icon { background: var(--bg); }
-  .path-who { font: 620 18px var(--font-head); letter-spacing: -0.015em; }
-  .path-what { color: var(--muted); font-size: 15px; }
-  .path :global(.path-arrow) { position: absolute; right: var(--s3); top: var(--s4); color: var(--muted); transition: transform 150ms var(--ease); }
-  .path:hover :global(.path-arrow) { transform: translateX(3px); color: var(--link); }
-  @media (max-width: 860px) { .paths { grid-template-columns: 1fr; } .path + .path { border-left: 0; border-top: 1px solid var(--border); } }
+  /* Choose your path */
+  .paths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+  .path { position: relative; display: flex; gap: 16px; height: 100%; padding: var(--card-pad); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); color: var(--text); transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
+  .path:hover { border-color: var(--k); color: var(--text); background: color-mix(in srgb, var(--k) 4%, var(--bg)); }
+  .path:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .p-consultant { --k: var(--c-dev); } .p-engineer { --k: var(--c-int); } .p-hiring { --k: var(--c-data); }
+  .path-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: color-mix(in srgb, var(--k) 12%, var(--bg)); color: var(--k); }
+  .path-text { display: flex; flex-direction: column; gap: 4px; padding-right: 20px; }
+  .path-who { font: 620 18px/1.3 var(--font-head); letter-spacing: -0.015em; }
+  .path-what { color: var(--text-2); font-size: 15px; line-height: 1.45; }
+  .path-dest { margin-top: 4px; font-size: 13px; font-weight: 550; color: var(--muted); }
+  .path :global(.path-arrow) { position: absolute; right: var(--card-pad); top: var(--card-pad); color: var(--muted); transition: transform 150ms var(--ease), color 150ms var(--ease); }
+  .path:hover :global(.path-arrow), .path:focus-visible :global(.path-arrow) { transform: translateX(3px); color: var(--k); }
+  :global([data-theme='dark']) .path { background: var(--surface); }
+  :global([data-theme='dark']) .path-icon { background: color-mix(in srgb, var(--k) 16%, var(--surface)); }
+  @media (max-width: 900px) { .paths { grid-template-columns: 1fr; gap: 10px; } .path { padding: 16px; } .path-dest { display: none; } }
 
+  /* Featured */
   .featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
-  @media (max-width: 980px) { .featured { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .featured { grid-template-columns: 1fr; gap: 12px; } }
 
-  .tech-sec { background: var(--surface); margin: var(--s4) 0; padding: var(--s8) 0; }
-  .tech-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: var(--s6); }
-  .tech-intro p { margin-top: var(--s1); color: var(--muted); }
-  .tech { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .tech li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .tech a { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; height: 100%; padding: var(--s2) var(--s3); background: var(--bg); color: var(--text); }
-  .tech a:hover { background: color-mix(in srgb, var(--primary) 4%, var(--bg)); }
-  .t-icon { grid-row: 1 / 3; color: var(--accent); padding-top: 2px; }
-  .t-name { font-weight: 620; }
-  .t-desc { grid-column: 2 / 4; font-size: 14px; color: var(--muted); line-height: 1.5; }
-  .t-count { grid-row: 1; grid-column: 3; font-size: 12.5px; color: var(--muted); }
-  @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; gap: var(--s3); } }
-  @media (max-width: 600px) { .tech { grid-template-columns: 1fr; } }
-
+  /* Roadmaps */
   .roadmaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
-  .rm { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text); }
-  .rm:hover { border-color: var(--border-strong); color: var(--text); box-shadow: var(--shadow-sm); }
-  .rm-head p { margin-top: var(--s1); color: var(--muted); font-size: 15px; }
-  .rm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
-  .rm-steps li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 30px; font-size: 14.5px; color: var(--text-2); }
-  .rm-steps li + li::before { content: ''; position: absolute; left: 4px; top: -11px; height: 22px; width: 1px; background: var(--border-strong); }
-  .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--primary); background: var(--bg); position: relative; z-index: 1; }
-  .rm-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: var(--s2); border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  .rm { position: relative; display: flex; flex-direction: column; gap: 20px; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); transition: border-color 150ms var(--ease); }
+  .rm:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+  .rm:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .rm-head { display: flex; flex-direction: column; gap: 8px; }
+  .rm-aud { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .rm-link { color: var(--text); }
+  .rm-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .rm-link:focus-visible { outline: none; }
+  .rm-sum { color: var(--text-2); font-size: 15px; }
+  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.35; color: var(--text-2); }
+  .step:not(:last-child)::after { content: ''; position: absolute; top: 13px; left: 32px; right: -4px; height: 2px; background: var(--border-strong); }
+  .node { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--primary); border-radius: 50%; background: var(--bg); font: 650 12.5px var(--font-head); color: var(--primary); transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
+  .step.done .node { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step.done:not(:last-child)::after { background: var(--accent); }
+  .more .node { border-style: dashed; border-color: var(--border-strong); color: var(--muted); }
+  .more .step-t { color: var(--muted); }
+  .rm-progress { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 300ms var(--ease); }
+  .p-text { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .rm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+  .rm-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); }
   .rm-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  @media (max-width: 860px) { .roadmaps { grid-template-columns: 1fr; } .rm { padding: var(--s3); } }
+  .rm:hover .rm-cta { border-color: var(--primary); color: var(--primary); }
+  :global([data-theme='dark']) .rm { background: var(--surface); }
+  :global([data-theme='dark']) .node { background: var(--surface); }
+  @media (max-width: 980px) { .roadmaps { grid-template-columns: 1fr; gap: 12px; } }
+  @media (max-width: 560px) {
+    .rm { padding: var(--s3) 18px; gap: var(--s2); }
+    .track { grid-template-columns: 1fr; gap: 0; }
+    .step { flex-direction: row; align-items: center; gap: 12px; min-height: 40px; }
+    .step:not(:last-child)::after { top: 30px; bottom: -10px; left: 13px; right: auto; width: 2px; height: auto; }
+    .rm-cta { width: 100%; }
+  }
 
+  /* Technologies */
+  .tech-sec { margin-block: calc(var(--section-y) / 2); padding-block: var(--s5); background: var(--surface); }
+  .tech { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .tech a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 20px; background: var(--bg); color: var(--text); transition: background-color 150ms var(--ease); }
+  .tech a:hover { background: color-mix(in srgb, var(--primary) 4%, var(--bg)); color: var(--text); }
+  .tech a:hover .t-name { color: var(--link); }
+  .t-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .t-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--k) 12%, var(--bg)); color: var(--k); }
+  .t-agents { --k: var(--c-ai); } .t-data { --k: var(--c-data); } .t-extensions, .t-abap-cloud { --k: var(--c-dev); } .t-integration { --k: var(--c-int); } .t-clean-core { --k: var(--c-core); }
+  .t-name { font-weight: 620; transition: color 150ms var(--ease); }
+  .t-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .t-count { padding: 2px 8px; border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  :global([data-theme='dark']) .tech-sec { background: #0e1626; }
+  :global([data-theme='dark']) .tech a { background: var(--surface); }
+  :global([data-theme='dark']) .tech a:hover { background: var(--surface-2); }
+  :global([data-theme='dark']) .t-count { background: var(--surface-2); }
+  @media (max-width: 600px) {
+    .tech-sec { padding-block: var(--s4); }
+    .tech a { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 16px; }
+    .t-top { display: contents; }
+    .t-icon { display: none; }
+    .t-count { grid-column: 2; grid-row: 1; }
+    .t-name { grid-row: 1; }
+    .t-desc { display: none; }
+  }
+
+  /* Jobs */
+  .checked { white-space: nowrap; font-size: 13.5px; }
+  .head-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .link-plain { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--text-2); }
+  .link-plain:hover { color: var(--link); }
   .jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .jobs a { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px var(--s3); align-items: center; min-height: 64px; padding: var(--s2) 0; border-bottom: 1px solid var(--border); color: var(--text); }
-  .jobs a:hover .j-role { color: var(--link); }
-  .j-role { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-  .j-role :global(.icon) { color: var(--muted); }
-  .j-co, .j-loc { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+  .jobs li { border-bottom: 1px solid var(--border); }
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px var(--s4); align-items: center; padding: 14px 12px; margin: 0 -12px; border-radius: var(--radius-sm); color: var(--text); transition: background-color 150ms var(--ease); }
+  .job:hover { background: var(--surface); color: var(--text); }
+  .j-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .j-role { font: 620 16.5px/1.35 var(--font-head); letter-spacing: -0.01em; }
+  .job:hover .j-role { color: var(--link); }
+  .j-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
+  .j-facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .j-co { color: var(--text-2); font-weight: 550; }
   .j-tech { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-  @media (max-width: 860px) { .jobs a { grid-template-columns: 1fr; gap: 6px; } .j-tech { justify-content: flex-start; } }
+  .j-go { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--link); white-space: nowrap; }
+  .j-go :global(.icon) { transition: transform 150ms var(--ease); }
+  .job:hover .j-go :global(.icon) { transform: translate(1px, -1px); }
+  @media (max-width: 860px) {
+    .job { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 16px 0; margin: 0; }
+    .j-main { grid-column: 1 / -1; }
+    .j-tech { justify-content: flex-start; }
+    .jobs li:nth-child(n + 4) { display: none; }
+  }
+
+  /* Trust */
+  .trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3) var(--s6); align-items: center; padding: var(--s4); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .trust-intro { display: flex; flex-direction: column; gap: 10px; }
+  .trust-intro > p { color: var(--text-2); font-size: 15px; max-width: 600px; }
+  .trust-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; font-size: 14px; font-weight: 550; color: var(--text-2); }
+  .trust-list li { display: inline-flex; align-items: center; gap: 8px; }
+  .trust-list :global(.icon) { color: var(--accent); }
+  .trust-side { display: flex; flex-direction: column; gap: 12px; padding-left: var(--s4); border-left: 1px solid var(--border); }
+  .pipe-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pipe { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--border); border-radius: 999px; }
+  .pipe strong { font: 650 15px var(--font-head); }
+  .pipe :global(.sn) { display: none; }
+  .pipeline :global(.pipe-arrow) { color: var(--muted); }
+  .trust-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  :global([data-theme='dark']) .trust { background: var(--surface); }
+  @media (max-width: 900px) { .trust { grid-template-columns: 1fr; padding: var(--s3) 20px; } .trust-side { padding: var(--s2) 0 0; border-left: 0; border-top: 1px solid var(--border); } }
 
   .nl-sec { padding-bottom: 0; }
+
+  /* Arrows that nudge on hover */
+  :global(.arr) { transition: transform 150ms var(--ease); }
+  a:hover > :global(.arr), .rm:hover :global(.arr) { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { :global(.arr), .path :global(.path-arrow), .bar span { transition: none; } }
 </style>

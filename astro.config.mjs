@@ -12,6 +12,8 @@ function rehypeCodeBlocks() {
   };
   return (/** @type {any} */ tree) => {
     walk(tree, (node, i, parent) => {
+      // Tables scroll sideways on small screens: make them reachable by keyboard.
+      if (node.type === 'element' && node.tagName === 'table') { node.properties = { ...node.properties, tabIndex: 0 }; return; }
       if (node.type !== 'element' || node.tagName !== 'pre' || parent?.properties?.className?.includes?.('codeblock')) return;
       const lang = String(node.properties?.dataLanguage || '').toLowerCase();
       const label = LABELS[lang] || (lang && lang !== 'plaintext' ? lang.toUpperCase() : 'Code');

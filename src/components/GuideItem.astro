@@ -3,6 +3,7 @@
 import { ui, guideUrl, topicUrl, formatDate, type Lang } from '../i18n';
 import { lastChange, type Guide } from '../lib/guides';
 import Status from './Status.astro';
+import CategoryArt from './CategoryArt.astro';
 interface Props { guide: Guide; lang: Lang; variant?: 'row' | 'card' | 'compact'; headingLevel?: 2 | 3 }
 const { guide: g, lang, variant = 'row', headingLevel = 3 } = Astro.props;
 const t = ui[lang];
@@ -10,6 +11,7 @@ const changed = lastChange(g);
 const H = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <article class={`gi ${variant}`}>
+  {variant === 'card' && <div class="band"><CategoryArt topic={g.data.topic} /></div>}
   {variant !== 'compact' && <a href={topicUrl(lang, g.data.topic)} class="tag">{t.topics[g.data.topic]}</a>}
   <H class="title"><a href={guideUrl(lang, g.data.slug)}>{g.data.title}</a></H>
   {variant !== 'compact' && <p class="dek">{g.data.description}</p>}
@@ -29,10 +31,20 @@ const H = headingLevel === 2 ? 'h2' : 'h3';
   .dek { font-size: 15px; line-height: 1.55; color: var(--muted); }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
   .row { padding: var(--s3) 0; border-top: 1px solid var(--border); }
-  .card { height: 100%; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease); }
-  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
-  .card .title { font-size: 20px; }
-  .card .meta { margin-top: auto; padding-top: 8px; }
+  .card { height: 100%; padding: 0 var(--card-pad) var(--card-pad); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; transition: border-color 150ms var(--ease); }
+  .card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+  .card:focus-within { border-color: var(--focus); }
+  .band { display: flex; align-items: center; justify-content: flex-start; height: 68px; margin: 0 calc(-1 * var(--card-pad)) 8px; padding: 0 var(--card-pad); border-bottom: 1px solid var(--border); background: var(--surface); }
+  .card .title { font-size: 19px; }
+  .card .dek { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+  :global([data-theme='dark']) .card { background: var(--surface); border-color: var(--border); }
+  :global([data-theme='dark']) .band { background: color-mix(in srgb, var(--surface-2) 60%, var(--surface)); }
+  @media (max-width: 720px) {
+    .band { display: none; }
+    .card { padding-top: var(--card-pad); }
+    .card .dek { -webkit-line-clamp: 2; }
+  }
   .compact { padding: 12px 0; border-top: 1px solid var(--border); gap: 6px; }
   .compact .title { font-size: 15.5px; font-weight: 600; }
 </style>

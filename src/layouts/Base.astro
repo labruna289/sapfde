@@ -2,9 +2,9 @@
 import '../styles/global.css';
 import { ui, routes, topicUrl, site, commerceOpen, issueUrl, type Lang } from '../i18n';
 import { liveTopics } from '../lib/topics';
+import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import { PATHS } from '../content.config';
 
 interface Props {
   lang: Lang;
@@ -32,7 +32,6 @@ const isHome = Astro.url.pathname === r.home;
 const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'sapfde', url: Astro.site?.href, inLanguage: ['en', 'es'], description: ui.en.tagline };
 const ld = [isHome ? siteLd : null, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
 const topics = await liveTopics(lang);
-const subscribeHref = `${r.home}#newsletter`;
 ---
 <!doctype html>
 <html lang={lang} data-theme="light">
@@ -83,7 +82,7 @@ const subscribeHref = `${r.home}#newsletter`;
   <header class="site-header">
     <div class="wrap bar">
       <a href={r.home} class="logo" aria-label="sapfde">
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="currentColor" /><rect x="5" y="5" width="3" height="12" rx="1" fill="#22c55e" /><rect x="9.5" y="5" width="3" height="12" rx="1" fill="#f59e0b" /><rect x="14" y="5" width="3" height="12" rx="1" fill="#ef4444" /></svg>
+        <Logo size={26} />
         <span>sapfde</span>
       </a>
 
@@ -113,7 +112,7 @@ const subscribeHref = `${r.home}#newsletter`;
         <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label={t.theme.label} data-labels={JSON.stringify(t.theme)}>
           <span class="ti ti-light"><Icon name="sun" /></span><span class="ti ti-dark"><Icon name="moon" /></span><span class="ti ti-system"><Icon name="monitor" /></span>
         </button>
-        <a href={subscribeHref} class="btn btn-primary btn-sm subscribe">{t.nav.subscribe}</a>
+        <a href={r.roadmaps} class="btn btn-primary btn-sm subscribe">{t.nav.start}</a>
         <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-mobile-toggle aria-label={t.nav.menu}>
           <span class="mi-open"><Icon name="menu" size={22} /></span><span class="mi-close"><Icon name="x" size={22} /></span>
         </button>
@@ -132,7 +131,8 @@ const subscribeHref = `${r.home}#newsletter`;
           <li><a href={r.jobs}>{t.nav.jobs}</a></li>
           <li><a href={otherUrl} hreflang={other} lang={other}>{t.otherLang}</a></li>
         </ul>
-        <a href={subscribeHref} class="btn btn-primary mn-sub">{t.nav.subscribe}</a>
+        <a href={r.roadmaps} class="btn btn-primary mn-sub">{t.nav.start}</a>
+        <a href="/rss.xml" class="mn-rss"><Icon name="rss" size={16} />{t.footer.rss}</a>
       </div>
     </nav>
   </header>
@@ -145,47 +145,46 @@ const subscribeHref = `${r.home}#newsletter`;
     <div class="wrap">
       <div class="f-top">
         <div class="f-brand">
-          <a href={r.home} class="logo"><span>sapfde</span></a>
+          <a href={r.home} class="logo"><Logo size={22} /><span>sapfde</span></a>
           <p>{t.tagline}</p>
+          <p class="f-links"><a href={site.repo} rel="noopener">GitHub</a></p>
         </div>
         <nav class="f-cols" aria-label="Footer">
-          <div>
-            <h2>{t.footer.explore}</h2>
+          <details class="f-group" data-fgroup open>
+            <summary><h2>{t.footer.explore}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
               <li><a href={r.guide}>{t.nav.guides}</a></li>
               <li><a href={r.roadmaps}>{t.nav.roadmaps}</a></li>
               <li><a href={r.jobs}>{t.nav.jobs}</a></li>
               <li><a href={r.search}>{t.nav.search}</a></li>
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.resources}</h2>
+          </details>
+          <details class="f-group" data-fgroup open>
+            <summary><h2>{t.footer.resources}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
               <li><a href={r.verify}>{t.footer.verify}</a></li>
-              {PATHS.map((p) => <li><a href={`${r.path}${p}/`}>{t.paths[p].title}</a></li>)}
               <li><a href="/rss.xml">{t.footer.rss}</a></li>
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.company}</h2>
+          </details>
+          <details class="f-group" data-fgroup open>
+            <summary><h2>{t.footer.company}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
               <li><a href={r.write}>{t.footer.write}</a></li>
               <li><a href={issueUrl(lang === 'es' ? 'Problema en sapfde' : 'Problem on sapfde')} rel="noopener">{t.footer.corrections}</a></li>
               {commerceOpen && <li><a href={r.advertise}>{t.footer.advertise}</a></li>}
               {commerceOpen && <li><a href={r.postRole}>{t.footer.postRole}</a></li>}
-              <li><a href={site.repo} rel="noopener">GitHub</a></li>
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.legal}</h2>
-            <ul>
-              <li><a href={r.legal}>{t.footer.legalNotice}</a></li>
-              <li><a href={`${r.legal}#privacy`}>{t.footer.privacy}</a></li>
-            </ul>
-          </div>
+          </details>
         </nav>
       </div>
-      <p class="f-note">{t.footer.note}</p>
+      <div class="f-bottom">
+        <p class="f-note">{t.footer.note}</p>
+        <ul class="f-legal" aria-label={t.footer.legal}>
+          <li><a href={r.legal}>{t.footer.legalNotice}</a></li>
+          <li><a href={`${r.legal}#privacy`}>{t.footer.privacy}</a></li>
+          <li><a href={otherUrl} hreflang={other} lang={other}>{t.otherLang}</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
@@ -197,6 +196,8 @@ const subscribeHref = `${r.home}#newsletter`;
 
   <script is:inline define:vars={{ copied: t.guide.copied, copyLabel: t.guide.copy }}>
     (function () {
+      if (window.matchMedia("(max-width: 640px)").matches) document.querySelectorAll("[data-fgroup]").forEach(function (d) { d.open = false; });
+      document.querySelectorAll(".prose table").forEach(function (t) { t.tabIndex = 0; });
       var html = document.documentElement;
       // Theme toggle: light -> dark -> system
       var btn = document.querySelector('[data-theme-toggle]');
@@ -253,7 +254,7 @@ const subscribeHref = `${r.home}#newsletter`;
 <style>
   .site-header { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--border); }
   .bar { display: flex; align-items: center; gap: var(--s3); min-height: 64px; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font: 650 19px var(--font-head); letter-spacing: -0.03em; color: var(--text); }
+  .logo { display: inline-flex; align-items: center; gap: 9px; font: 650 19px var(--font-head); letter-spacing: -0.03em; color: var(--text); }
   .logo:hover { color: var(--text); }
   .main-nav { display: flex; align-items: center; gap: 4px; }
   .nav-link { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-2); font: 550 15px var(--font-body); cursor: pointer; }
@@ -275,6 +276,8 @@ const subscribeHref = `${r.home}#newsletter`;
   .lang-link { font: 650 13px var(--font-body); }
   .lang-link:hover { color: var(--text); }
   .ti { display: none; }
+  .theme-btn :global(.icon) { transition: transform 200ms var(--ease); }
+  .theme-btn:hover :global(.icon) { transform: rotate(-20deg); }
   :global([data-theme-pref='light']) .ti-light, :global([data-theme-pref='dark']) .ti-dark, :global([data-theme-pref='system']) .ti-system { display: inline-flex; }
   .subscribe { margin-left: 4px; }
   .menu-btn { display: none; }
@@ -290,23 +293,47 @@ const subscribeHref = `${r.home}#newsletter`;
   .mn-main { margin-top: var(--s2) !important; }
   .mn-main a { font-weight: 600; }
   .mn-sub { width: 100%; margin-top: var(--s3); }
+  .mn-rss { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; color: var(--text-2); }
   @media (max-width: 1080px) { .search-btn { min-width: 0; } .search-kbd, .search-label { display: none; } }
   @media (max-width: 860px) {
-    .main-nav, .subscribe, .lang-link { display: none; }
+    .main-nav, .subscribe { display: none; }
     .menu-btn { display: inline-flex; }
     .search-btn { border: 0; width: 44px; height: 44px; padding: 0; justify-content: center; }
   }
   @media (min-width: 861px) { .mobile-nav { display: none; } }
+  @media (max-width: 360px) { .bar { gap: 8px; } .tools { gap: 0; } .tools .icon-btn, .tools .search-btn { width: 42px; } }
 
-  .site-footer { margin-top: var(--s12); padding: var(--s8) 0 var(--s5); border-top: 1px solid var(--border); background: var(--surface); }
-  .f-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--s5); }
-  .f-brand p { margin-top: var(--s1); max-width: 260px; font-size: 14px; color: var(--muted); }
-  .f-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
-  .f-cols h2 { font: 650 13px var(--font-body); letter-spacing: 0.02em; color: var(--text); margin-bottom: 12px; }
-  .f-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .f-cols a { display: inline-flex; min-height: 28px; align-items: center; font-size: 14px; color: var(--text-2); }
-  .f-cols a:hover { color: var(--link); }
-  .f-note { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); max-width: 900px; }
-  @media (max-width: 900px) { .f-top { grid-template-columns: 1fr; } .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 420px) { .f-cols { grid-template-columns: 1fr; } }
+  .site-footer { margin-top: var(--section-y); padding: var(--s6) 0 var(--s3); border-top: 1px solid var(--border); background: var(--surface); }
+  .f-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 3fr); gap: var(--s5); }
+  .f-brand .logo { font-size: 18px; }
+  .f-brand p { margin-top: var(--s1); max-width: 280px; font-size: 14px; color: var(--muted); }
+  .f-links { display: flex; gap: var(--s2); }
+  .f-links a { font-size: 14px; font-weight: 600; color: var(--text-2); }
+  .f-links a:hover { color: var(--link); }
+  .f-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .f-group summary { display: flex; align-items: center; justify-content: space-between; list-style: none; pointer-events: none; }
+  .f-group summary::-webkit-details-marker { display: none; }
+  .f-group :global(.f-chev) { display: none; }
+  .f-group h2 { font: 650 13px var(--font-body); letter-spacing: 0.02em; color: var(--text); margin-bottom: 12px; }
+  .f-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .f-cols a { display: inline-flex; min-height: 30px; align-items: center; font-size: 14px; color: var(--text-2); }
+  .f-cols a:hover, .f-legal a:hover { color: var(--link); }
+  .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--border); }
+  .f-note { font-size: 13px; color: var(--muted); max-width: 720px; }
+  .f-legal { list-style: none; display: flex; flex-wrap: wrap; gap: 4px var(--s3); margin: 0; padding: 0; }
+  .f-legal a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 550; color: var(--text-2); }
+  :global([data-theme='dark']) .site-footer { background: #0e1626; }
+  @media (max-width: 900px) { .f-top { grid-template-columns: 1fr; gap: var(--s3); } }
+  @media (max-width: 640px) {
+    .site-footer { padding-top: var(--s4); }
+    .f-cols { grid-template-columns: 1fr; gap: 0; }
+    .f-group { border-top: 1px solid var(--border); }
+    .f-group:last-child { border-bottom: 1px solid var(--border); }
+    .f-group summary { min-height: 48px; pointer-events: auto; cursor: pointer; }
+    .f-group h2 { margin: 0; }
+    .f-group :global(.f-chev) { display: block; color: var(--muted); transition: transform 150ms var(--ease); }
+    .f-group[open] :global(.f-chev) { transform: rotate(180deg); }
+    .f-group ul { padding-bottom: 12px; }
+    .f-bottom { margin-top: var(--s3); flex-direction: column-reverse; align-items: flex-start; }
+  }
 </style>

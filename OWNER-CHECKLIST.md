@@ -6,7 +6,7 @@ El sitio no inventa datos. Todo lo que está aquí vacío se oculta en la web ha
 
 | Ajuste | Qué desbloquea | Mientras esté vacío |
 | --- | --- | --- |
-| `site.newsletterAction` | El formulario de suscripción de la portada (URL del formulario de Buttondown, Beehiiv, etc.). | Se muestra "La newsletter empieza pronto" y un enlace al RSS. No hay formulario falso. |
+| `site.newsletterAction` | El formulario de "The SAP Engineering Brief" (URL de envío del formulario de Buttondown, Beehiiv, etc.). Ya incluye validación del correo, casilla de consentimiento, enlace a privacidad, campo trampa antispam y estado "Enviando…". La confirmación y el doble opt-in los hace el proveedor. | El bloque explica que aún no se envía y ofrece el RSS. No hay formulario falso. |
 | `site.newsletterProvider` | La frase de privacidad sobre quién guarda los correos. | La frase no aparece. |
 | `site.salesEmail` | Las páginas comerciales (`/advertise/`, `/post-a-role/` y sus versiones en español), los enlaces del pie "Advertise" y "Post a role", y el contacto de "Write a guide". | Esas páginas dicen "todavía no aceptamos…", llevan `noindex` y no están en el sitemap. "Write a guide" abre una issue de GitHub. |
 | `site.owner.name`, `address`, `taxId`, `email` | El bloque "Titular" del aviso legal. Si el sitio tiene actividad comercial en España, la LSSI exige nombre o razón social, NIF y un correo de contacto. | El aviso legal solo muestra independencia, privacidad y contacto por GitHub. |

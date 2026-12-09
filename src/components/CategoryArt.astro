@@ -1,0 +1,68 @@
+---
+// Small line drawings that identify a guide's category. One drawing per topic, coloured by kind:
+// AI (agents), data, development (extensions, ABAP Cloud), integration, core (clean core), careers.
+interface Props { topic: string; class?: string }
+const { topic, class: cls = '' } = Astro.props;
+const kind: Record<string, string> = { agents: 'ai', data: 'data', extensions: 'dev', 'abap-cloud': 'dev', integration: 'int', 'clean-core': 'core', careers: 'path' };
+const k = kind[topic] ?? 'core';
+---
+<svg class={`art k-${k} ${cls}`} viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+  {topic === 'agents' && (
+    <g>
+      <path d="M60 32 L28 16 M60 32 L28 48 M60 32 L92 16 M60 32 L92 48" class="ln" />
+      <circle cx="60" cy="32" r="9" class="fl" />
+      <circle cx="28" cy="16" r="5" class="st" /><circle cx="28" cy="48" r="5" class="st" />
+      <circle cx="92" cy="16" r="5" class="st" /><circle cx="92" cy="48" r="5" class="st" />
+      <path d="M56 32h8M60 28v8" class="inv" />
+    </g>
+  )}
+  {topic === 'data' && (
+    <g>
+      <ellipse cx="22" cy="20" rx="12" ry="4" class="st" /><path d="M10 20v22c0 2.2 5.4 4 12 4s12-1.8 12-4V20" class="st" />
+      <path d="M38 32h14" class="ln ar" /><rect x="56" y="22" width="20" height="20" rx="4" class="fl" />
+      <path d="M80 32h10" class="ln ar" />
+      <rect x="94" y="14" width="18" height="36" rx="3" class="st" /><path d="M94 26h18M94 38h18M103 14v36" class="ln" />
+    </g>
+  )}
+  {(topic === 'extensions' || topic === 'abap-cloud') && (
+    <g>
+      <rect x="20" y="12" width="36" height="40" rx="5" class="st" />
+      <rect x="28" y="20" width="20" height="10" rx="2" class="fl" /><rect x="28" y="34" width="20" height="10" rx="2" class="st" />
+      <path d="M56 32h12" class="ln" /><circle cx="70" cy="32" r="3" class="fl" />
+      <rect x="76" y="18" width="26" height="28" rx="5" class="st" /><path d="M84 28h10M84 36h6" class="ln" />
+    </g>
+  )}
+  {topic === 'integration' && (
+    <g>
+      <rect x="8" y="20" width="24" height="24" rx="5" class="st" /><rect x="88" y="20" width="24" height="24" rx="5" class="st" />
+      <path d="M36 26h44" class="ln ar" /><path d="M84 38H40" class="ln ar dash" />
+      <circle cx="58" cy="26" r="4" class="fl" />
+      <path d="M16 32h8M96 32h8" class="ln" />
+    </g>
+  )}
+  {topic === 'clean-core' && (
+    <g>
+      <rect x="30" y="42" width="60" height="10" rx="2.5" class="fl" />
+      <rect x="30" y="27" width="60" height="10" rx="2.5" class="st" />
+      <rect x="30" y="12" width="27" height="10" rx="2.5" class="st" /><rect x="63" y="12" width="27" height="10" rx="2.5" class="st" />
+      <path d="M22 47h-8M106 47h-8" class="ln dash" />
+    </g>
+  )}
+  {topic === 'careers' && (
+    <g>
+      <path d="M14 50 L40 40 L66 28 L94 16" class="ln" />
+      <circle cx="14" cy="50" r="5" class="st" /><circle cx="40" cy="40" r="5" class="st" /><circle cx="66" cy="28" r="5" class="st" />
+      <circle cx="94" cy="16" r="7" class="fl" /><path d="M91 16l2 2 4-4" class="inv" />
+    </g>
+  )}
+</svg>
+<style>
+  .art { display: block; width: 105px; height: 56px; --k: var(--c-core); }
+  .k-ai { --k: var(--c-ai); } .k-data { --k: var(--c-data); } .k-dev { --k: var(--c-dev); }
+  .k-int { --k: var(--c-int); } .k-core { --k: var(--c-core); } .k-path { --k: var(--accent); }
+  .ln { fill: none; stroke: var(--k); stroke-width: 1.5; stroke-linecap: round; opacity: 0.7; }
+  .dash { stroke-dasharray: 4 4; }
+  .st { fill: var(--bg); stroke: var(--k); stroke-width: 1.5; }
+  .fl { fill: var(--k); }
+  .inv { fill: none; stroke: var(--bg); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+</style>

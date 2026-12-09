@@ -29,6 +29,7 @@ const weeks = lang === 'es' ? 'semanas' : 'weeks';
                 <span><Icon name="gauge" size={15} />{t.level[r.difficulty]}</span>
               </p>
               <p class="progress" data-progress={r.slug.en} data-total={r.modules.length} hidden></p>
+              <span class="btn btn-secondary btn-sm cta" aria-hidden="true"><span data-cta={r.slug.en} data-total={r.modules.length}>{t.roadmaps.start}</span><Icon name="arrow-right" size={15} /></span>
             </div>
             <ol class="mini" aria-hidden="true">{r.modules.map((m) => <li>{m.title[lang]}</li>)}</ol>
           </a>
@@ -38,7 +39,12 @@ const weeks = lang === 'es' ? 'semanas' : 'weeks';
     <p class="muted small est">{t.roadmaps.estimate}</p>
   </div>
 </Base>
-<script is:inline define:vars={{ es: lang === 'es' }}>
+<script is:inline define:vars={{ es: lang === 'es', L: { start: t.roadmaps.start, cont: t.roadmaps.continue, review: t.roadmaps.review } }}>
+  document.querySelectorAll('[data-cta]').forEach(function (el) {
+    var done = [];
+    try { done = JSON.parse(localStorage.getItem('sapfde:roadmap:' + el.dataset.cta) || '[]'); } catch (e) {}
+    el.textContent = done.length === 0 ? L.start : done.length >= Number(el.dataset.total) ? L.review : L.cont;
+  });
   document.querySelectorAll('[data-progress]').forEach(function (el) {
     var done = [];
     try { done = JSON.parse(localStorage.getItem('sapfde:roadmap:' + el.dataset.progress) || '[]'); } catch (e) {}
@@ -56,6 +62,9 @@ const weeks = lang === 'es' ? 'semanas' : 'weeks';
   .aud, .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
   .aud, .meta span { display: inline-flex; align-items: center; gap: 6px; }
   .sum { color: var(--text-2); }
+  .cta { align-self: flex-start; margin-top: 4px; }
+  .rm:hover .cta { border-color: var(--primary); color: var(--primary); }
+  .mini li::marker { color: var(--primary); font-weight: 650; }
   .progress { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); font-size: 13px; font-weight: 600; }
   .mini { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); border-left: 1px solid var(--border); list-style: decimal; padding-left: 40px; }
   .est { margin: var(--s3) 0 var(--s8); }

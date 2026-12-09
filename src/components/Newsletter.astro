@@ -1,45 +1,78 @@
 ---
-// Newsletter block. The form appears only when a provider is configured (site.newsletterAction):
-// we never pretend to take a subscription we cannot deliver.
-import { ui, site, type Lang } from '../i18n';
+// "The SAP Engineering Brief". The sign-up form appears only when a provider is set in
+// site.newsletterAction; until then the block says so and offers RSS. No fake form, no fake success.
+// With a provider: native POST to the provider (it shows its own confirmation page and sends the
+// double opt-in email), plus client-side email check, consent, a honeypot and a sending state.
+import { ui, routes, site, type Lang } from '../i18n';
 import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].newsletter;
+const id = `nl-${lang}`;
 ---
 <div class="nl">
   <div class="nl-copy">
-    <span class="nl-icon"><Icon name="mail" size={20} /></span>
-    <h2 class="h2">{t.title}</h2>
-    <p>{t.text}</p>
+    <p class="nl-kicker"><Icon name="mail" size={16} />{t.kicker}</p>
+    <h2 class="nl-title">{t.title}</h2>
+    <p class="nl-text">{t.text}</p>
+    <ul class="nl-covers">{t.covers.map((c) => <li><Icon name="check" size={15} />{c}</li>)}</ul>
   </div>
   {site.newsletterAction ? (
-    <form action={site.newsletterAction} method="post" class="nl-form">
-      <label for={`nl-email-${lang}`} class="label">{t.email}</label>
+    <form action={site.newsletterAction} method="post" class="nl-form" novalidate data-nl target="_blank">
+      <label for={`${id}-email`} class="label">{t.email}</label>
       <div class="row">
-        <input id={`nl-email-${lang}`} name="email" type="email" required autocomplete="email" class="field" />
-        <button type="submit" class="btn btn-primary">{t.button}</button>
+        <input id={`${id}-email`} name="email" type="email" required autocomplete="email" inputmode="email" class="field" aria-describedby={`${id}-err ${id}-micro`} />
+        <button type="submit" class="btn btn-primary" data-nl-submit>{t.button}</button>
       </div>
+      <p id={`${id}-err`} class="nl-err" role="alert" data-nl-err></p>
+      <label class="consent"><input type="checkbox" name="consent" required data-nl-consent />{t.consent} <a href={`${routes[lang].legal}#privacy`}>{t.privacy}</a></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+      <p id={`${id}-micro`} class="nl-micro">{t.micro}</p>
     </form>
   ) : (
     <div class="nl-form soon">
       <p>{t.soon}</p>
-      <a href="/rss.xml" class="btn btn-secondary"><Icon name="rss" size={16} />{t.rss}</a>
+      <a href="/rss.xml" class="btn btn-light"><Icon name="rss" size={16} />{t.rss}</a>
     </div>
   )}
 </div>
+{site.newsletterAction && (
+  <script is:inline define:vars={{ invalid: t.invalid, consentMissing: t.consentMissing, sending: t.sending, label: t.button }}>
+    document.querySelectorAll('[data-nl]').forEach(function (f) {
+      var err = f.querySelector('[data-nl-err]'), btn = f.querySelector('[data-nl-submit]'), email = f.querySelector('[type=email]');
+      f.addEventListener('submit', function (e) {
+        err.textContent = '';
+        if (f.website.value) { e.preventDefault(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.preventDefault(); err.textContent = invalid; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
+        if (!f.querySelector('[data-nl-consent]').checked) { e.preventDefault(); err.textContent = consentMissing; return; }
+        email.removeAttribute('aria-invalid');
+        btn.disabled = true; btn.textContent = sending;
+        setTimeout(function () { btn.disabled = false; btn.textContent = label; }, 4000);
+      });
+    });
+  </script>
+)}
 <style>
-  .nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4) var(--s6); align-items: center; padding: var(--s6); border-radius: var(--radius-lg); background: var(--navy); color: #e8edf5; }
-  :global([data-theme='dark']) .nl { background: var(--surface); border: 1px solid var(--border); }
-  .nl h2 { color: #fff; }
-  .nl-copy { display: flex; flex-direction: column; gap: 12px; }
-  .nl-copy p { color: #b8c3d6; }
-  .nl-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); color: #7dd3fc; }
+  .nl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s4) var(--s6); align-items: center; padding: var(--s4) var(--s5); border-radius: var(--radius-lg); background: var(--navy); color: #e8edf5; position: relative; overflow: hidden; }
+  .nl::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #60a5fa 0 33%, #2dd4bf 33% 66%, #94a3b8 66%); }
+  :global([data-theme='dark']) .nl { background: var(--surface); border: 1px solid var(--border-strong); }
+  .nl-copy { display: flex; flex-direction: column; gap: 10px; }
+  .nl-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #7dd3fc; }
+  .nl-title { font: 650 clamp(24px, 3vw, 32px)/1.15 var(--font-head); letter-spacing: -0.025em; color: #fff; }
+  .nl-text { color: #c3cddc; max-width: 520px; }
+  .nl-covers { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; font-size: 14px; color: #c3cddc; }
+  .nl-covers li { display: inline-flex; align-items: center; gap: 6px; }
+  .nl-covers :global(.icon) { color: #2dd4bf; }
   .nl .label { color: #cbd5e1; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .row .field { flex: 1 1 220px; }
-  .soon { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); color: #cbd5e1; }
-  .soon .btn-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-  .soon .btn-secondary:hover { border-color: #fff; color: #fff; }
-  @media (max-width: 860px) { .nl { grid-template-columns: 1fr; padding: var(--s4) var(--s3); } }
+  .nl-err { min-height: 1.2em; margin-top: 6px; font-size: 13.5px; color: #fca5a5; }
+  .consent { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #c3cddc; }
+  .consent a { color: #93c5fd; text-decoration: underline; }
+  .nl-micro { margin-top: 6px; font-size: 13px; color: #a3afc3; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .soon { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s3); border-radius: var(--radius); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #c3cddc; font-size: 15px; }
+  .btn-light { background: #fff; color: var(--navy); border-color: #fff; }
+  .btn-light:hover { background: #e2e8f0; color: var(--navy); }
+  @media (max-width: 860px) { .nl { grid-template-columns: 1fr; padding: var(--s4) 20px; gap: var(--s3); } .soon { padding: var(--s2); } }
 </style>

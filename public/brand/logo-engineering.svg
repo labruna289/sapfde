@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>sapfde: engineering</title>
+  <rect width="32" height="32" rx="8" fill="#0b1220"/>
+  <path d="M12 9 6.5 16 12 23" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 9 25.5 16 20 23" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14.5" y="14.5" width="3" height="3" rx="0.75" fill="#ffffff"/>
+</svg>

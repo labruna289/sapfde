@@ -7,6 +7,7 @@ translationKey: cap-or-rap
 status: DEV
 author: editor
 topic: extensions
+featured: true
 path: engineer
 pathOrder: 2
 readMinutes: 6
