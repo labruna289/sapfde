@@ -26,3 +26,10 @@ const section = (title, rows) => console.log(`\n${title} (${rows.length})\n${row
 section(`PRD guides not verified in the last ${DAYS} days`, stale.map((g) => `${g.file} — verified ${g.verified || 'never'}`));
 section('Published guides without a translation', missing);
 section('DEV and QAS guides', drafts.map((g) => `${g.status} ${g.file}${g.published ? '' : ' (unpublished)'}`));
+
+// Money: paid jobs and sponsors ending soon or already over.
+const soon = (d) => d && (new Date(d) - now) / 864e5 <= 7;
+const jobs = JSON.parse(readFileSync('src/data/jobs.json', 'utf8')).jobs;
+section('Paid jobs expiring within 7 days or expired', jobs.filter((j) => j.source === 'paid' && soon(j.expires)).map((j) => `${j.role} (${j.company}) — expires ${j.expires}`));
+const sponsors = JSON.parse(readFileSync('src/data/sponsors.json', 'utf8'));
+section('Sponsors ending within 7 days or ended', ['home', 'guides'].filter((k) => sponsors[k] && soon(sponsors[k].to)).map((k) => `${k}: ${sponsors[k].name} — ends ${sponsors[k].to}`));

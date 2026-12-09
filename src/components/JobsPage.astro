@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui, formatDate, type Lang } from '../i18n';
-import data from '../data/jobs.json';
+import { liveJobs, jobsChecked } from '../lib/jobs';
+import { routes } from '../i18n';
 interface Props { lang: Lang; altUrl: string }
 const { lang, altUrl } = Astro.props;
 const t = ui[lang];
-const checked = formatDate(new Date(data.checked), lang);
+const checked = formatDate(new Date(jobsChecked), lang);
+const jobs = liveJobs();
 ---
 <Base lang={lang} title={t.fdeRoles} description={t.jobsIntro} altUrl={altUrl}>
   <main class="wrap jobs">
@@ -15,13 +17,14 @@ const checked = formatDate(new Date(data.checked), lang);
       <table>
         <thead><tr><th scope="col">{lang === 'es' ? 'Puesto' : 'Role'}</th><th scope="col">{lang === 'es' ? 'Empresa' : 'Company'}</th><th scope="col">{lang === 'es' ? 'Ubicación' : 'Location'}</th></tr></thead>
         <tbody>
-          {data.jobs.map((j) => (
-            <tr><td><a href={j.url} rel="noopener">{j.role}</a></td><td>{j.company}</td><td class="muted">{j.location[lang]}</td></tr>
+          {jobs.map((j) => (
+            <tr><td>{j.featured && <span class="feat">{t.featured}</span>}<a href={j.url} rel={j.source === 'paid' ? 'sponsored noopener' : 'noopener'}>{j.role}</a></td><td>{j.company}</td><td class="muted">{j.location[lang]}</td></tr>
           ))}
         </tbody>
       </table>
     </div>
     <p class="s pay">{t.pay}</p>
+    <p class="hire"><a href={routes[lang].postRole} class="btn">{t.postRole}</a></p>
   </main>
 </Base>
 <style>
@@ -33,5 +36,7 @@ const checked = formatDate(new Date(data.checked), lang);
   th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
   td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule-soft); }
   td:first-child { font-weight: 600; }
+  .feat { display: inline-block; margin-right: 8px; padding: 1px 6px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; vertical-align: 2px; }
+  .hire { margin: 28px 0 0; }
   .pay { margin: 24px 0 0; font-size: 17px; line-height: 1.6; max-width: 820px; }
 </style>

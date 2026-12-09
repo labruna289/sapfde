@@ -1,0 +1,12 @@
+{
+  "_help": "Set a slot to an object to show a sponsor; null shows sapfde's own 'Advertise' message instead. Every sponsor is labelled on the site. Never place sponsors inside guide text.",
+  "home": null,
+  "guides": null,
+  "_example": {
+    "name": "[SPONSOR NAME]",
+    "url": "https://example.com/?utm_source=sapfde",
+    "text": { "en": "[One sentence in English, written by or approved by the sponsor]", "es": "[Una frase en español]" },
+    "from": "2027-01-05",
+    "to": "2027-01-31"
+  }
+}

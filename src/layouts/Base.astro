@@ -63,12 +63,18 @@ const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} —
           <a href={routes[lang].jobs}>{t.jobs}</a>
           <a href={routes[lang].verify}>{t.howWeVerify}</a>
           <a href={site.correctionsUrl}>{t.correctionLink}</a>
+          <a href={routes[lang].advertise}>{t.advertise}</a>
+          <a href={routes[lang].postRole}>{t.postRole}</a>
+          <a href={routes[lang].legal}>{t.legal}</a>
           <a href="/rss.xml">RSS</a>
         </nav>
       </div>
       <p>{t.footerNote}</p>
     </div>
   </footer>
+  {site.analyticsToken && (
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
+  )}
 </body>
 </html>
 

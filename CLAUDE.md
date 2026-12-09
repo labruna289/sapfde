@@ -27,6 +27,15 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Update `checked`.
 - Interface text in both languages: `src/i18n.ts`.
 
+## Money
+
+The site earns from four things: newsletter sponsors, the site sponsor slot, paid job posts and FDE partner listings. Prices and payment links are in `src/i18n.ts` (`site.prices`, `site.checkout`).
+
+- **Sponsors** go in `src/data/sponsors.json` (`home` and `guides` slots, with `from` and `to` dates). They are always labelled. Never put a sponsor, affiliate link or paid mention inside guide text, and never let a sponsor affect a guide's status.
+- **Paid jobs** go in `src/data/jobs.json` with `"source": "paid"`, an `expires` date 30 days after publishing, and `"featured": true` for featured posts. Check the role fits (building and running software in customer SAP landscapes) and the link works before adding it.
+- Never publish a sponsor or paid job unless the owner says it has been paid.
+- After a sponsor or paid job ends, remove it in a PR.
+
 ## Writing style
 
 - Plain, specific, practical. Write for a working SAP consultant or engineer.
@@ -37,5 +46,6 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 ## Recurring jobs (scheduled tasks)
 
 - **Weekly, Monday:** search public FDE postings (SAP and partners), verify each link works, update `src/data/jobs.json`, open a PR.
+- **Weekly, Monday:** also remove paid jobs and sponsors that have ended (`npm run check:content` lists them).
 - **Monthly:** run `npm run check:content`. For PRD guides past 90 days, re-check them against SAP documentation and open a PR with proposed changes and a history entry; the owner updates `verified`.
 - **On request:** write a new guide as `DEV`, in English and Spanish, and open a PR.

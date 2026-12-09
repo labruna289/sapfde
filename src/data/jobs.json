@@ -1,29 +1,50 @@
 {
+  "_help": "Curated roles: source 'curated', free. Paid roles: source 'paid', with 'expires' (YYYY-MM-DD); 'featured': true puts them first with a label.",
   "checked": "2026-12-09",
   "jobs": [
     {
       "role": "Forward Deployed AI Engineer (Agent Engineering)",
       "company": "SAP",
-      "location": { "en": "Palo Alto, CA", "es": "Palo Alto (California)" },
-      "url": "https://www.theladders.com/job/forward-deployed-ai-engineer-agent-engineering-sap-palo-alto-ca_87212626"
+      "location": {
+        "en": "Palo Alto, CA",
+        "es": "Palo Alto (California)"
+      },
+      "url": "https://www.theladders.com/job/forward-deployed-ai-engineer-agent-engineering-sap-palo-alto-ca_87212626",
+      "source": "curated",
+      "featured": false
     },
     {
       "role": "Forward Deployed Data Engineering Expert",
       "company": "SAP",
-      "location": { "en": "Bangalore", "es": "Bangalore" },
-      "url": "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/"
+      "location": {
+        "en": "Bangalore",
+        "es": "Bangalore"
+      },
+      "url": "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/",
+      "source": "curated",
+      "featured": false
     },
     {
       "role": "Forward Deployed Engineer (FDE)",
       "company": "Capgemini",
-      "location": { "en": "Mumbai, Bangalore, Pune, Hyderabad", "es": "Bombay, Bangalore, Pune, Hyderabad" },
-      "url": "https://careers.capgemini.com/job/mumbai-%28ex-bombay%29-forward-deployed-engineer-%28fde%29/1434349533/"
+      "location": {
+        "en": "Mumbai, Bangalore, Pune, Hyderabad",
+        "es": "Bombay, Bangalore, Pune, Hyderabad"
+      },
+      "url": "https://careers.capgemini.com/job/mumbai-%28ex-bombay%29-forward-deployed-engineer-%28fde%29/1434349533/",
+      "source": "curated",
+      "featured": false
     },
     {
       "role": "Forward Deployed Data Engineer",
       "company": "SAP",
-      "location": { "en": "New York, NY", "es": "Nueva York" },
-      "url": "https://www.theladders.com/job/forward-deployed-data-engineer-sap-new-york-ny_88152530"
+      "location": {
+        "en": "New York, NY",
+        "es": "Nueva York"
+      },
+      "url": "https://www.theladders.com/job/forward-deployed-data-engineer-sap-new-york-ny_88152530",
+      "source": "curated",
+      "featured": false
     }
   ]
 }

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Status from './Status.astro';
+import Sponsor from './Sponsor.astro';
 import { ui, guideUrl, pathUrl, formatDate, site } from '../i18n';
 import { getGuides, inPath, translationUrl, type Guide } from '../lib/guides';
 
@@ -62,6 +63,8 @@ const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime(
       )}
       <p class="correction">{t.correction} <a href={site.correctionsUrl} class="u">{t.correctionLink}</a>.</p>
 
+      <div class="slot"><Sponsor lang={lang} slot="guides" /></div>
+
       {next && (
         <div class="next">
           <p>{t.nextInPath}</p>
@@ -89,6 +92,7 @@ const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime(
   .hgrid > * { padding: 10px 0; border-top: 1px solid var(--rule-soft); }
   .hgrid .code { width: auto; font-size: 14px; }
   .correction { margin: 0; max-width: 680px; font-size: 15px; color: var(--muted); }
+  .slot { max-width: 680px; }
   .next { max-width: 680px; border-top: 1px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
   .next p { margin: 0; font-size: 15px; color: var(--muted); }
   .next a { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }

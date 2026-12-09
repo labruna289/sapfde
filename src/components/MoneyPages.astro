@@ -1,0 +1,201 @@
+---
+// The three business pages (advertise, post a role, legal notice) in both languages.
+import Base from '../layouts/Base.astro';
+import { routes, site, salesMailto, type Lang } from '../i18n';
+
+interface Props { lang: Lang; page: 'advertise' | 'postRole' | 'legal' }
+const { lang, page } = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const p = site.prices;
+
+const buy = (key: 'jobStandard' | 'jobFeatured', subject: string) => site.checkout[key] || salesMailto(subject);
+
+const copy = {
+  en: {
+    advertise: {
+      title: 'Advertise on sapfde',
+      intro: 'sapfde is read by SAP consultants moving into engineering, engineers new to SAP, and the people who hire Forward Deployed Engineers. It is a small, specific audience, and that is the point.',
+      audience: [
+        ['[SUBSCRIBERS]', 'newsletter subscribers'],
+        ['[MONTHLY READERS]', 'readers a month'],
+        ['[OPEN RATE]', 'newsletter open rate'],
+      ],
+      audienceNote: 'Numbers from Cloudflare Web Analytics and the newsletter provider, updated monthly.',
+      formatsTitle: 'Formats',
+      formats: [
+        ['Newsletter sponsor', 'One sponsor per Tuesday issue. Three lines and a link at the top, labelled "Sponsor".', p.newsletterSponsor, 'per issue'],
+        ['Site sponsor', 'The sponsor slot on the home page and at the end of every guide, for one month.', p.siteSponsor, 'per month'],
+        ['Featured role', 'Top of the jobs page, on the home page and in one newsletter, for 30 days.', p.jobFeatured, 'per role'],
+        ['FDE partner listing', 'For firms that offer FDE services on SAP: a listing in the partner directory, reviewed by us before it goes live.', p.partnerListing, 'per year'],
+      ],
+      rulesTitle: 'Our rules',
+      rules: [
+        'Sponsors never write, edit, approve or influence guides, and never change a guide’s DEV, QAS or PRD status.',
+        'Everything paid is labelled "Sponsor" or "Featured", and its links are marked as sponsored.',
+        'One sponsor per slot at a time. No tracking pixels, no pop-ups.',
+        'We turn down sponsors whose product we would not mention in a guide.',
+      ],
+      cta: 'Ask about dates',
+      ctaSubject: 'Advertising on sapfde',
+    },
+    postRole: {
+      title: 'Post an FDE role',
+      intro: 'For roles where the engineer builds and runs software inside customer SAP landscapes: data, AI and agents, or applications on BTP.',
+      plans: [
+        ['Standard', 'On the jobs page for 30 days.', p.jobStandard, 'jobStandard'],
+        ['Featured', 'Top of the jobs page, on the home page and in one Tuesday newsletter, for 30 days.', p.jobFeatured, 'jobFeatured'],
+      ],
+      buy: 'Post this role',
+      stepsTitle: 'How it works',
+      steps: [
+        'Pay with the button above.',
+        'Reply to the receipt with the link to your posting.',
+        'We check the role fits and publish it within one working day. If it does not fit, we refund you.',
+      ],
+      free: 'We also list public FDE postings for free, chosen by us. Paying does not change which roles we pick for free.',
+    },
+    legal: {
+      title: 'Legal notice',
+      blocks: [
+        ['Owner', '[FULL NAME OR COMPANY NAME]\n[ADDRESS]\n[TAX ID / NIF / VAT NUMBER]\nEmail: [YOUR EMAIL]'],
+        ['Independence', 'sapfde.com is an independent publication. It is not affiliated with, sponsored or endorsed by SAP SE. SAP, S/4HANA, SAP BTP, Joule and other SAP product names are trademarks of SAP SE in Germany and other countries.'],
+        ['Privacy', 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites. If you subscribe to the newsletter, [NEWSLETTER PROVIDER] stores your email address. Payments are processed by Stripe; we never see your card details. To ask what we hold about you, or to delete it, email [YOUR EMAIL].'],
+        ['Sponsored content', 'Paid placements are labelled "Sponsor" or "Featured". Sponsors have no say over guides.'],
+      ],
+    },
+  },
+  es: {
+    advertise: {
+      title: 'Anúnciate en sapfde',
+      intro: 'A sapfde lo leen consultores SAP que se pasan a la ingeniería, ingenieros que empiezan con SAP y quienes contratan Forward Deployed Engineers. Es un público pequeño y muy concreto, y esa es la gracia.',
+      audience: [
+        ['[SUSCRIPTORES]', 'suscriptores a la newsletter'],
+        ['[LECTORES AL MES]', 'lectores al mes'],
+        ['[TASA DE APERTURA]', 'tasa de apertura'],
+      ],
+      audienceNote: 'Datos de Cloudflare Web Analytics y del proveedor de la newsletter, actualizados cada mes.',
+      formatsTitle: 'Formatos',
+      formats: [
+        ['Patrocinio de la newsletter', 'Un patrocinador por número del martes. Tres líneas y un enlace arriba, con la etiqueta "Patrocinado".', p.newsletterSponsor, 'por número'],
+        ['Patrocinio del sitio', 'El espacio patrocinado de la portada y del final de cada guía, durante un mes.', p.siteSponsor, 'al mes'],
+        ['Oferta destacada', 'Arriba en la página de empleo, en la portada y en una newsletter, durante 30 días.', p.jobFeatured, 'por oferta'],
+        ['Ficha de partner FDE', 'Para empresas que ofrecen servicios FDE sobre SAP: una ficha en el directorio de partners, revisada por nosotros antes de publicarla.', p.partnerListing, 'al año'],
+      ],
+      rulesTitle: 'Nuestras reglas',
+      rules: [
+        'Los patrocinadores nunca escriben, editan, aprueban ni influyen en las guías, y nunca cambian su estado DEV, QAS o PRD.',
+        'Todo lo pagado lleva la etiqueta "Patrocinado" o "Destacada", y sus enlaces van marcados como patrocinados.',
+        'Un patrocinador por espacio a la vez. Sin píxeles de seguimiento ni ventanas emergentes.',
+        'Rechazamos patrocinadores cuyo producto no mencionaríamos en una guía.',
+      ],
+      cta: 'Pregunta por fechas',
+      ctaSubject: 'Publicidad en sapfde',
+    },
+    postRole: {
+      title: 'Publica una oferta FDE',
+      intro: 'Para puestos en los que la persona construye y mantiene software dentro de los sistemas SAP del cliente: datos, IA y agentes, o aplicaciones en BTP.',
+      plans: [
+        ['Estándar', 'En la página de empleo durante 30 días.', p.jobStandard, 'jobStandard'],
+        ['Destacada', 'Arriba en la página de empleo, en la portada y en una newsletter del martes, durante 30 días.', p.jobFeatured, 'jobFeatured'],
+      ],
+      buy: 'Publicar esta oferta',
+      stepsTitle: 'Cómo funciona',
+      steps: [
+        'Paga con el botón de arriba.',
+        'Responde al recibo con el enlace a tu oferta.',
+        'Comprobamos que encaja y la publicamos en un día laborable. Si no encaja, te devolvemos el dinero.',
+      ],
+      free: 'También publicamos gratis ofertas FDE públicas que elegimos nosotros. Pagar no cambia qué ofertas elegimos gratis.',
+    },
+    legal: {
+      title: 'Aviso legal',
+      blocks: [
+        ['Titular', '[NOMBRE COMPLETO O RAZÓN SOCIAL]\n[DIRECCIÓN]\n[NIF / CIF / IVA]\nCorreo: [TU CORREO]'],
+        ['Independencia', 'sapfde.com es una publicación independiente, sin relación con SAP SE ni patrocinio o respaldo de SAP SE. SAP, S/4HANA, SAP BTP, Joule y otros nombres de productos SAP son marcas registradas de SAP SE en Alemania y otros países.'],
+        ['Privacidad', 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios. Si te suscribes a la newsletter, [PROVEEDOR DE NEWSLETTER] guarda tu correo. Los pagos los procesa Stripe; nunca vemos los datos de tu tarjeta. Para saber qué datos tenemos tuyos o borrarlos, escribe a [TU CORREO].'],
+        ['Contenido patrocinado', 'Lo pagado lleva la etiqueta "Patrocinado" o "Destacada". Los patrocinadores no tienen ninguna influencia sobre las guías.'],
+      ],
+    },
+  },
+}[lang];
+const c = copy[page] as any;
+const altKey = page === 'postRole' ? 'postRole' : page;
+---
+<Base lang={lang} title={c.title} description={c.intro ?? c.title} altUrl={routes[other][altKey]}>
+  <main class="wrap money">
+    <h1 class="x">{c.title}</h1>
+    {c.intro && <p class="s intro">{c.intro}</p>}
+
+    {page === 'advertise' && (
+      <>
+        <div class="stats">
+          {c.audience.map(([n, l]: string[]) => <div><strong class="x">{n}</strong><span>{l}</span></div>)}
+        </div>
+        <p class="note">{c.audienceNote}</p>
+        <h2 class="sec-title">{c.formatsTitle}</h2>
+        <div class="rows">
+          {c.formats.map(([name, text, price, unit]: string[]) => (
+            <div class="row"><div><strong>{name}</strong><span class="s">{text}</span></div><div class="price"><strong>{price}</strong><span>{unit}</span></div></div>
+          ))}
+        </div>
+        <h2 class="sec-title">{c.rulesTitle}</h2>
+        <ul class="s rules">{c.rules.map((r: string) => <li>{r}</li>)}</ul>
+        <p><a href={salesMailto(c.ctaSubject)} class="btn">{c.cta}</a></p>
+      </>
+    )}
+
+    {page === 'postRole' && (
+      <>
+        <div class="plans">
+          {c.plans.map(([name, text, price, key]: string[]) => (
+            <div class="plan">
+              <strong class="x">{name}</strong>
+              <span class="s">{text}</span>
+              <span class="planprice">{price}</span>
+              <a href={buy(key as any, `${c.title}: ${name}`)} class="btn">{c.buy}</a>
+            </div>
+          ))}
+        </div>
+        <h2 class="sec-title">{c.stepsTitle}</h2>
+        <ol class="s rules">{c.steps.map((s: string) => <li>{s}</li>)}</ol>
+        <p class="s note">{c.free}</p>
+      </>
+    )}
+
+    {page === 'legal' && (
+      <div class="rows">
+        {c.blocks.map(([h, text]: string[]) => (
+          <div class="legal"><h2>{h}</h2><p class="s">{text}</p></div>
+        ))}
+      </div>
+    )}
+  </main>
+</Base>
+<style>
+  .money > * { max-width: 900px; }
+  .money { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 20px; }
+  h1 { margin: 0; font-size: clamp(36px, 5vw, 52px); font-weight: 820; letter-spacing: -0.03em; }
+  .intro { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text); max-width: 720px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; margin-top: 8px; }
+  .stats div { border-top: 3px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .stats strong { font-size: 26px; font-weight: 800; overflow-wrap: anywhere; }
+  .stats span { font-size: 14px; color: var(--muted); }
+  .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .sec-title { margin-top: 20px; }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+  .row > div:first-child { flex: 1 1 420px; display: flex; flex-direction: column; gap: 4px; }
+  .row strong { font-size: 18px; }
+  .row .s { font-size: 16px; line-height: 1.5; color: var(--text); }
+  .price { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; }
+  .price span { font-size: 13px; color: var(--muted); }
+  .rules { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .plan { border: 1px solid var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .plan .x { font-size: 24px; font-weight: 800; }
+  .plan .s { font-size: 16px; line-height: 1.5; color: var(--text); flex: 1; }
+  .planprice { font-size: 22px; font-weight: 800; }
+  .legal { padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+  .legal h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  .legal p { margin: 0; white-space: pre-line; font-size: 17px; line-height: 1.6; }
+</style>

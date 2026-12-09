@@ -72,6 +72,14 @@ export const ui = {
       'An independent publication, not affiliated with or endorsed by SAP SE. SAP, S/4HANA, SAP BTP and Joule are trademarks of SAP SE.',
     notFound: 'This page does not exist.',
     backHome: 'Back to the home page',
+    advertise: 'Advertise',
+    postRole: 'Post a role',
+    legal: 'Legal notice',
+    sponsorLabel: 'Sponsor',
+    featured: 'Featured',
+    houseAdTitle: 'Reach the engineers who build on SAP',
+    houseAdText: 'Sponsor the newsletter, feature a role or list your FDE practice.',
+    houseAdCta: 'See options',
     diagram: [
       ["Customer's S/4HANA", 'Standard APIs. The core stays untouched.'],
       ['SAP BTP', "Where the FDE's service, agent or app runs."],
@@ -146,6 +154,14 @@ export const ui = {
       'Publicación independiente, sin relación con SAP SE ni respaldo de SAP SE. SAP, S/4HANA, SAP BTP y Joule son marcas registradas de SAP SE.',
     notFound: 'Esta página no existe.',
     backHome: 'Volver a la portada',
+    advertise: 'Anúnciate',
+    postRole: 'Publica una oferta',
+    legal: 'Aviso legal',
+    sponsorLabel: 'Patrocinado',
+    featured: 'Destacada',
+    houseAdTitle: 'Llega a los ingenieros que construyen sobre SAP',
+    houseAdText: 'Patrocina la newsletter, destaca una oferta o da a conocer tu práctica FDE.',
+    houseAdCta: 'Ver opciones',
     diagram: [
       ['S/4HANA del cliente', 'APIs estándar. El núcleo no se toca.'],
       ['SAP BTP', 'Donde corre el servicio, agente o app del FDE.'],
@@ -155,8 +171,8 @@ export const ui = {
 } as const;
 
 export const routes = {
-  en: { home: '/', guide: '/guides/', topic: '/topics/', path: '/paths/', jobs: '/jobs/', verify: '/how-we-verify/' },
-  es: { home: '/es/', guide: '/es/guias/', topic: '/es/temas/', path: '/es/rutas/', jobs: '/es/empleo/', verify: '/es/como-verificamos/' },
+  en: { home: '/', guide: '/guides/', topic: '/topics/', path: '/paths/', jobs: '/jobs/', verify: '/how-we-verify/', advertise: '/advertise/', postRole: '/post-a-role/', legal: '/legal/' },
+  es: { home: '/es/', guide: '/es/guias/', topic: '/es/temas/', path: '/es/rutas/', jobs: '/es/empleo/', verify: '/es/como-verificamos/', advertise: '/es/anunciate/', postRole: '/es/publicar-oferta/', legal: '/es/aviso-legal/' },
 } as const;
 
 export const guideUrl = (lang: Lang, slug: string) => `${routes[lang].guide}${slug}/`;
@@ -178,4 +194,26 @@ export const site = {
   newsletterAction: '',
   // Where "Suggest a correction" sends people. A GitHub issues URL works well.
   correctionsUrl: 'mailto:[YOUR EMAIL]',
+
+  // ---- Money ----
+  // Where sponsors and partners write to you.
+  salesEmail: '[YOUR EMAIL]',
+  // Stripe Payment Links (dashboard.stripe.com → Payment Links). Leave empty to fall back to email.
+  checkout: {
+    jobStandard: '',
+    jobFeatured: '',
+  },
+  // Prices shown on the site. Keep them in sync with Stripe.
+  prices: {
+    jobStandard: '[PRICE]',
+    jobFeatured: '[PRICE]',
+    newsletterSponsor: '[PRICE]',
+    siteSponsor: '[PRICE]',
+    partnerListing: '[PRICE]',
+  },
+  // Cloudflare Web Analytics token (no cookies, no banner needed). Dashboard → Analytics & Logs → Web Analytics.
+  analyticsToken: '',
 };
+
+export const salesMailto = (subject: string) =>
+  `mailto:${site.salesEmail}?subject=${encodeURIComponent(subject)}`;
