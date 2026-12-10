@@ -1,0 +1,4 @@
+ID;name;country;blocked
+S001;Alder Components;DE;false
+S002;Example Metals;ES;false
+S003;Blocked Supplies Ltd;GB;true
