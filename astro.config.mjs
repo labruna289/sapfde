@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
  *  Done at build time so the layout does not shift when the page loads. */
 function rehypeCodeBlocks() {
   /** @type {Record<string, string>} */
-  const LABELS = { abap: 'ABAP', sql: 'SQL', cds: 'CDS', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', yml: 'YAML', bash: 'Shell', sh: 'Shell', xml: 'XML', http: 'HTTP', python: 'Python', py: 'Python' };
+  const LABELS = { abap: 'ABAP', sql: 'SQL', cds: 'CAP CDS', 'cap-cds': 'CAP CDS', 'abap-cds': 'ABAP CDS', 'rap-bdl': 'RAP BDL', 'abap-sql': 'ABAP SQL', 'hana-sql': 'SAP HANA SQL', java: 'Java', text: 'Text', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', yml: 'YAML', bash: 'Shell', sh: 'Shell', xml: 'XML', http: 'HTTP', python: 'Python', py: 'Python' };
   /** @param {any} node @param {(n: any, i: number, p: any) => void} fn @param {any} [parent] */
   const walk = (node, fn, parent) => {
     (node.children || []).forEach((/** @type {any} */ c, /** @type {number} */ i) => { fn(c, i, node); walk(c, fn, node); });
@@ -40,7 +40,7 @@ export default defineConfig({
       themes: { light: 'github-light', dark: 'github-dark-dimmed' },
       defaultColor: false,
       // SAP CDS has no Shiki grammar; SQL highlighting reads well for it. The label still says CDS.
-      langAlias: { cds: 'sql' },
+      langAlias: { cds: 'sql', 'cap-cds': 'sql', 'abap-cds': 'abap', 'rap-bdl': 'abap', 'abap-sql': 'abap', 'hana-sql': 'sql' },
       wrap: false,
     },
     rehypePlugins: [rehypeCodeBlocks],

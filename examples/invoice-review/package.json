@@ -1,0 +1,55 @@
+{
+  "name": "invoice-review",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "watch": "cds watch",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@sap/cds-dk": "^10.2.1"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^3.1.3",
+    "@sap/cds": "^10.2.2",
+    "express": "^4.22.3"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "InvoiceAPI": {
+        "kind": "odata",
+        "model": "srv/external/InvoiceAPI",
+        "[production]": {
+          "credentials": {
+            "destination": "INVOICE_API",
+            "path": "/sap/opu/odata4/invoice/v1"
+          }
+        }
+      },
+      "db": {
+        "kind": "sqlite"
+      },
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "roles": [
+                "Reviewer"
+              ]
+            },
+            "bob": {
+              "roles": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
