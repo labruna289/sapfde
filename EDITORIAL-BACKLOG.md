@@ -1,6 +1,6 @@
 # Backlog editorial
 
-Lista interna de guías posibles. Nada de esto está publicado ni escrito. Cada guía se escribe como `status: draft`, pasa la lista de revisión de `EDITORIAL-AUDIT.md` y solo entonces el propietario la publica. No se publican guías en bloque.
+Lista interna de guías posibles. Nada de esto está publicado. Las filas marcadas como **Borrador** ya tienen un `status: draft` en el repositorio. Cada guía se escribe como `status: draft`, pasa la lista de revisión de `EDITORIAL-AUDIT.md` y solo entonces el propietario la publica. No se publican guías en bloque.
 
 Reglas para todas:
 
@@ -29,13 +29,13 @@ Dificultad: B inicial, I intermedia, A avanzada. Las dependencias usan el númer
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | SAP Business Data Cloud: a practical architecture guide | Data & Analytics | I | P1 | — | Qué incluye BDC, dónde encajan Datasphere, SAP Analytics Cloud y los data products. Comprobar el alcance actual del producto en help.sap.com antes de escribir. |
 | 2 | BW/4HANA to Datasphere: migration patterns | Data & Analytics | A | P1 | 1 | Patrones de migración y coexistencia; solo herramientas documentadas por SAP. |
-| 3 | Understanding ABAP CDS analytical queries | ABAP & Cloud | I | P1 | — | Cubos, dimensiones y queries con anotaciones; ejemplo sintético con datos de vuelos. |
+| 3 | Understanding ABAP CDS analytical queries | ABAP & Cloud | I | P1 | — | **Borrador** `cds-analytical-queries` (10-dic-2026). Código ilustrativo: falta activarlo en un ABAP environment. |
 | 4 | Debugging SAP CDS performance with PlanViz | Performance | A | P1 | 3, 6 | Capturas propias de un sistema de pruebas; nada de planes de clientes. |
 | 5 | SQL performance analysis with DBA Cockpit | Performance | A | P1 | — | Expensive statements, SQL cache; indicar en qué despliegues está disponible. |
 | 6 | CDS associations vs. joins | ABAP & Cloud | I | P1 | 3 | Cuándo se materializa una asociación y qué cambia en el plan. |
-| 7 | SAP Joule Studio: from concept to deployment | Business AI | I | P1 | — | Amplía la guía del agente en dos semanas; incluir licencias y disponibilidad por región. |
-| 8 | Connecting AI agents to SAP business data | Business AI | A | P1 | 7, 1 | Grounding, APIs liberadas, permisos; qué datos no debe ver un agente. |
-| 9 | Building a production-ready CAP application | BTP & Integration | I | P1 | — | Autenticación, multitenancy si aplica, logging, despliegue; enlazar capire. |
+| 7 | SAP Joule Studio: from concept to deployment | Business AI | I | P1 | — | Cubierto en gran parte por la reescritura de `joule-agent-two-weeks` (10-dic-2026). Queda: validar en un tenant real y cubrir el nuevo Joule Studio cuando SAP publique disponibilidad. |
+| 8 | Connecting AI agents to SAP business data | Business AI | A | P1 | 7, 1 | **Borrador** `connecting-ai-agents-to-sap-data` (10-dic-2026). |
+| 9 | Building a production-ready CAP application | BTP & Integration | I | P1 | — | **Borrador** `building-a-cap-app-from-scratch` (10-dic-2026), código ejecutado. Falta: despliegue real en BTP, logging y multitenancy en una segunda guía. |
 | 10 | SAP analytics: BW/4HANA vs. Datasphere vs. BDC | Data & Analytics | I | P1 | 1, 2 | Guía de decisión con tabla comparativa y límites de cada opción. |
 | 11 | Data products in SAP Business Data Cloud | Data & Analytics | I | P2 | 1 | Qué es un data product, quién lo publica y cómo se consume. |
 | 12 | Data modelling in SAP Datasphere | Data & Analytics | I | P2 | 1 | Capas, vistas, modelos analíticos. |
@@ -66,3 +66,35 @@ Dificultad: B inicial, I intermedia, A avanzada. Las dependencias usan el númer
 ## Itinerarios que dependen de este backlog
 
 Los cuatro itinerarios preparados en `src/data/roadmaps.ts` (SAP Data Engineer, SAP Business AI Engineer, ABAP Cloud Developer, SAP BTP Architect) no se publican hasta que la mayoría de sus pasos tengan una guía publicada. Cada paso indica qué guías del backlog necesita.
+
+## Prioridad acordada el 10 de diciembre de 2026
+
+Orden de trabajo de las diez primeras, según la petición del propietario, con su estado:
+
+| Orden | Guía | Backlog | Estado | Qué hace falta para avanzar |
+| --- | --- | --- | --- | --- |
+| 1 | BDC architecture | 1 | Pendiente | Leer la documentación vigente de SAP Business Data Cloud (componentes, data products, BDC Connect) y separar GA de anunciado |
+| 2 | BW/4HANA vs Datasphere vs BDC | 10 | Pendiente | Depende de 1 |
+| 3 | CDS analytical queries | 3 | Borrador | Activar el código en un ABAP environment |
+| 4 | CDS associations vs joins | 6 | Pendiente | Necesita un sistema ABAP para mostrar SQL generado y planes reales |
+| 5 | Debugging CDS performance | 4 | Pendiente | Necesita sistema con SAP HANA y datos sintéticos de volumen; metodología reproducible |
+| 6 | DBA Cockpit expensive statements | 5 | Pendiente | Necesita sistema on-premise o Private Edition con acceso a DBA Cockpit |
+| 7 | HANA execution plans | 19 | Pendiente | Necesita SAP HANA y PlanViz; no usar planes de clientes |
+| 8 | Analytical cubes and queries with ABAP CDS | 3 | Borrador (fusionado con 3) | Si se separa, ampliar con medidas restringidas, filtros y conversión de moneda |
+| 9 | Building a CAP app from scratch | 9 | Borrador | Revisión |
+| 10 | Connecting AI agents to SAP business data | 8 | Borrador | Revisión |
+
+Las guías 4 a 7 no se escriben sin un sistema donde medir: los artículos de rendimiento necesitan metodología reproducible y números propios, nunca inventados.
+
+## Catálogo de temas futuros (sin priorizar)
+
+Data & Analytics: data products en BDC, Delta Sharing y BDC Connect, SAP Databricks en BDC, modelado semántico en Datasphere, replicación desde S/4HANA, calidad de datos.
+ABAP & Cloud: RAP unmanaged, extensibilidad de BOs RAP, ABAP Unit y test doubles para CDS, wrappers de APIs clásicas, ATC en CI, abapGit y gCTS.
+Performance: estrategias de índices en HANA, CDS con parámetros, paginación en OData, buffer de tablas y CDS, carga masiva en RAP.
+Business AI: SAP AI Core y generative AI hub, evaluación de agentes, RAG con permisos, observabilidad de agentes, coste por consulta.
+BTP & Integration: Integration Suite, eventos de S/4HANA, Cloud Connector, principal propagation, multitenancy en CAP, Kyma frente a Cloud Foundry.
+Forward Deployed Engineering: discovery técnico, documentos de decisión, demos honestas, traspaso y runbooks, métricas de impacto.
+
+## Itinerarios preparados
+
+Además de los cuatro anteriores, desde el 10 de diciembre de 2026 hay un quinto itinerario preparado sin publicar: **SAP Performance Engineer** (`sap-performance-engineer`), que depende de las guías 3, 4, 5, 6, 13, 19 y 20.

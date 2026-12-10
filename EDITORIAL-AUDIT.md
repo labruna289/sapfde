@@ -33,20 +33,20 @@ Si prefieres no tener nada publicado sin revisar, cambia `status: published` por
 
 | slug | idioma | título | revisión | quién debería revisarla | código |
 | --- | --- | --- | --- | --- | --- |
-| cap-or-rap | en | CAP or RAP? Choosing where your code lives | Pendiente | Needs a developer who has shipped both CAP and RAP applications. | no |
-| clean-core-deployment-constraint | en | Clean Core is a deployment constraint | Pendiente | Needs an architect who has run a clean core assessment. | no |
+| cap-or-rap | en | CAP or RAP? Choosing where your code lives | Pendiente | Needs a developer who has shipped both CAP and RAP applications. | sí: CAP ejecutado (6 tests); RAP ilustrativo |
+| clean-core-deployment-constraint | en | Clean core is more than a deployment constraint | Pendiente | Needs an architect who has run a clean core assessment. | no |
 | consultant-to-fde-in-90-days | en | Consultant to FDE in 90 days | Pendiente | Needs someone who has made the move from SAP consultant to engineer. | no |
 | do-you-need-an-fde | en | Do you need an FDE? | Pendiente | Needs a delivery manager or partner lead who has staffed FDE work. | no |
-| joule-agent-two-weeks | en | A first Joule agent on S/4HANA in two weeks | Pendiente | Needs someone who has taken a Joule agent to production. | no |
-| sap-for-software-engineers | en | SAP for software engineers | Pendiente | Needs an SAP architect to check the terms are explained correctly. | no |
-| what-an-sap-fde-does | en | What an SAP Forward Deployed Engineer actually does | Pendiente | Needs an SAP FDE or delivery lead to check the role description. | sí |
-| agente-joule-dos-semanas | es | Un primer agente Joule sobre S/4HANA en dos semanas | Pendiente | Busca a alguien que haya llevado un agente Joule a producción. | no |
-| cap-o-rap | es | ¿CAP o RAP? Dónde debe vivir tu código | Pendiente | Busca a un desarrollador que haya entregado aplicaciones con CAP y con RAP. | no |
-| clean-core-restriccion-de-despliegue | es | Clean Core es una restricción de despliegue | Pendiente | Busca a un arquitecto que haya hecho una evaluación clean core. | no |
+| joule-agent-two-weeks | en | Building your first SAP Joule agent: A practical implementation guide | Pendiente | Needs someone who has taken a Joule agent to production; validate the sections marked as needing tenant validation. | no |
+| sap-for-software-engineers | en | SAP for software engineers | Pendiente | Needs an SAP architect to check the terms are explained correctly. | sí: curl al sandbox, no ejecutado |
+| what-an-sap-fde-does | en | What an SAP Forward Deployed Engineer actually does | Pendiente | Needs an SAP FDE or delivery lead to check the role description. | sí: patrón ejecutado contra mock; API real no ejecutada |
+| agente-joule-dos-semanas | es | Tu primer agente de SAP Joule: guía práctica de implementación | Pendiente | Busca a alguien que haya llevado un agente Joule a producción; valida las secciones marcadas. | no |
+| cap-o-rap | es | ¿CAP o RAP? Dónde debe vivir tu código | Pendiente | Busca a un desarrollador que haya entregado aplicaciones con CAP y con RAP. | sí: CAP ejecutado; RAP ilustrativo |
+| clean-core-restriccion-de-despliegue | es | Clean Core es más que una restricción de despliegue | Pendiente | Busca a un arquitecto que haya hecho una evaluación clean core. | no |
 | de-consultor-a-fde-en-90-dias | es | De consultor a FDE en 90 días | Pendiente | Busca a alguien que haya pasado de consultor SAP a ingeniero. | no |
 | necesitas-un-fde | es | ¿Necesitas un FDE? | Pendiente | Busca a un responsable de delivery o de partner que haya formado equipos FDE. | no |
-| que-hace-un-sap-fde | es | Qué hace de verdad un SAP Forward Deployed Engineer | Pendiente | Busca a un FDE de SAP o un responsable de delivery que revise la descripción del puesto. | sí |
-| sap-para-ingenieros-de-software | es | SAP para ingenieros de software | Pendiente | Busca a un arquitecto SAP que compruebe que los términos están bien explicados. | no |
+| que-hace-un-sap-fde | es | Qué hace de verdad un SAP Forward Deployed Engineer | Pendiente | Busca a un FDE de SAP o un responsable de delivery que revise la descripción del puesto. | sí: patrón ejecutado contra mock; API real no ejecutada |
+| sap-para-ingenieros-de-software | es | SAP para ingenieros de software | Pendiente | Busca a un arquitecto SAP que compruebe que los términos están bien explicados. | sí: curl al sandbox, no ejecutado |
 
 ## Revisión de referencias (10 de diciembre de 2026)
 
@@ -63,3 +63,55 @@ Se sustituyeron las referencias genéricas (portadas de capire, api.sap.com, SAP
 | do-you-need-an-fde | Sin referencias técnicas: es una guía sobre el puesto |
 
 Pendiente para la persona que revise cada guía: comprobar frase a frase que el texto dice lo mismo que la fuente (sobre todo licencias y disponibilidad de Joule Studio, que SAP cambia con frecuencia) y ejecutar los ejemplos de código.
+
+
+## Reescritura técnica (10 de diciembre de 2026)
+
+Las 14 guías publicadas se reescribieron para mejorar precisión y profundidad, manteniendo URLs, `translationKey` y fecha de publicación. Ninguna persona ha revisado todavía estas versiones: siguen "Pendiente".
+
+### Errores corregidos
+
+| Guía | Afirmación anterior | Corrección | Fuente |
+| --- | --- | --- | --- |
+| cap-or-rap | "In CAP you design for eventual consistency" | CAP gestiona transacciones ACID locales por petición; lo distribuido es otro problema | cap.cloud.sap/docs/node.js/cds-tx |
+| cap-or-rap | RAP equiparado a on-stack | RAP también en SAP BTP ABAP environment | pages.community.sap.com/topics/abap/rap |
+| cap-or-rap | CAP "easier to roll back" | Más fácil deshacer despliegues, no datos remotos | cds-tx, outbox |
+| cap-or-rap | Agentes implican CAP | Los agentes necesitan APIs con autorización; CAP es una opción | — (argumento) |
+| cap-or-rap | (omitido) RAP consume servicios externos | Service consumption model en ABAP Cloud | developers.sap.com abap-environment-create-service-consumption-model |
+| what-an-sap-fde-does | Tabla rígida (consultor "Rarely" escribe código, arquitecto "Before the project") | Diferencias de énfasis, no de permiso | ofertas de jobs.sap.com |
+| what-an-sap-fde-does | "Three groups" de puestos FDE en SAP | Lectura de títulos, no taxonomía oficial | ofertas de jobs.sap.com |
+| what-an-sap-fde-does | FDE solo en BTP | Las ofertas piden también Kubernetes, hyperscalers, AI Core | oferta de Múnich |
+| what-an-sap-fde-does | Snippet CDS "this small" sin configuración | Configuración de destination, `cds import` y consulta, con estado de ejecución | capire using-services; api.sap.com |
+| joule-agent-two-weeks | "Two weeks" como promesa en el título | Título nuevo; dos semanas solo como estimación con supuestos | — |
+| joule-agent-two-weeks | "Tools can include SAP APIs and MCP servers" | Herramientas según el tutorial (Joule skills, acciones, destinations); MCP no se afirma | developers.sap.com joulestudio-agent-create |
+| joule-agent-two-weeks | Sin prerrequisitos | build_default, SAP Build Process Automation, Joule, Identity Services | learning.sap.com Joule Studio; architecture.learning.sap.com |
+| clean-core-deployment-constraint | Clean core solo como restricción de despliegue | Estrategia con ocho dimensiones | news.sap.com 2025/08 |
+| clean-core-deployment-constraint | Nivel D "Do not build here" sin matiz; C solo "plan to move" | Definiciones de SAP; C y D descritos como riesgo, no prohibición | news.sap.com 2025/08 |
+| clean-core-deployment-constraint | Sin diferencias por edición | Public Edition solo ABAP Cloud; Private/on-premise A–D; ABAP Cloud desde 2022 | ABAP Cloud FAQ; SAP Learning |
+| consultant-to-fde-in-90-days | "Ninety days … is enough to show it" (implica empleabilidad) | Plan de aprendizaje y portfolio sin garantía | — |
+| consultant-to-fde-in-90-days | "Public or shareable repository" sin regla de datos | Solo datos sintéticos; nunca material de clientes | — |
+| do-you-need-an-fde | "From idea to production in weeks" | Sin afirmaciones universales de tiempo o coste | — |
+
+### Código: qué se ha ejecutado
+
+| Código | Estado | Dónde |
+| --- | --- | --- |
+| examples/invoice-review (CAP, mock remoto, rollback, roles) | Ejecutado: 6 tests, @sap/cds 10.2.2, Node 22 | cap-or-rap, what-an-sap-fde-does |
+| Peticiones OData salientes de CAP | Ejecutado con `DEBUG=remote` contra el mock | cap-or-rap |
+| examples/purchase-requests (CAP completo) | Ejecutado: 7 tests, curl, `cds build --production` | building-a-cap-app-from-scratch (borrador) |
+| RAP (tabla, vista, BDEF, handler) | Ilustrativo, no activado | cap-or-rap |
+| Configuración de `API_SUPPLIERINVOICE_PROCESS_SRV` y consulta CQL | Ilustrativo: el patrón se ejecutó contra mock, la API real no | what-an-sap-fde-does |
+| curl al sandbox de Business Partner | No ejecutado (el entorno no llega a api.sap.com) | sap-for-software-engineers |
+| Cubo, dimensión y query analítica CDS | Ilustrativo, no activado | cds-analytical-queries (borrador) |
+
+Necesitan un sistema SAP para validarse: todo el código RAP y ABAP CDS, la API real de facturas, el sandbox, y los pasos de Joule Studio marcados como "Needs validation in your tenant".
+
+## Borradores nuevos (10 de diciembre de 2026)
+
+No se construyen. Pasan la lista de revisión antes de publicarse.
+
+| translationKey | en | es | código | pendiente |
+| --- | --- | --- | --- | --- |
+| building-a-cap-app-from-scratch | building-a-cap-app-from-scratch | crear-una-app-cap-desde-cero | Ejecutado (7 tests) | Revisión; despliegue real en BTP opcional |
+| cds-analytical-queries | cds-analytical-queries | queries-analiticas-cds | Ilustrativo | Activar en un ABAP environment y corregir lo que haga falta |
+| connecting-ai-agents-to-sap-data | connecting-ai-agents-to-sap-data | conectar-agentes-ia-a-datos-sap | Sin código propio; remite al ejemplo ejecutado | Revisión por alguien con un agente en producción |

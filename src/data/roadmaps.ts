@@ -261,6 +261,25 @@ function prepared(): Roadmap[] {
           { en: 'A reference architecture for a fictional customer, with decision records.', es: 'Una arquitectura de referencia para un cliente ficticio, con registros de decisión.' }),
       ],
     },
+    {
+      published: false,
+      slug: { en: 'sap-performance-engineer', es: 'ingeniero-de-rendimiento-sap' },
+      title: { en: 'SAP Performance Engineer', es: 'Ingeniero de rendimiento SAP' },
+      summary: { en: 'Find and fix slow CDS views, SQL and APIs with a method you can repeat.', es: 'Encuentra y corrige vistas CDS, SQL y APIs lentas con un método que se puede repetir.' },
+      audience: { en: 'ABAP developers, Basis and data engineers', es: 'Desarrolladores ABAP, Basis e ingenieros de datos' },
+      goal: { en: 'Diagnose a performance problem from symptom to root cause and prove the fix with measurements.', es: 'Diagnosticar un problema de rendimiento desde el síntoma hasta la causa y demostrar la corrección con mediciones.' },
+      prerequisites: { en: ['ABAP CDS', 'SQL', 'Access to a test system with SAP HANA'], es: ['ABAP CDS', 'SQL', 'Acceso a un sistema de pruebas con SAP HANA'] },
+      difficulty: 'advanced',
+      references: [REF.abapCloud],
+      modules: [
+        m('method', [], 1, ['A repeatable method', 'Baseline, one change at a time, same data and the same cache state.', ['Measurement']], ['Un método repetible', 'Línea base, un cambio cada vez, los mismos datos y el mismo estado de caché.', ['Medición']], [], [20]),
+        m('cds', ['method'], 2, ['CDS models and their cost', 'Associations, joins, calculated fields and analytical queries.', ['ABAP CDS']], ['Modelos CDS y su coste', 'Asociaciones, joins, campos calculados y queries analíticas.', ['ABAP CDS']], [], [3, 6]),
+        m('sql', ['method'], 2, ['Find expensive SQL', 'SQL cache and expensive statements, and where each tool is available.', ['DBA Cockpit', 'SQL']], ['Encuentra el SQL caro', 'SQL cache y expensive statements, y dónde está disponible cada herramienta.', ['DBA Cockpit', 'SQL']], [], [5, 13]),
+        m('plans', ['cds', 'sql'], 3, ['Read execution plans', 'Operators, cardinalities and the signals that matter, with PlanViz.', ['PlanViz', 'SAP HANA']], ['Lee planes de ejecución', 'Operadores, cardinalidades y las señales que importan, con PlanViz.', ['PlanViz', 'SAP HANA']], [], [4, 19]),
+        m('playbook', ['plans'], 2, ['Troubleshooting playbook', 'From a slow Fiori app to the statement, the plan and the fix.', ['Troubleshooting']], ['Guía de diagnóstico', 'De una app Fiori lenta a la sentencia, el plan y la corrección.', ['Diagnóstico']], [], [20],
+          { en: 'A written performance investigation on a synthetic dataset, with before and after measurements and the method to reproduce them.', es: 'Una investigación de rendimiento por escrito sobre datos sintéticos, con mediciones antes y después y el método para reproducirlas.' }),
+      ],
+    },
   ];
 }
 
