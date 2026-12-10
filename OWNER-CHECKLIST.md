@@ -50,3 +50,15 @@ Cada guía tiene su imagen 1200×630 en `public/og/`. Al añadir o cambiar el t�
 
 - `npm test` comprueba el sitio construido: enlaces internos, sitemap, RSS, un único h1 por página, metadatos y datos estructurados. Se ejecuta en cada despliegue.
 - `npm run check:jobs` abre cada oferta de empleo y avisa de las que ya no responden (necesita conexión a internet). Las que fallen se marcan con `"closed": true` en `src/data/jobs.json`.
+
+## Google Search Console (pasos tuyos)
+
+El sitio ya sirve lo que Google necesita: favicons de 32, 48, 96 y 192 px y `favicon.ico`, el nombre SAPFDE en datos estructurados `WebSite`, títulos y descripciones nuevos, `hreflang` en/es/x-default, canonical propios y sitemap. Google tarda días o semanas en reflejarlo; nada de esto lo fuerza.
+
+1. **Añade la propiedad.** En Search Console, crea una propiedad de tipo **Dominio** para `sapfde.com` y verifícala con el registro TXT que te da Google, en Cloudflare → DNS. Así quedan cubiertos http, https y www. Si prefieres la verificación por etiqueta HTML, pega el código en `site.googleVerification` (`src/i18n.ts`).
+2. **Envía el sitemap**: `https://sapfde.com/sitemap.xml` (Indexación → Sitemaps).
+3. **Pide la indexación de las dos portadas** con Inspección de URLs: `https://sapfde.com/` y `https://sapfde.com/es/`. Pulsa "Probar URL publicada" y revisa en "Ver página rastreada" que salen el título, el favicon y los datos estructurados.
+4. **Comprueba los datos estructurados** en la Prueba de resultados enriquecidos (search.google.com/test/rich-results) y en validator.schema.org con la URL de la portada.
+5. **Favicon y nombre del sitio**: no hay botón para actualizarlos. Google los recoge cuando vuelve a rastrear la portada. Mientras tanto puede seguir mostrando el globo y "sapfde.com".
+6. **Redirecciones de dominio**: comprueba que `www.sapfde.com` y `fdesap.com` responden con 301 hacia `https://sapfde.com/`. Puedes verlo con Actions → *Live check* → Run workflow, en GitHub.
+7. **Seguimiento**: en unas semanas, revisa en Rendimiento qué consultas traen tráfico y en Páginas que no haya URLs excluidas por error.

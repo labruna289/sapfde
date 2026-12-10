@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import GuideItem from './GuideItem.astro';
 import Icon from './Icon.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
-import { ui, routes, guideUrl, pathUrl, topicUrl, formatDate, issueUrl } from '../i18n';
+import { BRAND, ui, routes, guideUrl, pathUrl, topicUrl, formatDate, issueUrl } from '../i18n';
 import { author } from '../lib/authors';
 import { getGuides, inPath, translationUrl, type Guide } from '../lib/guides';
 import { relatedGuides } from '../lib/related';
@@ -49,11 +49,11 @@ const jsonLd = [
     datePublished: published.toISOString(),
     dateModified: (updated ?? published).toISOString(),
     author: by.institutional
-      ? { '@type': 'Organization', name: by.name, url: new URL(by.href, Astro.site).href }
+      ? { '@type': 'Organization', name: `${BRAND} Editorial`, url: new URL(by.href, Astro.site).href }
       : { '@type': 'Person', name: by.name, ...(by.hasProfile && { url: new URL(by.href, Astro.site).href }) },
     ...(d.level && { proficiencyLevel: d.level === 'beginner' ? 'Beginner' : 'Expert' }),
     ...(d.technologies.length && { keywords: d.technologies.join(', ') }),
-    publisher: { '@type': 'Organization', name: 'sapfde', url: Astro.site?.href, logo: new URL('/icon-512.png', Astro.site).href },
+    publisher: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: BRAND, url: new URL('/', Astro.site).href, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href } },
   },
 
 ];

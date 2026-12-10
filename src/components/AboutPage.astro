@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
-import { ui, routes, site, issueUrl, topicUrl, type Lang } from '../i18n';
+import { BRAND, ui, routes, site, issueUrl, topicUrl, type Lang } from '../i18n';
 import { liveTopics } from '../lib/topics';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -48,7 +48,7 @@ const c = {
     errorsLink: 'Informar de un error',
   },
 }[lang];
-const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: c.title, description: c.intro, inLanguage: lang, publisher: { '@type': 'Organization', name: 'sapfde', url: Astro.site?.href } };
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: c.title, description: c.intro, inLanguage: lang, publisher: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: BRAND, url: new URL('/', Astro.site).href } };
 ---
 <Base lang={lang} title={c.title} description={c.intro} altUrl={routes[other].about} jsonLd={ld}>
   <div class="wrap page-narrow about">

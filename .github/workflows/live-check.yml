@@ -1,0 +1,31 @@
+# Checks the live site the way a crawler sees it: status codes, content types, redirects and
+# the <head> of both home pages. Run it from Actions → Live check → Run workflow.
+name: Live check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Status and content type
+        run: |
+          check() { # url, user agent
+            curl -s -o /dev/null -A "$2" -w "%{http_code}  %{content_type}  -> %{redirect_url}  $1  [$3]\n" "$1"
+          }
+          GB="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          GBI="Googlebot-Image/1.0"
+          for p in / /es/ /favicon.ico /favicon.svg /favicon-32x32.png /favicon-48x48.png /favicon-96x96.png /favicon-192x192.png /apple-touch-icon.png /og-en.png /og-es.png /og/en/cap-or-rap.png /robots.txt /sitemap.xml /rss.xml /es/rss.xml /site.webmanifest /how-we-verify/ /no-such-page/; do
+            check "https://sapfde.com$p" "$GB" Googlebot
+          done
+          for p in /favicon.ico /favicon-48x48.png /og-en.png; do check "https://sapfde.com$p" "$GBI" Googlebot-Image; done
+          for u in http://sapfde.com/ https://www.sapfde.com/ http://www.sapfde.com/ https://fdesap.com/ https://www.fdesap.com/; do check "$u" "$GB" redirect; done
+      - name: Home page head (as served)
+        run: |
+          for p in / /es/; do
+            echo "== https://sapfde.com$p"
+            curl -s -A "Googlebot" "https://sapfde.com$p" | tr '>' '>\n' | grep -E '<html|<title|name="description"|name="robots"|rel="canonical"|hreflang|rel="icon"|apple-touch|og:|application/ld\+json' | head -40
+          done
+      - name: robots.txt
+        run: curl -s https://sapfde.com/robots.txt

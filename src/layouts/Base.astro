@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { ui, routes, site, topicUrl, commerceOpen, issueUrl, type Lang } from '../i18n';
+import { ui, routes, site, BRAND, topicUrl, commerceOpen, issueUrl, type Lang } from '../i18n';
 import { liveTopics } from '../lib/topics';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
@@ -29,12 +29,18 @@ const r = routes[lang];
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherUrl = altUrl ?? routes[other].home;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} — sapfde`;
+const isHomeTitle = title === 'sapfde';
+const pageTitle = isHomeTitle ? t.seo.homeTitle : `${title} | ${BRAND}`;
 const ogImage = new URL(ogPath ?? `/og-${lang}.png`, Astro.site);
 const enUrl = lang === 'en' ? canonical : altUrl ? new URL(altUrl, Astro.site) : undefined;
 const isHome = Astro.url.pathname === r.home;
-const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'sapfde', url: Astro.site?.href, inLanguage: ['en', 'es'], description: ui.en.tagline };
-const ld = [isHome ? siteLd : null, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
+// Site name for Google: WebSite on the home pages, plus the publisher Organization with its logo.
+const siteUrl = new URL('/', Astro.site).href;
+const siteLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${siteUrl}#website`, name: BRAND, alternateName: 'SAP FDE', url: siteUrl, inLanguage: ['en', 'es'], publisher: { '@id': `${siteUrl}#organization` } },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}#organization`, name: BRAND, url: siteUrl, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href, width: 512, height: 512 }, sameAs: [site.repo] },
+];
+const ld = [...(isHome ? siteLd : []), ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
 const topics = await liveTopics(lang);
 ---
 <!doctype html>
@@ -64,12 +70,13 @@ const topics = await liveTopics(lang);
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:site_name" content="sapfde" />
+  <meta property="og:site_name" content={BRAND} />
   <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  {altUrl && <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_ES'} />}
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={ogPath ? title : `sapfde — ${t.tagline}`} />
+  <meta property="og:image:alt" content={ogPath ? title : t.seo.homeTitle} />
   {article && <meta property="article:published_time" content={article.published} />}
   {article && <meta property="article:modified_time" content={article.modified} />}
   {article && <meta property="article:section" content={article.section} />}
@@ -80,9 +87,13 @@ const topics = await liveTopics(lang);
   <meta name="twitter:image" content={ogImage} />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="alternate" type="application/rss+xml" title="sapfde" href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} />
+  <link rel="alternate" type="application/rss+xml" title={BRAND} href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} />
   {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   {site.analyticsToken && <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>}
 </head>

@@ -8,7 +8,7 @@ export async function getStaticPaths() {
   const paths = [];
   for (const lang of ['en', 'es'] as const) {
     for (const g of await getGuides(lang)) paths.push({ params: { lang, slug: g.data.slug }, props: { lang, title: g.data.title, topic: g.data.topic, level: g.data.level, minutes: g.data.readMinutes } });
-    paths.push({ params: { lang, slug: '_site' }, props: { lang, title: ui[lang].tagline, topic: 'guides' } });
+    paths.push({ params: { lang, slug: '_site' }, props: { lang, title: ui[lang].seo.ogTagline, topic: 'guides' } });
   }
   return paths;
 }

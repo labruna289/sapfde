@@ -4,6 +4,11 @@
 export type Lang = 'en' | 'es';
 
 const en = {
+  seo: {
+    homeTitle: 'SAPFDE | SAP Engineering, AI & Data',
+    homeDescription: 'Independent SAP engineering publication. Technical articles, practical guides, career roadmaps and Forward Deployed Engineer opportunities.',
+    ogTagline: 'SAP Engineering, AI & Data',
+  },
   tagline: 'Field guides for SAP Forward Deployed Engineers',
   otherLang: 'Español',
   otherLangShort: 'ES',
@@ -200,6 +205,11 @@ const en = {
 type Strings = typeof en;
 
 const es: Strings = {
+  seo: {
+    homeTitle: 'SAPFDE | Ingeniería SAP, IA y Datos',
+    homeDescription: 'Publicación independiente sobre ingeniería SAP, inteligencia artificial y datos. Artículos técnicos, guías prácticas e itinerarios profesionales.',
+    ogTagline: 'Ingeniería SAP, IA y Datos',
+  },
   tagline: 'Guías de campo para SAP Forward Deployed Engineers',
   otherLang: 'English',
   otherLangShort: 'EN',
@@ -418,6 +428,9 @@ export function formatDate(d: Date, lang: Lang, short = false) {
 // Owner settings. Anything left empty is hidden on the site, never faked.
 // OWNER-CHECKLIST.md explains each one.
 // ---------------------------------------------------------------------------
+/** Brand name as it should appear in titles, Open Graph and structured data. The logo wordmark stays lowercase. */
+export const BRAND = 'SAPFDE';
+
 export const site = {
   repo: 'https://github.com/labruna289/sapfde',
   // Newsletter provider form URL (Buttondown, Beehiiv…). Empty: no form is shown.

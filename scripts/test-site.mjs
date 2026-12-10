@@ -70,6 +70,25 @@ for (const [feed, prefix] of [['rss.xml', '/guides/'], ['es/rss.xml', '/es/guias
   }
 }
 
+// Home pages: titles, descriptions, site name data, hreflang pairs and icons
+const head = (p) => readFileSync(join(DIST, p), 'utf8');
+for (const [p, lang, title, other] of [['index.html', 'en', 'SAPFDE | SAP Engineering, AI &amp; Data', '/es/'], ['es/index.html', 'es', 'SAPFDE | Ingeniería SAP, IA y Datos', '/']]) {
+  const h = head(p);
+  if (!h.includes(`<html lang="${lang}"`)) fail(`${p}: lang is not ${lang}`);
+  if (!h.includes(`<title>${title}</title>`)) fail(`${p}: unexpected <title>`);
+  if (/name="robots" content="noindex/.test(h)) fail(`${p}: noindex on a home page`);
+  if (!h.includes(`hreflang="${lang === 'en' ? 'es' : 'en'}" href="${SITE}${other}"`)) fail(`${p}: missing reciprocal hreflang`);
+  if (!h.includes(`hreflang="x-default" href="${SITE}/"`)) fail(`${p}: x-default should point to ${SITE}/`);
+  if (!h.includes(`<link rel="canonical" href="${SITE}${lang === 'en' ? '/' : '/es/'}"`)) fail(`${p}: canonical is not self-referencing`);
+  const ld = attr(h, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((b) => JSON.parse(b));
+  if (!ld.some((x) => x['@type'] === 'WebSite' && x.name === 'SAPFDE' && x.url === `${SITE}/`)) fail(`${p}: WebSite structured data with name SAPFDE missing`);
+  if (!h.includes('<meta property="og:site_name" content="SAPFDE"')) fail(`${p}: og:site_name is not SAPFDE`);
+}
+for (const icon of ['favicon.ico', 'favicon.svg', 'favicon-32x32.png', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'og-en.png', 'og-es.png', 'robots.txt']) {
+  if (!existsSync(join(DIST, icon))) fail(`missing ${icon}`);
+}
+if (/Disallow:\s*\/\s*$/m.test(head('robots.txt'))) fail('robots.txt blocks the site');
+
 console.log(`${pages.length} pages, ${locs.length} sitemap URLs checked.`);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):\n` + problems.map((p) => `  - ${p}`).join('\n'));
