@@ -16,13 +16,17 @@ export interface Job {
   source: 'curated' | 'paid';
   featured: boolean;
   expires?: string;
+  /** Last date someone opened the link and saw the posting live (YYYY-MM-DD). */
+  checked?: string;
+  /** Set when the posting is gone: the job stays in the file for the record but is not shown. */
+  closed?: boolean;
 }
 
-/** Live jobs: paid roles drop off after their expiry date. Featured first. */
+/** Live jobs: closed postings and paid roles past their expiry date drop off. Featured first. */
 export function liveJobs(): Job[] {
   const today = new Date().toISOString().slice(0, 10);
   return (data.jobs as Job[])
-    .filter((j) => !j.expires || j.expires >= today)
+    .filter((j) => !j.closed && (!j.expires || j.expires >= today))
     .sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 export const jobsChecked = data.checked;

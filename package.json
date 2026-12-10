@@ -8,7 +8,9 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check:content": "node scripts/check-content.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "check:jobs": "node scripts/check-jobs.mjs",
+    "test": "node scripts/test-site.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

@@ -24,8 +24,10 @@ objectives:
   - "Construir un repositorio para tu portfolio"
   - "Presentar tu experiencia de consultor como una ventaja"
 references:
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
-  - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
+  - { title: "CAP: primeros pasos (Getting Started)", url: "https://cap.cloud.sap/docs/get-started/" }
+  - { title: "CAP: consumir servicios remotos y APIs de S/4HANA (Consuming Services)", url: "https://cap.cloud.sap/docs/guides/using-services" }
+  - { title: "SAP Developers: usar la API Business Partner para extender una aplicación", url: "https://developers.sap.com/tutorials/remote-service-extend" }
+  - { title: "SAP Community: preguntas frecuentes sobre ABAP Cloud", url: "https://pages.community.sap.com/topics/abap/abap-cloud-faq" }
 history:
   - date: 2026-12-09
     note: Primera publicación.

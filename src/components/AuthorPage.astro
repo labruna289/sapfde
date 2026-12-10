@@ -1,0 +1,32 @@
+---
+// Profile page for a person who writes for sapfde. Built only for authors with a bio in authors.json.
+import Base from '../layouts/Base.astro';
+import GuideItem from './GuideItem.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { ui, type Lang } from '../i18n';
+import { authorPath, type Author } from '../lib/authors';
+import { getGuides } from '../lib/guides';
+interface Props { lang: Lang; author: Author }
+const { lang, author: a } = Astro.props;
+const es = lang === 'es';
+const guides = (await getGuides(lang)).filter((g) => g.data.author === a.id);
+const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: a.name, ...(a.role && { jobTitle: a.role }), ...(a.links.length && { sameAs: a.links.map((l) => l.url) }) } };
+---
+<Base lang={lang} title={a.name} description={a.bio.slice(0, 160)} altUrl={authorPath(es ? 'en' : 'es', a.id)} jsonLd={ld}>
+  <div class="wrap page-narrow">
+    <Breadcrumbs lang={lang} items={[{ name: a.name }]} />
+    <h1 class="h1">{a.name}</h1>
+    {a.role && <p class="role">{a.role}</p>}
+    <p class="lead">{a.bio}</p>
+    {a.expertise.length > 0 && <section><h2 class="h3">{es ? 'Áreas de especialización' : 'Areas of expertise'}</h2><p class="chips">{a.expertise.map((x) => <span class="chip">{x}</span>)}</p></section>}
+    {a.links.length > 0 && <section><h2 class="h3">{es ? 'Enlaces' : 'Links'}</h2><ul class="links">{a.links.map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}</ul></section>}
+    {guides.length > 0 && <section><h2 class="h3">{es ? 'Guías publicadas' : 'Published guides'}</h2><div class="grid">{guides.map((g) => <GuideItem guide={g} lang={lang} />)}</div></section>}
+  </div>
+</Base>
+<style>
+  .role { font-weight: 600; color: var(--text-2); }
+  section { display: flex; flex-direction: column; gap: 12px; padding-top: var(--s3); border-top: 1px solid var(--border); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links { margin: 0; padding-left: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+</style>

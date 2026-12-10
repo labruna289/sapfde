@@ -20,6 +20,11 @@ objectives:
   - "Explain clean core levels A to D"
   - "Choose between on-stack and side-by-side"
   - "Argue for an upgrade-safe option with the customer"
+references:
+  - { title: "SAP: Clean core extensibility white paper", url: "https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html" }
+  - { title: "SAP Learning: Clean core extensibility best practices (levels A to D)", url: "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487" }
+  - { title: "SAP Learning: Exploring released APIs", url: "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/exploring-released-apis_d80ce197-097e-4e7b-8696-b960738089c7" }
+  - { title: "SAP Community: ABAP Cloud FAQ", url: "https://pages.community.sap.com/topics/abap/abap-cloud-faq" }
 history:
   - date: 2026-12-09
     note: First published.

@@ -1,8 +1,7 @@
 // Engineering roadmaps. Each one is a set of steps (modules) with dependencies.
 // Add a roadmap only when its steps are backed by real guides or real practice projects.
-// Planned roadmaps (not published until they have content): ABAP Developer to FDE,
-// BW/4HANA Consultant to Data Engineer, Datasphere & Business Data Cloud Engineer,
-// SAP BTP Engineer, SAP Business AI Engineer, SAP Solution Architect.
+// Roadmaps with `published: false` are prepared but not built: they go live only when most of their
+// steps have published guides. `backlog` on a step lists the EDITORIAL-BACKLOG.md numbers it still needs.
 
 import type { Lang } from '../i18n';
 
@@ -21,6 +20,8 @@ export interface RoadmapModule {
   project?: L;
   /** rough effort in weeks at about an hour a day */
   weeks: number;
+  /** EDITORIAL-BACKLOG.md numbers this step still needs before the roadmap can go live */
+  backlog?: number[];
 }
 
 export interface Roadmap {
@@ -30,9 +31,16 @@ export interface Roadmap {
   audience: L;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   modules: RoadmapModule[];
+  /** false: prepared internally, not built, not listed */
+  published?: boolean;
+  /** the job this roadmap prepares you for */
+  goal?: L;
+  prerequisites?: LL;
+  /** official documentation behind the roadmap as a whole */
+  references?: { title: string; url: string }[];
 }
 
-export const roadmaps: Roadmap[] = [
+const allRoadmaps: Roadmap[] = [
   {
     slug: { en: 'sap-consultant-to-fde', es: 'de-consultor-sap-a-fde' },
     title: { en: 'SAP Consultant to FDE', es: 'De consultor SAP a FDE' },
@@ -154,6 +162,106 @@ export const roadmaps: Roadmap[] = [
       },
     ],
   },
+  ...prepared(),
 ];
+
+/** Roadmaps readers can see. */
+export const roadmaps = allRoadmaps.filter((r) => r.published !== false);
+/** Prepared roadmaps waiting for content (internal). */
+export const preparedRoadmaps = allRoadmaps.filter((r) => r.published === false);
+
+
+function m(id: string, after: string[], weeks: number, en: [string, string, string[]], es: [string, string, string[]], guides: string[], backlog: number[], project?: L): RoadmapModule {
+  return { id, after, weeks, title: { en: en[0], es: es[0] }, summary: { en: en[1], es: es[1] }, skills: { en: en[2], es: es[2] }, guides, backlog, ...(project && { project }) };
+}
+
+function prepared(): Roadmap[] {
+  const REF = {
+    dsp: { title: 'SAP Datasphere (SAP Help Portal)', url: 'https://help.sap.com/docs/SAP_DATASPHERE' },
+    cap: { title: 'CAP documentation', url: 'https://cap.cloud.sap/docs/get-started/' },
+    capSvc: { title: 'CAP: Consuming services', url: 'https://cap.cloud.sap/docs/guides/using-services' },
+    rap: { title: 'SAP Community: RAP', url: 'https://pages.community.sap.com/topics/abap/rap' },
+    abapCloud: { title: 'SAP Community: ABAP Cloud FAQ', url: 'https://pages.community.sap.com/topics/abap/abap-cloud-faq' },
+    cleanCore: { title: 'SAP: Clean core extensibility white paper', url: 'https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html' },
+    joule: { title: 'SAP: Joule Studio, agent builder', url: 'https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html' },
+  };
+  return [
+    {
+      published: false,
+      slug: { en: 'sap-data-engineer', es: 'ingeniero-de-datos-sap' },
+      title: { en: 'SAP Data Engineer', es: 'Ingeniero de datos SAP' },
+      summary: { en: 'Model, move and serve SAP business data for analytics and AI.', es: 'Modela, mueve y sirve datos de negocio SAP para analítica e IA.' },
+      audience: { en: 'BW consultants and data engineers', es: 'Consultores BW e ingenieros de datos' },
+      goal: { en: 'Own the data layer of an SAP analytics or AI project.', es: 'Responsabilizarte de la capa de datos de un proyecto de analítica o IA en SAP.' },
+      prerequisites: { en: ['SQL', 'Basic SAP business objects'], es: ['SQL', 'Objetos de negocio SAP básicos'] },
+      difficulty: 'intermediate',
+      references: [REF.dsp],
+      modules: [
+        m('bdc', [], 2, ['Business Data Cloud architecture', 'What the product includes and where each piece fits.', ['Business Data Cloud', 'Data products']], ['Arquitectura de Business Data Cloud', 'Qué incluye el producto y dónde encaja cada pieza.', ['Business Data Cloud', 'Data products']], [], [1, 11]),
+        m('model', ['bdc'], 3, ['Model data in SAP Datasphere', 'Layers, views and analytic models.', ['SAP Datasphere', 'Modelling']], ['Modela datos en SAP Datasphere', 'Capas, vistas y modelos analíticos.', ['SAP Datasphere', 'Modelado']], [], [12]),
+        m('sql', [], 2, ['HANA SQL in practice', 'The differences that matter when you come from another database.', ['HANA SQL']], ['HANA SQL en la práctica', 'Las diferencias que importan si vienes de otra base de datos.', ['HANA SQL']], [], [13]),
+        m('migrate', ['model'], 3, ['Plan a BW/4HANA migration', 'Coexistence and migration patterns.', ['BW/4HANA', 'Migration']], ['Planifica una migración desde BW/4HANA', 'Patrones de coexistencia y migración.', ['BW/4HANA', 'Migración']], [], [2, 10]),
+        m('serve', ['model', 'sql'], 2, ['Serve data to analytics and agents', 'Analytical queries and grounding for AI use cases.', ['CDS analytical queries', 'Grounding']], ['Sirve datos a analítica y agentes', 'Queries analíticas y grounding para casos de IA.', ['Queries analíticas CDS', 'Grounding']], [], [3, 8],
+          { en: 'A data product with a documented model, a query on top and a short decision record.', es: 'Un data product con el modelo documentado, una query encima y un registro breve de decisiones.' }),
+      ],
+    },
+    {
+      published: false,
+      slug: { en: 'sap-business-ai-engineer', es: 'ingeniero-de-business-ai-sap' },
+      title: { en: 'SAP Business AI Engineer', es: 'Ingeniero de Business AI en SAP' },
+      summary: { en: 'Build agents and AI features that act on SAP data safely.', es: 'Construye agentes y funciones de IA que actúan sobre datos SAP de forma segura.' },
+      audience: { en: 'Engineers with some SAP BTP experience', es: 'Ingenieros con algo de experiencia en SAP BTP' },
+      goal: { en: 'Design, ground and ship an agent on SAP data to production.', es: 'Diseñar un agente sobre datos SAP, darle contexto y llevarlo a producción.' },
+      prerequisites: { en: ['SAP BTP basics', 'APIs and OData'], es: ['Nociones de SAP BTP', 'APIs y OData'] },
+      difficulty: 'advanced',
+      references: [REF.joule],
+      modules: [
+        m('landscape', [], 1, ['The SAP AI landscape', 'Joule, Joule Studio, SAP AI Core and the generative AI hub: what each is for.', ['Joule', 'SAP AI Core']], ['El landscape de IA de SAP', 'Joule, Joule Studio, SAP AI Core y el generative AI hub: para qué sirve cada uno.', ['Joule', 'SAP AI Core']], [], [21]),
+        m('first', ['landscape'], 2, ['A first agent in Joule Studio', 'Read-only tools, an evaluation set and human approval for writes.', ['Joule Studio', 'Evaluation']], ['Un primer agente en Joule Studio', 'Herramientas de solo lectura, conjunto de evaluación y aprobación humana para escribir.', ['Joule Studio', 'Evaluación']], ['joule-agent-two-weeks'], [7]),
+        m('data', ['first'], 3, ['Connect agents to business data', 'Released APIs, permissions and what an agent must not see.', ['Grounding', 'Authorisation']], ['Conecta agentes a datos de negocio', 'APIs liberadas, permisos y lo que un agente no debe ver.', ['Grounding', 'Autorización']], [], [8, 22]),
+        m('arch', ['data'], 2, ['Enterprise AI architecture', 'Where agents run, how they are governed and how they fail safely.', ['Architecture', 'Governance']], ['Arquitectura de IA empresarial', 'Dónde se ejecutan los agentes, cómo se gobiernan y cómo fallan sin riesgo.', ['Arquitectura', 'Gobierno']], [], [23],
+          { en: 'An agent with an evaluation report and a one-page architecture decision record.', es: 'Un agente con su informe de evaluación y un registro de decisión de arquitectura de una página.' }),
+      ],
+    },
+    {
+      published: false,
+      slug: { en: 'abap-cloud-developer', es: 'desarrollador-abap-cloud' },
+      title: { en: 'ABAP Cloud Developer', es: 'Desarrollador ABAP Cloud' },
+      summary: { en: 'Build upgrade-safe extensions with CDS, RAP and released APIs.', es: 'Construye extensiones seguras ante actualizaciones con CDS, RAP y APIs liberadas.' },
+      audience: { en: 'Classic ABAP developers', es: 'Desarrolladores de ABAP clásico' },
+      goal: { en: 'Deliver clean core level A extensions on S/4HANA or SAP BTP ABAP environment.', es: 'Entregar extensiones de nivel A de clean core en S/4HANA o en SAP BTP ABAP environment.' },
+      prerequisites: { en: ['ABAP', 'Basic SQL'], es: ['ABAP', 'SQL básico'] },
+      difficulty: 'intermediate',
+      references: [REF.abapCloud, REF.rap, REF.cleanCore],
+      modules: [
+        m('core', [], 1, ['Clean core levels', 'Why level A matters and what moves code down a level.', ['Clean Core']], ['Niveles de clean core', 'Por qué importa el nivel A y qué hace bajar de nivel el código.', ['Clean Core']], ['clean-core-deployment-constraint'], []),
+        m('cds', ['core'], 2, ['ABAP CDS for data models', 'Views, associations and analytical queries.', ['ABAP CDS']], ['ABAP CDS para modelos de datos', 'Vistas, asociaciones y queries analíticas.', ['ABAP CDS']], [], [3, 6]),
+        m('rap', ['cds'], 3, ['RAP business objects', 'Managed and unmanaged implementations, behaviour definitions.', ['RAP']], ['Business objects con RAP', 'Implementaciones managed y unmanaged, behaviour definitions.', ['RAP']], ['cap-or-rap'], [15]),
+        m('apis', ['core'], 2, ['Released APIs', 'Find them, wrap what is missing and request new ones.', ['Released APIs', 'ATC']], ['APIs liberadas', 'Encuéntralas, envuelve lo que falta y pide las nuevas.', ['APIs liberadas', 'ATC']], [], [16, 17]),
+        m('perf', ['cds'], 2, ['Performance basics', 'Read a plan and fix the usual CDS performance problems.', ['PlanViz', 'SQL']], ['Rendimiento básico', 'Lee un plan y corrige los problemas habituales de rendimiento en CDS.', ['PlanViz', 'SQL']], [], [4, 19],
+          { en: 'A RAP application on released APIs that passes the ATC clean core checks.', es: 'Una aplicación RAP sobre APIs liberadas que pasa las comprobaciones de clean core del ATC.' }),
+      ],
+    },
+    {
+      published: false,
+      slug: { en: 'sap-btp-architect', es: 'arquitecto-sap-btp' },
+      title: { en: 'SAP BTP Architect', es: 'Arquitecto de SAP BTP' },
+      summary: { en: 'Design SAP BTP landscapes, integrations and extensions that last.', es: 'Diseña landscapes, integraciones y extensiones en SAP BTP que duren.' },
+      audience: { en: 'Senior engineers and solution architects', es: 'Ingenieros sénior y arquitectos de soluciones' },
+      goal: { en: 'Own the technical design of an SAP BTP programme.', es: 'Responsabilizarte del diseño técnico de un programa en SAP BTP.' },
+      prerequisites: { en: ['A shipped CAP or RAP application', 'Integration basics'], es: ['Una aplicación CAP o RAP en producción', 'Nociones de integración'] },
+      difficulty: 'advanced',
+      references: [REF.cap, REF.capSvc, REF.cleanCore],
+      modules: [
+        m('account', [], 1, ['Account model and landscape', 'Global accounts, subaccounts and environments.', ['SAP BTP']], ['Modelo de cuentas y landscape', 'Global accounts, subaccounts y entornos.', ['SAP BTP']], [], [29]),
+        m('cap', ['account'], 3, ['Production-ready CAP', 'Security, logging and deployment of a real service.', ['CAP']], ['CAP listo para producción', 'Seguridad, logging y despliegue de un servicio real.', ['CAP']], ['cap-or-rap'], [9]),
+        m('auth', ['account'], 2, ['Authentication and authorisation', 'Identity services and principal propagation.', ['Security']], ['Autenticación y autorización', 'Servicios de identidad y principal propagation.', ['Seguridad']], [], [27]),
+        m('integration', ['cap'], 3, ['Integration and events', 'Integration Suite, events and API management.', ['Integration Suite', 'Events']], ['Integración y eventos', 'Integration Suite, eventos y API management.', ['Integration Suite', 'Eventos']], [], [24, 25, 28]),
+        m('decide', ['integration', 'auth'], 2, ['Decide and document', 'Decision frameworks and architecture documents people read.', ['Architecture']], ['Decide y documenta', 'Marcos de decisión y documentos de arquitectura que la gente lee.', ['Arquitectura']], [], [31, 33],
+          { en: 'A reference architecture for a fictional customer, with decision records.', es: 'Una arquitectura de referencia para un cliente ficticio, con registros de decisión.' }),
+      ],
+    },
+  ];
+}
 
 export const totalWeeks = (r: Roadmap) => r.modules.reduce((a, m) => a + m.weeks, 0);

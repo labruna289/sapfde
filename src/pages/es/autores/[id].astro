@@ -1,0 +1,9 @@
+---
+import AuthorPage from '../../../components/AuthorPage.astro';
+import { profileAuthors } from '../../../lib/authors';
+export function getStaticPaths() {
+  return profileAuthors('es').map((author) => ({ params: { id: author.id }, props: { author } }));
+}
+const { author } = Astro.props;
+---
+<AuthorPage lang="es" author={author} />

@@ -11,7 +11,7 @@ Una guía pasa a `published` cuando alguien ha comprobado los siete puntos de la
 
 ## Por qué hay guías publicadas con la revisión pendiente
 
-Las 14 guías (7 en inglés y 7 en español) ya eran públicas antes de este cambio, con la etiqueta "DEV" o "QAS". Para no romper URLs ni perder posicionamiento siguen publicadas, pero **ninguna ha pasado todavía una revisión editorial completa por una persona con experiencia práctica**. Por eso:
+Las 14 guías (7 en inglés y 7 en español) ya eran públicas antes de este cambio, con una etiqueta pública de estado que ya no existe. Para no romper URLs ni perder posicionamiento siguen publicadas, pero **ninguna ha pasado todavía una revisión editorial completa por una persona con experiencia práctica**. Por eso:
 
 - No se las marca como revisadas.
 - La página de estándares editoriales describe el proceso sin afirmar que cada guía publicada ya lo ha superado.
@@ -47,3 +47,19 @@ Si prefieres no tener nada publicado sin revisar, cambia `status: published` por
 | necesitas-un-fde | es | ¿Necesitas un FDE? | Pendiente | Busca a un responsable de delivery o de partner que haya formado equipos FDE. | no |
 | que-hace-un-sap-fde | es | Qué hace de verdad un SAP Forward Deployed Engineer | Pendiente | Busca a un FDE de SAP o un responsable de delivery que revise la descripción del puesto. | sí |
 | sap-para-ingenieros-de-software | es | SAP para ingenieros de software | Pendiente | Busca a un arquitecto SAP que compruebe que los términos están bien explicados. | no |
+
+## Revisión de referencias (10 de diciembre de 2026)
+
+Se sustituyeron las referencias genéricas (portadas de capire, api.sap.com, SAP Developers) por páginas concretas que respaldan cada guía. Cada URL se comprobó que existe y trata del tema; la de SAP Business Accelerator Hub y la de SAP Help Portal no admiten lectura automática y se confirmaron por enlaces desde documentación de SAP.
+
+| Guía | Referencias |
+| --- | --- |
+| cap-or-rap | CAP Getting Started, CAP Consuming Services, SAP Community RAP, tutorial RAP de SAP Developers, ABAP Cloud FAQ, SAP Learning niveles A–D |
+| clean-core-deployment-constraint | White paper de clean core extensibility, SAP Learning niveles A–D, SAP Learning released APIs, ABAP Cloud FAQ |
+| joule-agent-two-weeks | Joule Studio agent builder, documento "Building custom agents with Joule Studio in SAP Build", API Business Partner (A2X) |
+| sap-for-software-engineers | SAP Help landscape de tres sistemas, SAP Support Change and Transport System, API Business Partner, tutorial de SAP Developers |
+| consultant-to-fde-in-90-days | CAP Getting Started, CAP Consuming Services, tutorial de SAP Developers, ABAP Cloud FAQ |
+| what-an-sap-fde-does | CAP Getting Started, white paper de clean core, Joule Studio agent builder |
+| do-you-need-an-fde | Sin referencias técnicas: es una guía sobre el puesto |
+
+Pendiente para la persona que revise cada guía: comprobar frase a frase que el texto dice lo mismo que la fuente (sobre todo licencias y disponibilidad de Joule Studio, que SAP cambia con frecuencia) y ejecutar los ejemplos de código.

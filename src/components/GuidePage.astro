@@ -1,11 +1,14 @@
 ---
 import { render } from 'astro:content';
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import GuideItem from './GuideItem.astro';
 import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 import { ui, routes, guideUrl, pathUrl, topicUrl, formatDate, issueUrl } from '../i18n';
 import { author } from '../lib/authors';
 import { getGuides, inPath, translationUrl, type Guide } from '../lib/guides';
+import { relatedGuides } from '../lib/related';
 
 interface Props { guide: Guide }
 const { guide } = Astro.props;
@@ -22,19 +25,17 @@ const guides = await getGuides(lang);
 const path = d.path ? inPath(guides, d.path) : [];
 const position = path.findIndex((x) => x.id === guide.id) + 1;
 const next = path.find((x) => (x.data.pathOrder ?? 0) > (d.pathOrder ?? 0));
-const related = [
-  ...guides.filter((x) => x.id !== guide.id && x.data.topic === d.topic),
-  ...guides.filter((x) => x.id !== guide.id && x.data.topic !== d.topic && x.data.path && x.data.path === d.path),
-].filter((x) => x.id !== next?.id).slice(0, 3);
+const related = relatedGuides(guide, guides, next ? [next.id] : []);
 const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime());
 const published = d.date;
 const updated = d.updated && d.updated.getTime() > d.date.getTime() ? d.updated : undefined;
 // Only show the change log once there is more than the first publication to report.
 const showHistory = history.length > 1;
-const namedAuthor = d.author !== 'editor';
 const iso = (x?: Date) => x?.toISOString().slice(0, 10);
+// Social image rendered by scripts/og.py; falls back to the site image until it exists.
+const ogPath = `/og/${lang}/${d.slug}.png`;
+const hasOg = existsSync(new URL(`../../public${ogPath}`, import.meta.url)) || existsSync(`public${ogPath}`);
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const real = (s?: string) => (s && !s.includes('[') ? s : undefined);
 
 const jsonLd = [
   {
@@ -44,37 +45,23 @@ const jsonLd = [
     description: d.description,
     inLanguage: lang,
     url,
-    image: new URL(`/og-${lang}.png`, Astro.site).href,
+    image: new URL(hasOg ? ogPath : `/og-${lang}.png`, Astro.site).href,
     datePublished: published.toISOString(),
     dateModified: (updated ?? published).toISOString(),
-    ...(real(by.name) && { author: { '@type': by.name === 'sapfde' ? 'Organization' : 'Person', name: by.name } }),
+    author: by.institutional
+      ? { '@type': 'Organization', name: by.name, url: new URL(by.href, Astro.site).href }
+      : { '@type': 'Person', name: by.name, ...(by.hasProfile && { url: new URL(by.href, Astro.site).href }) },
     ...(d.level && { proficiencyLevel: d.level === 'beginner' ? 'Beginner' : 'Expert' }),
     ...(d.technologies.length && { keywords: d.technologies.join(', ') }),
     publisher: { '@type': 'Organization', name: 'sapfde', url: Astro.site?.href, logo: new URL('/icon-512.png', Astro.site).href },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: g.breadcrumbHome, item: new URL(r.home, Astro.site).href },
-      { '@type': 'ListItem', position: 2, name: t.nav.guides, item: new URL(r.guide, Astro.site).href },
-      { '@type': 'ListItem', position: 3, name: t.topics[d.topic], item: new URL(topicUrl(lang, d.topic), Astro.site).href },
-      { '@type': 'ListItem', position: 4, name: d.title, item: url },
-    ],
-  },
+
 ];
 const glance = d.prerequisites.length || d.technologies.length || d.objectives.length;
 ---
-<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd} section="guides">
+<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd} section="guides" ogImage={hasOg ? ogPath : undefined} article={{ published: published.toISOString(), modified: (updated ?? published).toISOString(), section: t.topics[d.topic] }}>
   <div class="wrap page">
-    <nav aria-label="Breadcrumb" class="crumbs">
-      <ol>
-        <li><a href={r.home}>{g.breadcrumbHome}</a></li>
-        <li><a href={r.guide}>{t.nav.guides}</a></li>
-        <li><a href={topicUrl(lang, d.topic)}>{t.topics[d.topic]}</a></li>
-        <li aria-current="page"><span>{d.title}</span></li>
-      </ol>
-    </nav>
+    <Breadcrumbs lang={lang} items={[{ name: t.nav.guides, href: r.guide }, { name: t.topics[d.topic], href: topicUrl(lang, d.topic) }, { name: d.title }]} />
 
     <div class="layout">
       <article class="article" data-pagefind-body>
@@ -82,12 +69,9 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
           <a href={topicUrl(lang, d.topic)} class="tag" data-pagefind-filter={lang === 'es' ? 'Tema' : 'Topic'}>{t.topics[d.topic]}</a>
           <h1 class="h1">{d.title}</h1>
           <p class="lead">{d.description}</p>
-          {namedAuthor && (
-            <div class="byline">
-            <span class="avatar" aria-hidden="true">{by.name.slice(0, 1).toUpperCase()}</span>
-            <span><span class="muted">{g.by}</span> {by.url ? <a href={by.url} class="u">{by.name}</a> : <strong>{by.name}</strong>}{by.role && <span class="role">{by.role}</span>}</span>
-          </div>
-          )}
+          <p class="byline">
+            <span class="muted">{g.by}</span> {by.href ? <a href={by.href} rel="author">{by.name}</a> : <strong>{by.name}</strong>}
+          </p>
           <dl class="facts">
             <div><dt>{g.published}</dt><dd><time datetime={iso(published)}>{formatDate(published, lang)}</time></dd></div>
             {updated && <div><dt>{g.updated}</dt><dd><time datetime={iso(updated)}>{formatDate(updated, lang)}</time></dd></div>}
@@ -138,13 +122,14 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
             </a>
           )}
 
-          <section class="feedback">
-            <h2 class="a-title">{g.helpful}</h2>
+          <section class="feedback" aria-labelledby="share-title">
+            <h2 id="share-title" class="a-title">{g.share}</h2>
             <div class="fb-row">
-              <a class="btn btn-secondary btn-sm" href={issueUrl(`${lang === 'es' ? 'Sugerencia' : 'Suggestion'}: ${d.title}`, url)} rel="noopener" target="_blank"><Icon name="message-square" size={16} />{lang === 'es' ? 'Sugerir una mejora' : 'Suggest an improvement'}</a>
-              <a class="btn btn-secondary btn-sm" href={issueUrl(`${lang === 'es' ? 'Error' : 'Problem'}: ${d.title}`, url)} rel="noopener" target="_blank"><Icon name="triangle-alert" size={16} />{g.no}</a>
+              <a class="btn btn-secondary btn-sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank">{g.linkedin}<span class="visually-hidden"> ({lang === 'es' ? 'se abre en otra pestaña' : 'opens in a new tab'})</span></a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-link={url} data-done={g.linkCopied}><Icon name="copy" size={15} /><span>{g.copyLink}</span></button>
+              <a class="btn btn-secondary btn-sm" href={issueUrl(`${lang === 'es' ? 'Error' : 'Issue'}: ${d.title}`, url)} rel="noopener" target="_blank"><Icon name="triangle-alert" size={15} />{g.report}</a>
             </div>
-            <p class="muted fb-note">{g.feedbackNote}</p>
+            <p class="muted fb-note" aria-live="polite">{g.feedbackNote}</p>
           </section>
 
           {showHistory && (
@@ -181,6 +166,18 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
 </Base>
 
 <script is:inline>
+  // Copy the article link with the Clipboard API; the button says when it worked.
+  document.querySelectorAll('[data-copy-link]').forEach(function (b) {
+    var label = b.querySelector('span'), orig = label.textContent;
+    b.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(b.dataset.copyLink).then(function () {
+        label.textContent = b.dataset.done; setTimeout(function () { label.textContent = orig; }, 2000);
+      });
+    });
+  });
+</script>
+<script is:inline>
   // Highlight the current section in the table of contents
   (function () {
     var links = document.querySelectorAll('[data-toc]');
@@ -197,18 +194,12 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
 
 <style>
   .page { padding-top: var(--s4); }
-  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13.5px; color: var(--muted); }
-  .crumbs li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-  .crumbs li + li::before { content: '/'; color: var(--border-strong); }
-  .crumbs a { color: var(--muted); }
-  .crumbs a:hover { color: var(--link); }
-  .crumbs [aria-current] span { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40ch; display: inline-block; }
   .layout { display: grid; grid-template-columns: minmax(0, var(--read)) 220px; justify-content: space-between; gap: var(--s8); margin-top: var(--s4); }
   .article { min-width: 0; max-width: var(--read); display: flex; flex-direction: column; gap: var(--s4); }
   .head { display: flex; flex-direction: column; gap: var(--s2); }
-  .byline { display: flex; align-items: center; gap: 12px; font-size: 15px; }
-  .avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); font: 650 14px var(--font-head); color: var(--text); }
-  .role { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 550; color: var(--text-2); }
+  .byline { font-size: 15px; color: var(--text-2); }
+  .byline a { font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+  .byline a:hover { color: var(--link); text-decoration-color: currentColor; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; font-size: 14px; color: var(--muted); }
   .facts div { display: flex; gap: 6px; align-items: center; }
   .facts dt { color: var(--muted); }
@@ -257,5 +248,5 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
   .hist { list-style: none; margin: 0; padding: 0; }
   .hist li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
   @media (max-width: 560px) { .hist li { grid-template-columns: 1fr; gap: 6px; justify-items: start; } }
-  .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; }
+  .related { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 16px; }
 </style>

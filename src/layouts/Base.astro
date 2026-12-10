@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { ui, routes, topicUrl, site, commerceOpen, issueUrl, type Lang } from '../i18n';
+import { ui, routes, site, topicUrl, commerceOpen, issueUrl, type Lang } from '../i18n';
 import { liveTopics } from '../lib/topics';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
@@ -18,15 +18,19 @@ interface Props {
   noindex?: boolean;
   /** Which top-level section is active, for aria-current */
   section?: 'guides' | 'roadmaps' | 'jobs';
+  /** Path of a page-specific Open Graph image (1200x630). Defaults to the site image for the language. */
+  ogImage?: string;
+  /** For articles: ISO dates and section for article:* Open Graph tags */
+  article?: { published: string; modified: string; section: string };
 }
-const { lang, title, description, altUrl, ogType = 'website', jsonLd, noindex = false, section } = Astro.props;
+const { lang, title, description, altUrl, ogType = 'website', jsonLd, noindex = false, section, ogImage: ogPath, article } = Astro.props;
 const t = ui[lang];
 const r = routes[lang];
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherUrl = altUrl ?? routes[other].home;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title === 'sapfde' ? `sapfde — ${t.tagline}` : `${title} — sapfde`;
-const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+const ogImage = new URL(ogPath ?? `/og-${lang}.png`, Astro.site);
 const enUrl = lang === 'en' ? canonical : altUrl ? new URL(altUrl, Astro.site) : undefined;
 const isHome = Astro.url.pathname === r.home;
 const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'sapfde', url: Astro.site?.href, inLanguage: ['en', 'es'], description: ui.en.tagline };
@@ -65,6 +69,11 @@ const topics = await liveTopics(lang);
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogPath ? title : `sapfde — ${t.tagline}`} />
+  {article && <meta property="article:published_time" content={article.published} />}
+  {article && <meta property="article:modified_time" content={article.modified} />}
+  {article && <meta property="article:section" content={article.section} />}
+  {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={description} />
@@ -73,8 +82,9 @@ const topics = await liveTopics(lang);
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="alternate" type="application/rss+xml" title="sapfde" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="sapfde" href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} />
   {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  {site.analyticsToken && <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>}
 </head>
 <body>
   <a href="#main" class="skip">{t.skip}</a>
@@ -132,7 +142,7 @@ const topics = await liveTopics(lang);
           <li><a href={otherUrl} hreflang={other} lang={other}>{t.otherLang}</a></li>
         </ul>
         <a href={r.roadmaps} class="btn btn-primary mn-sub">{t.nav.start}</a>
-        <a href="/rss.xml" class="mn-rss"><Icon name="rss" size={16} />{t.footer.rss}</a>
+        <a href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} class="mn-rss"><Icon name="rss" size={16} />{t.footer.rss}</a>
       </div>
     </nav>
   </header>
@@ -163,12 +173,13 @@ const topics = await liveTopics(lang);
             <summary><h2>{t.footer.resources}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
               <li><a href={r.standards}>{t.footer.standards}</a></li>
-              <li><a href="/rss.xml">{t.footer.rss}</a></li>
+              <li><a href={lang === "es" ? "/es/rss.xml" : "/rss.xml"}>{t.footer.rss}</a></li>
             </ul>
           </details>
           <details class="f-group" data-fgroup open>
             <summary><h2>{t.footer.company}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
+              <li><a href={r.about}>{t.footer.about}</a></li>
               <li><a href={r.write}>{t.footer.write}</a></li>
               <li><a href={issueUrl(lang === 'es' ? 'Problema en sapfde' : 'Problem on sapfde')} rel="noopener">{t.footer.corrections}</a></li>
               {commerceOpen && <li><a href={r.advertise}>{t.footer.advertise}</a></li>}

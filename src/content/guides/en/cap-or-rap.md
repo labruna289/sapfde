@@ -25,7 +25,12 @@ objectives:
   - "Ask the five questions that decide it"
   - "Recognise the combined RAP + CAP pattern"
 references:
-  - { title: "CAP documentation (capire)", url: "https://cap.cloud.sap/docs/" }
+  - { title: "CAP: Getting started", url: "https://cap.cloud.sap/docs/get-started/" }
+  - { title: "CAP: Consuming services (remote and S/4HANA APIs)", url: "https://cap.cloud.sap/docs/guides/using-services" }
+  - { title: "SAP Community: ABAP RESTful Application Programming Model (RAP)", url: "https://pages.community.sap.com/topics/abap/rap" }
+  - { title: "SAP Developers: Get to know the ABAP RESTful Application Programming Model", url: "https://developers.sap.com/tutorials/abap-environment-restful-programming-model" }
+  - { title: "SAP Community: ABAP Cloud FAQ", url: "https://pages.community.sap.com/topics/abap/abap-cloud-faq" }
+  - { title: "SAP Learning: Clean core extensibility best practices (levels A to D)", url: "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487" }
 history:
   - date: 2026-12-09
     note: First published.

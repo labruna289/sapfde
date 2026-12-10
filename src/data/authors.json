@@ -1,11 +1,11 @@
 {
-  "_help": "One entry per author. Guides use the key in their 'author' field. Shown in the byline like SAP Community's role labels. Replace 'editor' with real people as they write; add a new key per author.",
+  "_help": "One entry per author; guides use the key in their 'author' field. 'institutional' authors (the publication itself) link to the About page and have no profile page. A person gets a profile page at /authors/<key>/ once 'bio' is filled. Only add what the author has provided: name, role, bio, areas of expertise and the links they chose. Never invent any of it.",
   "editor": {
-    "name": "sapfde",
-    "role": {
-      "en": "Editors",
-      "es": "Redacción"
-    },
-    "url": ""
+    "name": "sapfde Editorial",
+    "institutional": true,
+    "role": { "en": "Editorial team", "es": "Equipo editorial" },
+    "bio": { "en": "", "es": "" },
+    "expertise": { "en": [], "es": [] },
+    "links": []
   }
 }

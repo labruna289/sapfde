@@ -1,0 +1,38 @@
+---
+// 1200x630 social image for a guide. Rendered only when OG_RENDER=1 (scripts/og.py screenshots it
+// into public/og/<lang>/<slug>.png); never part of the deployed site.
+import '../styles/global.css';
+import Logo from './Logo.astro';
+import CategoryIcon from './CategoryIcon.astro';
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; topic: string; level?: string; minutes?: number }
+const { lang, title, topic, level, minutes } = Astro.props;
+const t = ui[lang];
+const meta = [level ? t.level[level as keyof typeof t.level] : '', minutes ? `${minutes} ${t.guide.read}` : ''].filter(Boolean);
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+<head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{title}</title></head>
+<body>
+  <div class="og">
+    <div class="top"><Logo size={44} /><span class="word">sapfde</span></div>
+    <div class="mid">
+      {topic !== 'guides' && <p class="cat"><CategoryIcon topic={topic} size={40} /><span>{t.topics[topic as keyof typeof t.topics]}</span></p>}
+      <h1>{title}</h1>
+    </div>
+    <div class="bottom"><span>{meta.join('  ·  ')}</span><span>sapfde.com</span></div>
+    <div class="stripe" aria-hidden="true"></div>
+  </div>
+  <style is:global>
+    html, body { margin: 0; background: #0b1220; }
+    .og { position: relative; box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 72px 56px; display: flex; flex-direction: column; justify-content: space-between; color: #e8edf5; font-family: var(--font-body); background: #0b1220; background-image: radial-gradient(#233050 1.2px, transparent 1.2px); background-size: 24px 24px; background-position: 12px 12px; }
+    .top { display: flex; align-items: center; gap: 16px; }
+    .word { font: 650 34px var(--font-head); letter-spacing: -0.02em; color: #fff; }
+    .mid { display: flex; flex-direction: column; gap: 22px; max-width: 980px; }
+    .cat { display: flex; align-items: center; gap: 14px; margin: 0; font: 600 26px var(--font-body); color: #cdd5e2; }
+    h1 { margin: 0; font: 680 62px/1.1 var(--font-head); letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+    .bottom { display: flex; justify-content: space-between; font-size: 24px; color: #a3afc3; }
+    .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #60a5fa 0 33.3%, #2dd4bf 33.3% 66.6%, #94a3b8 66.6%); }
+  </style>
+</body>
+</html>

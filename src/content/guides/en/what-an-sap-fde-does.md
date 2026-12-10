@@ -23,8 +23,9 @@ objectives:
   - "Recognise the three kinds of FDE roles"
   - "Know what a first month of work looks like"
 references:
-  - { title: "CAP documentation (capire)", url: "https://cap.cloud.sap/docs/" }
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "CAP: Getting started", url: "https://cap.cloud.sap/docs/get-started/" }
+  - { title: "SAP: Clean core extensibility white paper", url: "https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html" }
+  - { title: "SAP: Joule Studio, agent builder", url: "https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html" }
 history:
   - date: 2026-12-09
     note: First published.

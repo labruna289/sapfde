@@ -23,7 +23,10 @@ objectives:
   - "Saber cómo llegan los cambios a producción"
   - "Planificar tu primera semana en un proyecto SAP"
 references:
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "SAP Help: landscape de tres sistemas (desarrollo, calidad, producción)", url: "https://help.sap.com/SAPhelp_nw73/helpdata/en/de/6b0d84f34d11d3a6510000e835363f/content.htm" }
+  - { title: "SAP Support: Change and Transport System", url: "https://support.sap.com/en/tools/software-logistics-tools/change-and-transport-system.html" }
+  - { title: "SAP Business Accelerator Hub: API Business Partner (A2X)", url: "https://api.sap.com/api/API_BUSINESS_PARTNER" }
+  - { title: "SAP Developers: usar la API Business Partner para extender una aplicación", url: "https://developers.sap.com/tutorials/remote-service-extend" }
 history:
   - date: 2026-12-09
     note: Primera publicación.

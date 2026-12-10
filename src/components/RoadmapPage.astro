@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 import { ui, routes, guideUrl, roadmapUrl, type Lang } from '../i18n';
 import { totalWeeks, type Roadmap } from '../data/roadmaps';
 import { getGuides } from '../lib/guides';
@@ -13,19 +14,10 @@ const guides = await getGuides(lang);
 const byKey = (k: string) => guides.find((g) => g.data.translationKey === k);
 const titleOf = (id: string) => r.modules.find((m) => m.id === id)?.title[lang] ?? id;
 const weeks = (n: number) => (lang === 'es' ? (n === 1 ? '1 semana' : `${n} semanas`) : n === 1 ? '1 week' : `${n} weeks`);
-const url = new URL(Astro.url.pathname, Astro.site).href;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: rt.title, item: new URL(routes[lang].roadmaps, Astro.site).href },
-    { '@type': 'ListItem', position: 2, name: r.title[lang], item: url },
-  ],
-};
 ---
-<Base lang={lang} title={r.title[lang]} description={r.summary[lang]} altUrl={roadmapUrl(other, r.slug[other])} jsonLd={jsonLd} section="roadmaps">
+<Base lang={lang} title={r.title[lang]} description={r.summary[lang]} altUrl={roadmapUrl(other, r.slug[other])} section="roadmaps">
   <div class="wrap">
-    <nav aria-label="Breadcrumb" class="crumb"><a href={routes[lang].roadmaps}>{rt.title}</a></nav>
+    <div class="crumb"><Breadcrumbs lang={lang} items={[{ name: rt.title, href: routes[lang].roadmaps }, { name: r.title[lang] }]} /></div>
     <div class="layout">
       <div class="main">
         <header class="head">
@@ -107,7 +99,6 @@ const jsonLd = {
 </script>
 <style>
   .crumb { padding-top: var(--s4); }
-  .crumb a { font-size: 13.5px; color: var(--muted); }
   .layout { display: grid; grid-template-columns: minmax(0, 780px) 260px; justify-content: space-between; gap: var(--s6); padding-bottom: var(--s8); }
   .head { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s2) 0 var(--s5); }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; font-size: 14px; }

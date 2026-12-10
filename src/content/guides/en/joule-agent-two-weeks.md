@@ -23,8 +23,9 @@ objectives:
   - "Build an evaluation set from real questions"
   - "Avoid the three usual go-live blockers"
 references:
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
-  - { title: "SAP Developers tutorials", url: "https://developers.sap.com/tutorial-navigator.html" }
+  - { title: "SAP: Joule Studio, agent builder", url: "https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html" }
+  - { title: "SAP: Building custom agents with Joule Studio in SAP Build", url: "https://www.sap.com/documents/2025/10/820a9c8e-287f-0010-bca6-c68f7e60039b.html" }
+  - { title: "SAP Business Accelerator Hub: Business Partner (A2X) API", url: "https://api.sap.com/api/API_BUSINESS_PARTNER" }
 history:
   - date: 2026-12-09
     note: First published.

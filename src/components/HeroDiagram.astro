@@ -18,13 +18,13 @@ const guideBy = (key: string) => guides.find((g) => g.data.translationKey === ke
 const topicHref = (topic: string) => (live.has(topic as any) ? topicUrl(lang, topic) : undefined);
 const rapGuide = guideBy('cap-or-rap');
 
-type Kind = 'core' | 'dev' | 'int' | 'ai' | 'data';
+type Kind = 'core' | 'build' | 'int' | 'ai' | 'data';
 interface Node { id: string; x: number; y: number; w: number; h: number; title: string; sub: string; kind: Kind; href?: string }
 const nodes: Node[] = [
   { id: 'core', x: 22, y: 104, w: 148, h: 64, title: 'Clean Core', sub: es ? 'núcleo actualizable' : 'upgrade-safe core', kind: 'core', href: topicHref('clean-core') },
-  { id: 'rap', x: 22, y: 184, w: 148, h: 64, title: 'RAP', sub: 'ABAP Cloud, on-stack', kind: 'dev', href: topicHref('abap-cloud') ?? (rapGuide ? guideUrl(lang, rapGuide.data.slug) : undefined) },
+  { id: 'rap', x: 22, y: 184, w: 148, h: 64, title: 'RAP', sub: 'ABAP Cloud, on-stack', kind: 'build', href: topicHref('abap-cloud') ?? (rapGuide ? guideUrl(lang, rapGuide.data.slug) : undefined) },
   { id: 'int', x: 238, y: 56, w: 172, h: 56, title: 'Integration', sub: es ? 'APIs y eventos' : 'APIs and events', kind: 'int', href: topicHref('integration') },
-  { id: 'cap', x: 238, y: 124, w: 172, h: 56, title: 'CAP', sub: es ? 'apps side-by-side' : 'side-by-side apps', kind: 'dev', href: topicHref('extensions') },
+  { id: 'cap', x: 238, y: 124, w: 172, h: 56, title: 'CAP', sub: es ? 'apps side-by-side' : 'side-by-side apps', kind: 'build', href: topicHref('extensions') },
   { id: 'joule', x: 238, y: 188, w: 172, h: 48, title: 'Joule', sub: es ? 'asistente' : 'assistant', kind: 'ai', href: topicHref('agents') },
   { id: 'agents', x: 238, y: 244, w: 172, h: 48, title: es ? 'Agentes de IA' : 'AI agents', sub: 'Joule Studio', kind: 'ai', href: topicHref('agents') },
   { id: 'dsp', x: 478, y: 136, w: 140, h: 64, title: 'SAP Datasphere', sub: es ? 'modelos de datos' : 'data models', kind: 'data', href: topicHref('data') },
@@ -43,7 +43,7 @@ const groups = [
 ];
 const legend: [Kind, string][] = [
   ['core', 'Core'],
-  ['dev', es ? 'Desarrollo' : 'Development'],
+  ['build', es ? 'Desarrollo' : 'Development'],
   ['int', es ? 'Integración' : 'Integration'],
   ['ai', es ? 'IA' : 'AI'],
   ['data', es ? 'Datos' : 'Data'],
@@ -128,7 +128,7 @@ const legend: [Kind, string][] = [
   .dot { fill: var(--border-strong); }
   .grid { opacity: 0.55; }
   .k-core { --k: var(--c-core); }
-  .k-dev { --k: var(--c-dev); }
+  .k-build { --k: var(--c-build); }
   .k-int { --k: var(--c-int); }
   .k-ai { --k: var(--c-ai); }
   .k-data { --k: var(--c-data); }

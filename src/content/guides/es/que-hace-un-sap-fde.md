@@ -23,8 +23,9 @@ objectives:
   - "Reconocer los tres tipos de puesto FDE"
   - "Saber cómo es un primer mes de trabajo"
 references:
-  - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
+  - { title: "CAP: primeros pasos (Getting Started)", url: "https://cap.cloud.sap/docs/get-started/" }
+  - { title: "SAP: white paper de clean core extensibility", url: "https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html" }
+  - { title: "SAP: Joule Studio, agent builder", url: "https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html" }
 history:
   - date: 2026-12-09
     note: Primera publicación.

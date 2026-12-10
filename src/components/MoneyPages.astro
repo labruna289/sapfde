@@ -102,7 +102,7 @@ const copy = {
     legal: {
       title: 'Aviso legal',
       blocks: [
-        ['Independencia', 'sapfde.com es una publicación independiente, sin relación con SAP SE ni patrocinio o respaldo de SAP SE. SAP, S/4HANA, SAP BTP, Joule y otros nombres de productos SAP son marcas registradas de SAP SE en Alemania y otros países.'],
+        ['Independencia', 'sapfde.com es una publicación independiente, sin relación con SAP SE ni patrocinio o respaldo de SAP SE. SAP, S/4HANA, SAP BTP, Joule y otros nombres de productos SAP son marcas comerciales o registradas de SAP SE en Alemania y otros países.'],
         ['Contenido patrocinado', 'Lo pagado lleva la etiqueta "Patrocinado" o "Destacada". Los patrocinadores no tienen ninguna influencia sobre las guías.'],
       ],
     },
@@ -120,6 +120,8 @@ const ownerLines = [o.name, o.address, o.taxId, o.email && `${es ? 'Correo' : 'E
 const contact = o.email || site.salesEmail;
 const privacy: string[] = [
   es ? 'sapfde no usa cookies ni pide datos personales para leer el sitio.' : 'sapfde sets no cookies and asks for no personal data to read the site.',
+  es ? 'Tu tema preferido, las ofertas que guardas y tu progreso en los itinerarios se guardan solo en el almacenamiento local de tu navegador. No se envían a ningún servidor y puedes borrarlos desde los ajustes del navegador.' : 'Your theme, the jobs you save and your roadmap progress are kept only in your browser’s local storage. They are never sent to a server, and you can clear them in your browser settings.',
+  es ? 'El botón “Compartir en LinkedIn” es un enlace normal: LinkedIn solo recibe datos si lo pulsas.' : 'The “Share on LinkedIn” button is a plain link: LinkedIn receives nothing unless you click it.',
   site.analyticsToken && (es ? 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios.' : 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites.'),
   site.newsletterProvider && (es ? `Si te suscribes a la newsletter, ${site.newsletterProvider} guarda tu correo.` : `If you subscribe to the newsletter, ${site.newsletterProvider} stores your email address.`),
   (site.checkout.jobStandard || site.checkout.jobFeatured) && (es ? 'Los pagos los procesa Stripe; nunca vemos los datos de tu tarjeta.' : 'Payments are processed by Stripe; we never see your card details.'),

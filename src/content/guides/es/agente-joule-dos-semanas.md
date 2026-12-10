@@ -23,8 +23,9 @@ objectives:
   - "Construir un conjunto de evaluación con preguntas reales"
   - "Evitar los tres bloqueos habituales antes de producción"
 references:
-  - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
-  - { title: "Tutoriales de SAP Developers", url: "https://developers.sap.com/tutorial-navigator.html" }
+  - { title: "SAP: Joule Studio, agent builder", url: "https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html" }
+  - { title: "SAP: crear agentes propios con Joule Studio en SAP Build", url: "https://www.sap.com/documents/2025/10/820a9c8e-287f-0010-bca6-c68f7e60039b.html" }
+  - { title: "SAP Business Accelerator Hub: API Business Partner (A2X)", url: "https://api.sap.com/api/API_BUSINESS_PARTNER" }
 history:
   - date: 2026-12-09
     note: Primera publicación.

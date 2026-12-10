@@ -1,0 +1,17 @@
+---
+// Source pages for social images. Built only with OG_RENDER=1; see scripts/og.py.
+import OgCard from '../../../components/OgCard.astro';
+import { getGuides } from '../../../lib/guides';
+import { ui } from '../../../i18n';
+export async function getStaticPaths() {
+  if (process.env.OG_RENDER !== '1') return [];
+  const paths = [];
+  for (const lang of ['en', 'es'] as const) {
+    for (const g of await getGuides(lang)) paths.push({ params: { lang, slug: g.data.slug }, props: { lang, title: g.data.title, topic: g.data.topic, level: g.data.level, minutes: g.data.readMinutes } });
+    paths.push({ params: { lang, slug: '_site' }, props: { lang, title: ui[lang].tagline, topic: 'guides' } });
+  }
+  return paths;
+}
+const p = Astro.props;
+---
+<OgCard {...p} />

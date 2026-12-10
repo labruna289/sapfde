@@ -14,6 +14,7 @@ El sitio no inventa datos. Todo lo que está aquí vacío se oculta en la web ha
 | `site.checkout.jobStandard`, `jobFeatured` | Botones de pago con Stripe Payment Links. Añade la frase de Stripe en privacidad. | Los botones abren un correo a `salesEmail`. |
 | `site.audience.subscribers`, `monthlyReaders`, `openRate` | Cifras de audiencia en `/advertise/`. Solo cifras reales y actuales. | No se muestran cifras. |
 | `site.analyticsToken` | Cloudflare Web Analytics (sin cookies). Añade la frase en privacidad. | No se carga ningún script de analítica. |
+| `site.googleVerification` | Etiqueta de verificación de Google Search Console (método "Etiqueta HTML"). | No se añade nada; la propiedad no está verificada. |
 
 ## Contenido que solo tú puedes dar
 
@@ -30,3 +31,22 @@ El sitio no inventa datos. Todo lo que está aquí vacío se oculta en la web ha
 - **Issues de GitHub:** la retroalimentación de las guías abre issues en `labruna289/sapfde`. Si el repositorio pasa a privado, los lectores no podrán abrirlas: cambia `site.repo` o configura otro canal.
 - **Redirecciones:** `www.sapfde.com` y `fdesap.com` → `https://sapfde.com` con 301 (Redirect Rules en cada zona).
 - **Search Console:** da de alta `sapfde.com` y envía `https://sapfde.com/sitemap.xml`.
+
+## Analítica: qué mide cada opción
+
+- **Cloudflare Web Analytics** (recomendado para empezar, sin cookies ni banner): páginas más vistas, fuentes de tráfico, países, dispositivos y Core Web Vitals de usuarios reales. Actívalo en Cloudflare → Analytics & Logs → Web Analytics → añade sapfde.com, copia el token en `site.analyticsToken`.
+- **No mide eventos**: búsquedas internas, clics en ofertas, inicio de itinerarios, clics en RSS ni altas en la newsletter. Para eso hace falta una herramienta con eventos personalizados y sin cookies (Plausible o Umami, ambas de pago o autoalojadas). Si decides usar una, dímelo y añado los eventos; no se instala nada sin tu cuenta.
+- Las métricas de laboratorio (Lighthouse) no son datos de usuarios reales. Los datos reales salen de Web Analytics o de Search Console.
+
+## Autores
+
+Todas las guías firman como **sapfde Editorial**, que enlaza a la página Acerca de. Si quieres firmar con tu nombre o añadir autores, rellena en `src/data/authors.json` solo lo que cada persona haya aportado (nombre, rol, biografía, especialidades, enlaces). En cuanto tenga biografía se genera su página en `/authors/<clave>/`.
+
+## Imágenes para redes sociales
+
+Cada guía tiene su imagen 1200×630 en `public/og/`. Al añadir o cambiar el título de una guía, ejecuta `python3 scripts/og.py` y sube las imágenes. `npm run check:content` avisa de las que falten.
+
+## Comprobaciones
+
+- `npm test` comprueba el sitio construido: enlaces internos, sitemap, RSS, un único h1 por página, metadatos y datos estructurados. Se ejecuta en cada despliegue.
+- `npm run check:jobs` abre cada oferta de empleo y avisa de las que ya no responden (necesita conexión a internet). Las que fallen se marcan con `"closed": true` en `src/data/jobs.json`.

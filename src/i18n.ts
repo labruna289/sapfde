@@ -76,8 +76,9 @@ const en = {
     consent: 'I agree to receive the newsletter.',
     consentMissing: 'Tick the box to agree to receive the newsletter.',
     privacy: 'Privacy',
-    soon: 'Not sending yet. The first issue goes out when there is enough new material; until then, new guides appear in the RSS feed.',
     rss: 'Follow by RSS',
+    rssTitle: 'Stay up to date.',
+    rssText: 'Follow the latest SAP engineering articles in your favourite RSS reader.',
     covers: ['New and updated field guides', 'Roadmap changes', 'Selected FDE roles'],
   },
   guide: {
@@ -95,10 +96,13 @@ const en = {
     related: 'Related guides',
     history: 'Change history',
     sapVersions: 'Applies to',
-    helpful: 'Was this guide useful?',
-    yes: 'Yes',
+    share: 'Share and feedback',
+    linkedin: 'Share on LinkedIn',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
+    report: 'Report an issue',
     no: 'Something is wrong',
-    feedbackNote: 'Opens a GitHub issue. Corrections are read and answered.',
+    feedbackNote: 'Reports open a public GitHub issue. Every correction is read and answered.',
     nextInPath: 'Next in this path',
     guideOf: (n: number, total: number) => `Guide ${n} of ${total}`,
     copy: 'Copy',
@@ -145,7 +149,6 @@ const en = {
     company: 'Company',
     any: 'Any',
     notStated: 'Not stated',
-    noData: 'Not stated in current postings',
     savedOnly: 'Saved only',
     save: 'Save job',
     saved: 'Saved',
@@ -159,7 +162,6 @@ const en = {
     filters: 'Filters',
     activeFilters: 'Active filters',
     remove: 'Remove filter',
-    pay: 'Published US base pay for FDE roles runs from $90K–$198K (Data Engineer, New York) to $274K–$500K+ (Chief Expert, Palo Alto).',
     postRole: 'Post a role',
   },
   search: {
@@ -184,6 +186,7 @@ const en = {
     paths: 'Reading paths',
     rss: 'RSS feed',
     write: 'Write a guide',
+    about: 'About',
     corrections: 'Report a problem',
     advertise: 'Advertise',
     postRole: 'Post a role',
@@ -214,13 +217,13 @@ const es: Strings = {
     careers: 'Carrera',
   },
   topicDesc: {
-    agents: 'Cómo diseñar, anclar y poner en producción agentes que actúan sobre datos de negocio SAP.',
+    agents: 'Cómo diseñar agentes que actúan sobre datos de negocio SAP, darles contexto fiable y llevarlos a producción.',
     data: 'Pipelines y productos de datos, de S/4HANA a los modelos que los usan.',
     extensions: 'Construir sobre SAP BTP sin romper las actualizaciones.',
-    integration: 'APIs, eventos y lo básico de SAP para conectar cualquier cosa.',
+    integration: 'APIs, eventos y las bases de SAP que necesitas para conectar sistemas.',
     'clean-core': 'Dónde puede vivir tu código y cómo mantener al cliente a salvo en las actualizaciones.',
     'abap-cloud': 'ABAP moderno dentro del sistema, con APIs liberadas.',
-    careers: 'Puestos, contratación y cómo dar el salto al trabajo forward deployed.',
+    careers: 'Puestos, contratación y cómo dar el salto a Forward Deployed Engineer.',
   },
   paths: {
     consultant: { who: 'Consultor SAP', what: 'Convierte tu conocimiento de procesos en ingeniería.', title: 'Para consultores SAP' },
@@ -229,12 +232,12 @@ const es: Strings = {
   },
   level: { beginner: 'Inicial', intermediate: 'Intermedio', advanced: 'Avanzado' },
   home: {
-    eyebrow: 'El hub independiente de SAP Engineering',
+    eyebrow: 'El hub independiente de ingeniería SAP',
     titleA: 'Aprende SAP.',
     titleB: 'Construye lo que viene.',
-    text: 'Domina la ingeniería SAP con guías prácticas, itinerarios aplicados y oportunidades profesionales reales.',
+    text: 'Domina la ingeniería SAP con guías prácticas, itinerarios paso a paso y oportunidades profesionales reales.',
     cta1: 'Explorar las guías',
-    cta2: 'Encuentra tu itinerario',
+    cta2: 'Encuentra tu camino',
     diagramLabel: 'Landscape SAP: S/4HANA con clean core y RAP; SAP BTP con Integration, CAP, Joule y agentes de IA; Business Data Cloud con SAP Datasphere',
     diagramHint: 'Pulsa un bloque resaltado para leer sus guías.',
     pathsTitle: 'Elige tu camino',
@@ -247,9 +250,9 @@ const es: Strings = {
     careersLink: (n: number) => `Guías de carrera (${n})`,
     guidesCount: (n: number) => (n === 1 ? '1 guía' : `${n} guías`),
     roadmapsTitle: 'Itinerarios de ingeniería',
-    roadmapsText: 'Rutas paso a paso hacia el trabajo de SAP Engineering, con tu progreso guardado en el navegador.',
-    jobsTitle: 'Últimas oportunidades',
-    jobsText: 'Puestos FDE y de SAP Engineering seleccionados de ofertas públicas.',
+    roadmapsText: 'Rutas paso a paso hacia la ingeniería SAP, con tu progreso guardado en el navegador.',
+    jobsTitle: 'Últimas ofertas',
+    jobsText: 'Puestos de FDE y de ingeniería SAP seleccionados de ofertas públicas.',
     jobsChecked: 'Enlaces comprobados',
     viewPosting: 'Ver oferta',
     latestTitle: 'Últimas guías',
@@ -269,8 +272,9 @@ const es: Strings = {
     consent: 'Acepto recibir la newsletter.',
     consentMissing: 'Marca la casilla para aceptar recibir la newsletter.',
     privacy: 'Privacidad',
-    soon: 'Aún no se envía. El primer número saldrá cuando haya material nuevo suficiente; mientras tanto, las guías nuevas aparecen en el RSS.',
     rss: 'Seguir por RSS',
+    rssTitle: 'Mantente al día.',
+    rssText: 'Sigue los últimos artículos de ingeniería SAP en tu lector de RSS.',
     covers: ['Guías nuevas y actualizadas', 'Cambios en los itinerarios', 'Puestos FDE seleccionados'],
   },
   guide: {
@@ -288,10 +292,13 @@ const es: Strings = {
     related: 'Guías relacionadas',
     history: 'Historial de cambios',
     sapVersions: 'Aplica a',
-    helpful: '¿Te ha servido esta guía?',
-    yes: 'Sí',
+    share: 'Compartir y comentar',
+    linkedin: 'Compartir en LinkedIn',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace copiado',
+    report: 'Informar de un error',
     no: 'Algo está mal',
-    feedbackNote: 'Abre una incidencia en GitHub. Leemos y respondemos cada corrección.',
+    feedbackNote: 'Los avisos abren una incidencia pública en GitHub. Leemos y respondemos todas las correcciones.',
     nextInPath: 'Siguiente en esta ruta',
     guideOf: (n: number, total: number) => `Guía ${n} de ${total}`,
     copy: 'Copiar',
@@ -308,7 +315,7 @@ const es: Strings = {
     markDone: 'Marcar como hecho',
     requires: 'Después de',
     skills: 'Competencias',
-    read: 'Lee',
+    read: 'Lectura',
     project: 'Proyecto práctico',
     reset: 'Reiniciar progreso',
     estimate: 'Las estimaciones suponen alrededor de una hora al día.',
@@ -320,8 +327,8 @@ const es: Strings = {
     weeks: 'semanas',
   },
   jobs: {
-    title: 'Empleo en SAP Engineering',
-    intro: 'Puestos forward deployed y de SAP Engineering seleccionados de ofertas públicas. Cada puesto enlaza a la oferta original; solo mostramos lo que dice la oferta.',
+    title: 'Empleo en ingeniería SAP',
+    intro: 'Puestos de Forward Deployed Engineer y de ingeniería SAP seleccionados de ofertas públicas. Cada puesto enlaza a la oferta original; solo mostramos lo que dice la oferta.',
     keyword: 'Palabra clave',
     keywordPh: 'Puesto, empresa o competencia',
     technology: 'Tecnología',
@@ -338,7 +345,6 @@ const es: Strings = {
     company: 'Empresa',
     any: 'Cualquiera',
     notStated: 'No indicado',
-    noData: 'No indicado en las ofertas actuales',
     savedOnly: 'Solo guardadas',
     save: 'Guardar oferta',
     saved: 'Guardada',
@@ -352,7 +358,6 @@ const es: Strings = {
     filters: 'Filtros',
     activeFilters: 'Filtros activos',
     remove: 'Quitar filtro',
-    pay: 'El salario base publicado en EE. UU. para puestos FDE va de 90.000–198.000 $ (Data Engineer, Nueva York) a 274.000–500.000+ $ (Chief Expert, Palo Alto).',
     postRole: 'Publica una oferta',
   },
   search: {
@@ -377,12 +382,13 @@ const es: Strings = {
     paths: 'Rutas de lectura',
     rss: 'Feed RSS',
     write: 'Escribe una guía',
+    about: 'Acerca de sapfde',
     corrections: 'Informar de un problema',
     advertise: 'Anúnciate',
     postRole: 'Publica una oferta',
     legalNotice: 'Aviso legal',
     privacy: 'Privacidad',
-    note: 'Publicación independiente, sin relación con SAP SE ni respaldo de SAP SE. SAP, S/4HANA, SAP BTP y Joule son marcas registradas de SAP SE.',
+    note: 'Publicación independiente, sin relación con SAP SE ni respaldo de SAP SE. SAP, S/4HANA, SAP BTP y Joule son marcas de SAP SE.',
   },
   notFound: { title: 'Página no encontrada', text: 'Esta página no existe o ha cambiado de sitio.', back: 'Ir a la portada' },
 };
@@ -390,8 +396,8 @@ const es: Strings = {
 export const ui = { en, es };
 
 export const routes = {
-  en: { home: '/', guide: '/guides/', topic: '/topics/', path: '/paths/', roadmaps: '/roadmaps/', jobs: '/jobs/', standards: '/editorial-standards/', advertise: '/advertise/', postRole: '/post-a-role/', legal: '/legal/', search: '/search/', write: '/write/' },
-  es: { home: '/es/', guide: '/es/guias/', topic: '/es/temas/', path: '/es/rutas/', roadmaps: '/es/itinerarios/', jobs: '/es/empleo/', standards: '/es/estandares-editoriales/', advertise: '/es/anunciate/', postRole: '/es/publicar-oferta/', legal: '/es/aviso-legal/', search: '/es/buscar/', write: '/es/escribe/' },
+  en: { home: '/', guide: '/guides/', topic: '/topics/', path: '/paths/', roadmaps: '/roadmaps/', jobs: '/jobs/', standards: '/editorial-standards/', about: '/about/', advertise: '/advertise/', postRole: '/post-a-role/', legal: '/legal/', search: '/search/', write: '/write/' },
+  es: { home: '/es/', guide: '/es/guias/', topic: '/es/temas/', path: '/es/rutas/', roadmaps: '/es/itinerarios/', jobs: '/es/empleo/', standards: '/es/estandares-editoriales/', about: '/es/acerca-de/', advertise: '/es/anunciate/', postRole: '/es/publicar-oferta/', legal: '/es/aviso-legal/', search: '/es/buscar/', write: '/es/escribe/' },
 } as const;
 
 export const guideUrl = (lang: Lang, slug: string) => `${routes[lang].guide}${slug}/`;
@@ -429,7 +435,10 @@ export const site = {
   // Audience numbers for advertisers. Only real figures; empty values are hidden.
   audience: { subscribers: '', monthlyReaders: '', openRate: '' },
   // Cloudflare Web Analytics token (cookieless). Empty: no analytics script.
+  // Cloudflare Web Analytics token (no cookies). Empty: no analytics script is loaded.
   analyticsToken: '',
+  // Google Search Console HTML-tag verification code. Empty: no tag.
+  googleVerification: '',
 };
 
 /** Commercial pages (advertise, post a role, sponsor slots) open only once there is a way to reach the owner. */

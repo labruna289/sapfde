@@ -12,7 +12,7 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 2. **Never publish a guide yourself.** New guides are `status: draft`. Only the owner sets `status: published`, after the editorial review in `EDITORIAL-AUDIT.md`.
 3. **Never invent facts, quotes, numbers, reviewers or people.** Use `[PLACEHOLDER]` for anything missing. Check SAP product names, APIs and capabilities against SAP's current documentation (help.sap.com, api.sap.com, community.sap.com) and say in the PR which pages you checked.
 4. **No secrets in the repo.** Tokens live in Cloudflare or GitHub settings, never in files.
-5. Run `npm run build` and `npm run check:content` before opening a PR. Both must pass.
+5. Run `npm run build`, `npm test` and `npm run check:content` before opening a PR. All must pass.
 
 ## Content
 
@@ -33,7 +33,11 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Owner settings (newsletter, sales email, legal details, prices, analytics): `site` in `src/i18n.ts`. Empty values hide the feature. See `OWNER-CHECKLIST.md`.
 - The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
 - Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Fill `workMode`, `contract`, `seniority`, `salary` and `posted` only when the posting states them; otherwise `null`. Update `checked`.
-- Authors: `src/data/authors.json` (name, role per language, link). Guides refer to an author by key. Never invent an author or a role.
+- Authors: `src/data/authors.json`. `editor` is the institutional byline ("sapfde Editorial", links to About). A person gets a profile page once their `bio` is filled. Only use what the author provided; never invent names, bios, photos or experience.
+- Related guides are scored on shared metadata in `src/lib/related.ts`; keep `technologies` and `prerequisites` accurate.
+- Social images: run `python3 scripts/og.py` after adding or retitling a guide and commit `public/og/`.
+- Feeds: `/rss.xml` (English) and `/es/rss.xml` (Spanish).
+- Editorial backlog: `EDITORIAL-BACKLOG.md`. Roadmaps with `published: false` in `src/data/roadmaps.ts` are prepared but not built.
 - Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
 

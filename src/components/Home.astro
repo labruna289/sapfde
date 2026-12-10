@@ -1,5 +1,5 @@
 ---
-import { ui, routes, topicUrl, pathUrl, roadmapUrl, formatDate, type Lang } from '../i18n';
+import { ui, routes, site, topicUrl, pathUrl, roadmapUrl, formatDate, type Lang } from '../i18n';
 import { PATHS } from '../content.config';
 import { getGuides, inPath } from '../lib/guides';
 import { liveTopics } from '../lib/topics';
@@ -185,7 +185,7 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   </div>
 </section>
 
-<section id="newsletter" class="section nl-sec" aria-label={t.newsletter.title}>
+<section id="newsletter" class="section nl-sec" aria-label={site.newsletterAction ? t.newsletter.title : t.newsletter.rssTitle}>
   <div class="wrap"><Newsletter lang={lang} /></div>
 </section>
 
@@ -234,7 +234,7 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   .path { position: relative; display: flex; gap: 16px; height: 100%; padding: var(--card-pad); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); color: var(--text); transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
   .path:hover { border-color: var(--k); color: var(--text); background: color-mix(in srgb, var(--k) 4%, var(--bg)); }
   .path:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .p-consultant { --k: var(--c-dev); } .p-engineer { --k: var(--c-int); } .p-hiring { --k: var(--c-data); }
+  .p-consultant { --k: var(--c-build); } .p-engineer { --k: var(--c-int); } .p-hiring { --k: var(--c-data); }
   .path-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: color-mix(in srgb, var(--k) 12%, var(--bg)); color: var(--k); }
   .path-text { display: flex; flex-direction: column; gap: 4px; padding-right: 20px; }
   .path-who { font: 620 18px/1.3 var(--font-head); letter-spacing: -0.015em; }
@@ -301,7 +301,7 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   .tech a:hover .t-name { color: var(--link); }
   .t-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .t-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--k) 12%, var(--bg)); color: var(--k); }
-  .t-agents { --k: var(--c-ai); } .t-data { --k: var(--c-data); } .t-extensions, .t-abap-cloud { --k: var(--c-dev); } .t-integration { --k: var(--c-int); } .t-clean-core { --k: var(--c-core); }
+  .t-agents { --k: var(--c-ai); } .t-data { --k: var(--c-data); } .t-extensions, .t-abap-cloud { --k: var(--c-build); } .t-integration { --k: var(--c-int); } .t-clean-core { --k: var(--c-core); }
   .t-name { font-weight: 620; transition: color 150ms var(--ease); }
   .t-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
   .t-count { padding: 2px 8px; border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; }

@@ -34,6 +34,7 @@ const section = (title, rows) => console.log(`\n${title} (${rows.length})\n${row
 section(`Published guides not updated in the last ${DAYS} days`, stale.map((g) => `${g.file} — last change ${g.updated || g.date}`));
 section('Published guides without a translation', missing);
 section('Drafts (not built)', drafts.map((g) => g.file));
+section('Published guides without a social image (run python3 scripts/og.py)', live.filter((g) => !existsSync(`public/og/${g.lang}/${g.slug}.png`)).map((g) => g.file));
 section('Published guides with editorial review pending (EDITORIAL-AUDIT.md)', pending.map((g) => g.file));
 
 // Money: paid jobs and sponsors ending soon or already over.

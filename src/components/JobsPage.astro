@@ -1,6 +1,6 @@
 ---
 // Jobs portal. Filtering runs in the browser over the static list; nothing is sent anywhere.
-// Filters for fields that no current posting states are shown disabled, so nobody filters on invented data.
+// Filters appear only for fields that at least one current posting actually states.
 // No JobPosting schema: our curated entries lack datePosted and full descriptions, which Google requires.
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
@@ -63,26 +63,30 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
           <label class="label" for="f-company">{j.company}</label>
           <select id="f-company" name="company" class="field"><option value="">{j.any}</option>{companies.map((x) => <option value={x}>{x}</option>)}</select>
         </div>
-        <fieldset class="f" disabled={!hasMode}>
-          <legend class="label">{j.mode}</legend>
-          {(['remote', 'hybrid', 'onsite'] as const).map((m) => <label class="check"><input type="checkbox" name="mode" value={m} />{modeLabel[m]}</label>)}
-          {!hasMode && <p class="nodata">{j.noData}</p>}
-        </fieldset>
-        <fieldset class="f" disabled={!hasContract}>
-          <legend class="label">{j.contract}</legend>
-          {(['permanent', 'freelance'] as const).map((m) => <label class="check"><input type="checkbox" name="contract" value={m} />{contractLabel[m]}</label>)}
-          {!hasContract && <p class="nodata">{j.noData}</p>}
-        </fieldset>
-        <div class="f">
-          <label class="label" for="f-sen">{j.seniority}</label>
-          <select id="f-sen" name="seniority" class="field" disabled={!seniorities.length}><option value="">{seniorities.length ? j.any : '—'}</option>{seniorities.map((x) => <option value={x}>{x}</option>)}</select>
-          {!seniorities.length && <p class="nodata">{j.noData}</p>}
-        </div>
-        <div class="f">
-          <label class="label" for="f-sal">{j.salary}</label>
-          <input id="f-sal" name="salary" type="number" min="0" step="10000" inputmode="numeric" class="field" disabled={!hasSalary} placeholder={hasSalary ? '' : '—'} />
-          {!hasSalary && <p class="nodata">{j.noData}</p>}
-        </div>
+        {hasMode && (
+          <fieldset class="f">
+            <legend class="label">{j.mode}</legend>
+            {(['remote', 'hybrid', 'onsite'] as const).filter((m) => jobs.some((x) => x.workMode === m)).map((m) => <label class="check"><input type="checkbox" name="mode" value={m} />{modeLabel[m]}</label>)}
+          </fieldset>
+        )}
+        {hasContract && (
+          <fieldset class="f">
+            <legend class="label">{j.contract}</legend>
+            {(['permanent', 'freelance'] as const).filter((m) => jobs.some((x) => x.contract === m)).map((m) => <label class="check"><input type="checkbox" name="contract" value={m} />{contractLabel[m]}</label>)}
+          </fieldset>
+        )}
+        {seniorities.length > 0 && (
+          <div class="f">
+            <label class="label" for="f-sen">{j.seniority}</label>
+            <select id="f-sen" name="seniority" class="field"><option value="">{j.any}</option>{seniorities.map((x) => <option value={x}>{x}</option>)}</select>
+          </div>
+        )}
+        {hasSalary && (
+          <div class="f">
+            <label class="label" for="f-sal">{j.salary}</label>
+            <input id="f-sal" name="salary" type="number" min="0" step="10000" inputmode="numeric" class="field" />
+          </div>
+        )}
         <label class="check saved-only"><input type="checkbox" name="saved" /><Icon name="bookmark" size={16} />{j.savedOnly}</label>
       </form>
       </details>
@@ -119,6 +123,7 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
                   {x.posted && <span>{j.posted} {formatDate(new Date(x.posted), lang, true)}</span>}
                   {x.source === 'paid' && <span class="chip">{lang === 'es' ? 'Patrocinado' : 'Sponsored'}</span>}
                 </p>
+                <p class="j-src">{lang === 'es' ? 'Fuente' : 'Source'}: {new URL(x.url).hostname.replace(/^www\./, '')} · {lang === 'es' ? 'comprobada' : 'checked'} <time datetime={x.checked ?? jobsChecked}>{formatDate(new Date(x.checked ?? jobsChecked), lang, true)}</time></p>
                 {x.technologies.length > 0 && <p class="j-tech">{x.technologies.map((tt) => <span class="chip">{tt}</span>)}</p>}
               </div>
               <button type="button" class="icon-btn save" data-save={x.id} aria-pressed="false" aria-label={`${j.save}: ${x.role}`}>
@@ -135,10 +140,6 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
           <button type="button" class="btn btn-secondary btn-sm" data-clear>{j.clear}</button>
         </div>
 
-        <aside class="pay">
-          <Icon name="info" size={16} />
-          <p>{j.pay}</p>
-        </aside>
         {commerceOpen && <p class="post"><a href={routes[lang].postRole} class="link-arrow">{j.postRole}<Icon name="arrow-right" size={16} /></a></p>}
       </section>
     </div>
@@ -244,11 +245,8 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
   .f { margin: 0; padding: 0; border: 0; min-width: 0; }
   .f legend { padding: 0; }
   fieldset.f { display: flex; flex-direction: column; gap: 4px; }
-  fieldset:disabled .check { color: var(--muted); }
   .check { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14.5px; cursor: pointer; }
   .check input { width: 18px; height: 18px; accent-color: var(--primary); }
-  .nodata { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
-  .field:disabled { background: var(--surface); color: var(--muted); }
   .with-icon { position: relative; }
   .with-icon :global(.icon) { position: absolute; left: 12px; top: 14px; color: var(--muted); }
   .with-icon .field { padding-left: 36px; }
@@ -268,6 +266,7 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
   .j-role :global(.icon) { margin-left: 6px; color: var(--muted); vertical-align: -2px; }
   .j-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
   .j-facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .j-src { font-size: 12.5px; color: var(--muted); }
   .j-tech { display: flex; flex-wrap: wrap; gap: 6px; }
   .save { flex: none; border: 1px solid var(--border); }
   .save :global(.on) { display: none; }
@@ -277,8 +276,6 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
   .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: var(--s3); padding: var(--s4); border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
   .empty[hidden] { display: none; }
   .empty strong { color: var(--text); }
-  .pay { display: flex; gap: 10px; margin-top: var(--s4); padding: var(--s2); border-radius: var(--radius); background: var(--surface); font-size: 14px; color: var(--text-2); }
-  .pay :global(.icon) { flex: none; margin-top: 3px; color: var(--accent); }
   .post { margin-top: var(--s3); }
   @media (max-width: 900px) {
     .jobs-layout { grid-template-columns: 1fr; gap: var(--s3); }

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { ui, routes, site, issueUrl, topicUrl, type Lang } from '../i18n';
+import { liveTopics } from '../lib/topics';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const t = ui[lang];
+const r = routes[lang];
+const topics = (await liveTopics(lang)).filter((x) => x.topic !== 'careers');
+const contact = site.owner.email || site.salesEmail;
+const c = {
+  en: {
+    title: 'About sapfde',
+    intro: 'sapfde is an independent technical publication exploring the intersection of SAP, software engineering, data, artificial intelligence and enterprise architecture.',
+    why: ['Why it exists', 'SAP projects increasingly need people who can build and run software in a customer’s landscape, not only configure it. The material for that work is spread across product documentation, release notes and community posts. sapfde collects it into practical guides, written for people doing the work.'],
+    who: ['Who it is for', 'SAP consultants moving into engineering, software engineers who are new to SAP, and the people who hire them for Forward Deployed Engineer roles.'],
+    covers: 'What it covers',
+    coversNote: 'Areas with published guides today:',
+    editorial: ['Editorial approach', 'Guides are practical, specific and linked to SAP’s official documentation. Each one states who it is for, what you need first and what you will be able to do after reading it.'],
+    standards: 'Read the editorial standards',
+    independence: ['Independence', 'sapfde is not affiliated with, endorsed by or sponsored by SAP SE. SAP, S/4HANA, SAP BTP, Joule and other SAP product names are trademarks of SAP SE, used here only to name the products.'],
+    contactH: 'Contact',
+    contactText: contact ? `Email ${contact}.` : 'The quickest way to reach the editors is a GitHub issue.',
+    contactLink: 'Open a GitHub issue',
+    contribute: ['Contribute', 'If you build on SAP and know an area well, you can propose a guide.'],
+    contributeLink: 'Write a guide',
+    errors: ['Report a mistake', 'Every guide has a “Report an issue” link at the end. Reports are public on GitHub, and so are the fixes.'],
+    errorsLink: 'Report a mistake',
+  },
+  es: {
+    title: 'Acerca de sapfde',
+    intro: 'sapfde es una publicación técnica independiente sobre el punto de encuentro entre SAP, la ingeniería de software, los datos, la inteligencia artificial y la arquitectura empresarial.',
+    why: ['Por qué existe', 'Los proyectos SAP necesitan cada vez más personas que sepan construir y operar software en el landscape del cliente, no solo configurarlo. El material para ese trabajo está repartido entre documentación de producto, notas de versión y publicaciones de la comunidad. sapfde lo reúne en guías prácticas, escritas para quien hace el trabajo.'],
+    who: ['Para quién es', 'Consultores SAP que dan el paso a la ingeniería, ingenieros de software que llegan a SAP y quienes los contratan para puestos de Forward Deployed Engineer.'],
+    covers: 'Qué temas trata',
+    coversNote: 'Áreas con guías publicadas hoy:',
+    editorial: ['Enfoque editorial', 'Las guías son prácticas, concretas y enlazan la documentación oficial de SAP. Cada una indica para quién es, qué necesitas antes y qué sabrás hacer al terminarla.'],
+    standards: 'Leer los estándares editoriales',
+    independence: ['Independencia', 'sapfde no está afiliado, respaldado ni patrocinado por SAP SE. SAP, S/4HANA, SAP BTP, Joule y otros nombres de productos SAP son marcas de SAP SE y aquí solo se usan para nombrar los productos.'],
+    contactH: 'Contacto',
+    contactText: contact ? `Escribe a ${contact}.` : 'La forma más rápida de contactar con la redacción es abrir una incidencia en GitHub.',
+    contactLink: 'Abrir una incidencia en GitHub',
+    contribute: ['Colaborar', 'Si trabajas con SAP y conoces bien un área, puedes proponer una guía.'],
+    contributeLink: 'Escribir una guía',
+    errors: ['Informar de un error', 'Al final de cada guía hay un enlace “Informar de un error”. Los avisos son públicos en GitHub, igual que las correcciones.'],
+    errorsLink: 'Informar de un error',
+  },
+}[lang];
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: c.title, description: c.intro, inLanguage: lang, publisher: { '@type': 'Organization', name: 'sapfde', url: Astro.site?.href } };
+---
+<Base lang={lang} title={c.title} description={c.intro} altUrl={routes[other].about} jsonLd={ld}>
+  <div class="wrap page-narrow about">
+    <h1 class="h1">{c.title}</h1>
+    <p class="lead">{c.intro}</p>
+    <section><h2 class="h3">{c.why[0]}</h2><p>{c.why[1]}</p></section>
+    <section><h2 class="h3">{c.who[0]}</h2><p>{c.who[1]}</p></section>
+    <section>
+      <h2 class="h3">{c.covers}</h2>
+      <p>{c.coversNote}</p>
+      <ul class="areas">{topics.map(({ topic }) => <li><a href={topicUrl(lang, topic)}>{t.topics[topic]}</a><span>{t.topicDesc[topic]}</span></li>)}</ul>
+    </section>
+    <section><h2 class="h3">{c.editorial[0]}</h2><p>{c.editorial[1]}</p><p><a href={r.standards} class="link-arrow">{c.standards}<Icon name="arrow-right" size={16} /></a></p></section>
+    <section><h2 class="h3">{c.independence[0]}</h2><p>{c.independence[1]}</p></section>
+    <section>
+      <h2 class="h3">{c.contactH}</h2>
+      <p>{c.contactText}</p>
+      {!contact && <p><a href={issueUrl(lang === 'es' ? 'Contacto' : 'Contact')} class="link-arrow" rel="noopener">{c.contactLink}<Icon name="external-link" size={14} /></a></p>}
+    </section>
+    <section><h2 class="h3">{c.contribute[0]}</h2><p>{c.contribute[1]}</p><p><a href={r.write} class="link-arrow">{c.contributeLink}<Icon name="arrow-right" size={16} /></a></p></section>
+    <section><h2 class="h3">{c.errors[0]}</h2><p>{c.errors[1]}</p><p><a href={issueUrl(lang === 'es' ? 'Error en sapfde' : 'Mistake on sapfde')} class="link-arrow" rel="noopener">{c.errorsLink}<Icon name="external-link" size={14} /></a></p></section>
+  </div>
+</Base>
+<style>
+  .about section { display: flex; flex-direction: column; gap: 8px; padding-top: var(--s3); border-top: 1px solid var(--border); }
+  .about p { color: var(--text-2); line-height: 1.65; }
+  .areas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .areas li { display: flex; flex-direction: column; gap: 2px; }
+  .areas a { font-weight: 600; color: var(--link); }
+  .areas span { font-size: 14.5px; color: var(--muted); }
+</style>

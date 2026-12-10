@@ -3,7 +3,7 @@
 // Colour per category: careers teal, extensions blue, AI orange, data violet, integration cyan, clean core slate.
 interface Props { topic: string; size?: number }
 const { topic, size = 30 } = Astro.props;
-const kind: Record<string, string> = { agents: 'ai', data: 'data', extensions: 'dev', 'abap-cloud': 'dev', integration: 'int', 'clean-core': 'core', careers: 'career' };
+const kind: Record<string, string> = { agents: 'ai', data: 'data', extensions: 'build', 'abap-cloud': 'build', integration: 'int', 'clean-core': 'core', careers: 'career' };
 const k = kind[topic] ?? 'core';
 ---
 <svg class={`ci k-${k}`} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -53,6 +53,6 @@ const k = kind[topic] ?? 'core';
 <style>
   .ci { flex: none; display: block; fill: none; stroke: var(--k); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .ci .f { fill: var(--k); stroke: none; }
-  .k-ai { --k: var(--c-ai); } .k-data { --k: var(--c-data); } .k-dev { --k: var(--c-dev); }
+  .k-ai { --k: var(--c-ai); } .k-data { --k: var(--c-data); } .k-build { --k: var(--c-build); }
   .k-int { --k: var(--c-int); } .k-core { --k: var(--c-core); } .k-career { --k: var(--c-career); }
 </style>

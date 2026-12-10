@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GuideItem from './GuideItem.astro';
 import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 import { ui, routes, topicUrl, type Lang } from '../i18n';
 import { liveTopics } from '../lib/topics';
 import { lastChange } from '../lib/guides';
@@ -28,7 +29,7 @@ const showFilters = isCatalog && guides.length > 3;
 <Base lang={lang} title={title} description={intro ?? t.tagline} altUrl={altUrl} noindex={guides.length === 0} section="guides">
   <div class="wrap">
     <header class="page-head">
-      <nav aria-label="Breadcrumb" class="crumb"><a href={routes[lang].guide}>{t.nav.guides}</a></nav>
+      <Breadcrumbs lang={lang} items={current || ordered ? [{ name: t.nav.guides, href: routes[lang].guide }, { name: title }] : [{ name: title }]} />
       <h1 class="h1">{title}</h1>
       {intro && <p class="lead">{intro}</p>}
     </header>
@@ -97,7 +98,6 @@ const showFilters = isCatalog && guides.length > 3;
   .gfilters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; max-width: 1000px; padding: 0 0 var(--s3); }
   .gfilters label { display: flex; flex-direction: column; flex: 1 1 160px; }
   .gcount { flex-basis: 100%; font-size: 14px; font-weight: 600; color: var(--text-2); }
-  .crumb a { font-size: 13.5px; color: var(--muted); }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: var(--s3); }
   .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; font-weight: 550; color: var(--text-2); }
   .pill:hover { border-color: var(--border-strong); color: var(--text); }
