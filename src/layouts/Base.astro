@@ -5,6 +5,8 @@ import { liveTopics } from '../lib/topics';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import Analytics from '../components/Analytics.astro';
+import { analyticsNeedsConsent } from '../lib/analytics';
 
 interface Props {
   lang: Lang;
@@ -95,7 +97,6 @@ const topics = await liveTopics(lang);
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title={BRAND} href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} />
   {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
-  {site.analyticsToken && <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>}
 </head>
 <body>
   <a href="#main" class="skip">{t.skip}</a>
@@ -204,6 +205,7 @@ const topics = await liveTopics(lang);
         <ul class="f-legal" aria-label={t.footer.legal}>
           <li><a href={r.legal}>{t.footer.legalNotice}</a></li>
           <li><a href={`${r.legal}#privacy`}>{t.footer.privacy}</a></li>
+          {analyticsNeedsConsent && <li><button type="button" class="f-linkbtn" data-consent-open>{t.footer.cookies}</button></li>}
           <li><a href={otherUrl} hreflang={other} lang={other}>{t.otherLang}</a></li>
         </ul>
       </div>
@@ -212,9 +214,7 @@ const topics = await liveTopics(lang);
 
   <CommandPalette lang={lang} />
 
-  {site.analyticsToken && (
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
-  )}
+  <Analytics lang={lang} />
 
   <script is:inline define:vars={{ copied: t.guide.copied, copyLabel: t.guide.copy }}>
     (function () {
@@ -344,6 +344,8 @@ const topics = await liveTopics(lang);
   .f-note { font-size: 13px; color: var(--muted); max-width: 720px; }
   .f-legal { list-style: none; display: flex; flex-wrap: wrap; gap: 4px var(--s3); margin: 0; padding: 0; }
   .f-legal a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 550; color: var(--text-2); }
+  .f-linkbtn { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 550; color: var(--text-2); cursor: pointer; }
+  .f-linkbtn:hover { color: var(--link); }
   :global([data-theme='dark']) .site-footer { background: #0e1626; }
   @media (max-width: 900px) { .f-top { grid-template-columns: 1fr; gap: var(--s3); } }
   @media (max-width: 640px) {

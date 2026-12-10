@@ -1,0 +1,196 @@
+---
+// Consent banner, analytics loaders and business events.
+//
+// Nothing here loads a third-party script before the reader chooses. With Google Analytics 4 this is
+// Google Consent Mode v2 in basic mode: the Google tag is not requested until analytics is accepted,
+// and advertising storage, ad user data and ad personalisation stay denied in every case.
+// The Cloudflare Web Analytics beacon waits for the same consent unless site.cfAnalyticsNeedsConsent
+// is false. The reader's choice is kept in localStorage ('sapfde:consent') for 12 months and can be
+// changed at any time from "Cookie settings" in the footer.
+//
+// Events go to GA4 only, only after consent, and carry no personal data: article and roadmap IDs,
+// job IDs from src/data/jobs.json and the copy target. GA4's automatic events (page_view, scroll,
+// outbound clicks, file downloads) are left to GA4 and not duplicated here.
+import { site, type Lang } from '../i18n';
+import { routes } from '../i18n';
+import { analyticsNeedsConsent } from '../lib/analytics';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const cfg = {
+  ga: site.ga4MeasurementId,
+  cf: site.analyticsToken,
+  cfConsent: site.cfAnalyticsNeedsConsent,
+};
+const tools = [cfg.ga && 'Google Analytics', cfg.cf && cfg.cfConsent && 'Cloudflare Web Analytics'].filter(Boolean).join(es ? ' y ' : ' and ');
+const tx = es
+  ? { title: 'Analítica', text: `Con tu permiso, usamos ${tools} para saber qué guías se leen y mejorar el sitio. No usamos publicidad ni compartimos datos para anuncios. Puedes cambiar de opinión cuando quieras en “Ajustes de cookies”, al pie de la página.`, accept: 'Aceptar analítica', reject: 'Rechazar', more: 'Política de privacidad y cookies' }
+  : { title: 'Analytics', text: `With your permission, we use ${tools} to learn which guides are read and to improve the site. No advertising, and no data shared for ads. You can change your mind at any time under “Cookie settings” at the foot of the page.`, accept: 'Accept analytics', reject: 'Reject', more: 'Privacy and cookie policy' };
+const privacyHref = `${routes[lang].legal}#cookies`;
+---
+{analyticsNeedsConsent && (
+  <div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-consent>
+    <div class="consent-in">
+      <div>
+        <h2 id="consent-title" class="consent-title">{tx.title}</h2>
+        <p id="consent-text" class="consent-text">{tx.text} <a href={privacyHref}>{tx.more}</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-secondary" data-consent-choice="denied">{tx.reject}</button>
+        <button type="button" class="btn btn-secondary" data-consent-choice="granted">{tx.accept}</button>
+      </div>
+    </div>
+  </div>
+)}
+{(cfg.ga || cfg.cf) && (
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var KEY = 'sapfde:consent', MAX_AGE = 365 * 24 * 3600 * 1000;
+      var banner = document.querySelector('[data-consent]');
+      var needsConsent = !!(cfg.ga || (cfg.cf && cfg.cfConsent));
+
+      function read() {
+        try {
+          var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (c && (c.analytics === 'granted' || c.analytics === 'denied') && Date.now() - c.ts < MAX_AGE) return c.analytics;
+        } catch (e) {}
+        return null;
+      }
+      function write(v) { try { localStorage.setItem(KEY, JSON.stringify({ analytics: v, ts: Date.now(), v: 1 })); } catch (e) {} }
+
+      // Google Consent Mode v2 defaults. Basic mode: gtag.js itself is only requested after consent.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+
+      var gaLoaded = false, cfLoaded = false;
+      function loadGa() {
+        if (!cfg.ga || gaLoaded) return;
+        gaLoaded = true;
+        window['ga-disable-' + cfg.ga] = false;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga);
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', cfg.ga, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      }
+      function loadCf() {
+        if (!cfg.cf || cfLoaded) return;
+        cfLoaded = true;
+        var s = document.createElement('script');
+        s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', JSON.stringify({ token: cfg.cf }));
+        document.body.appendChild(s);
+      }
+      function clearGaCookies() {
+        var host = location.hostname, parts = host.split('.');
+        var domains = ['', host, '.' + host];
+        if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+            domains.forEach(function (d) { document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+          }
+        });
+      }
+      function apply(v, changed) {
+        if (v === 'granted') { loadGa(); loadCf(); return; }
+        if (cfg.ga) {
+          window['ga-disable-' + cfg.ga] = true;
+          gtag('consent', 'update', { analytics_storage: 'denied' });
+          clearGaCookies();
+        }
+        // A beacon or Google tag already running in this page cannot be unloaded: reload once.
+        if (changed && (gaLoaded || cfLoaded)) location.reload();
+      }
+
+      function show() { if (banner) banner.hidden = false; }
+      function hide() { if (banner) banner.hidden = true; }
+
+      if (banner) banner.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-consent-choice]');
+        if (!b) return;
+        var v = b.getAttribute('data-consent-choice');
+        write(v); hide(); apply(v, true);
+        if (v === 'granted') viewArticle();
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-consent-open]')) show();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && banner && !banner.hidden && read()) hide(); });
+
+      if (!needsConsent) { loadCf(); }
+      var current = read();
+      if (current) apply(current, false); else if (needsConsent) show();
+
+      // ---- Business events (GA4 only, after consent) ----
+      function track(name, params) {
+        if (!gaLoaded || read() !== 'granted') return;
+        gtag('event', name, params || {});
+      }
+      window.sapfdeTrack = track;
+      document.addEventListener('sapfde:track', function (e) { if (e.detail) track(e.detail.name, e.detail.params); });
+
+      var article = document.querySelector('[data-article]');
+      function articleParams() {
+        return article ? { article_id: article.getAttribute('data-article'), article_topic: article.getAttribute('data-article-topic'), content_language: article.getAttribute('data-article-lang') } : {};
+      }
+      var viewed = false;
+      function viewArticle() { if (article && !viewed && gaLoaded) { viewed = true; track('article_view', articleParams()); } }
+      if (article) {
+        viewArticle();
+        var end = document.querySelector('[data-article-end]');
+        if (end && 'IntersectionObserver' in window) {
+          var seen = false, start = Date.now();
+          var io = new IntersectionObserver(function (entries) {
+            // Counted once, when the end of the text is reached after at least 15 seconds on the page.
+            if (!seen && entries.some(function (x) { return x.isIntersecting; }) && Date.now() - start > 15000) {
+              seen = true; io.disconnect();
+              var p = articleParams(); p.seconds_on_page = Math.round((Date.now() - start) / 1000);
+              track('article_completed', p);
+            }
+          });
+          io.observe(end);
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest ? e.target.closest('a, button') : null;
+        if (!el) return;
+        if (el.hasAttribute('data-copy')) {
+          var bar = el.closest('.codebar'), label = bar && bar.querySelector('span');
+          var p = articleParams(); p.code_language = label ? label.textContent.trim() : '';
+          track('code_copy', p);
+        } else if (el.hasAttribute('data-share')) {
+          var s = articleParams(); s.method = el.getAttribute('data-share');
+          track('article_share', s);
+        } else if (el.hasAttribute('data-job-apply')) {
+          track('job_apply_click', { job_id: el.getAttribute('data-job-apply'), job_company: el.getAttribute('data-job-company') || '' });
+        } else if (el.tagName === 'A' && /\/rss\.xml$/.test(el.getAttribute('href') || '')) {
+          track('rss_click', { link_location: el.closest('footer') ? 'footer' : el.closest('nav') ? 'menu' : 'page' });
+        }
+      });
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        // Fires when the form is actually sent to the provider (the form's own checks passed). No email is sent to GA.
+        if (f && f.hasAttribute && f.hasAttribute('data-nl') && !e.defaultPrevented) track('newsletter_signup', { form_location: 'home' });
+      });
+    })();
+  </script>
+)}
+<style>
+  .consent { position: fixed; inset: auto 16px 16px 16px; z-index: 60; display: flex; justify-content: center; pointer-events: none; }
+  .consent[hidden] { display: none; }
+  .consent-in { pointer-events: auto; max-width: 760px; width: 100%; display: flex; gap: var(--s3); align-items: flex-end; justify-content: space-between; padding: var(--s3) var(--s4); background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); }
+  .consent-title { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+  .consent-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+  .consent-text a { color: var(--link); text-decoration: underline; }
+  .consent-actions { display: flex; gap: 8px; flex: none; }
+  @media (max-width: 640px) {
+    .consent { inset: auto 8px 8px 8px; }
+    .consent-in { flex-direction: column; align-items: stretch; padding: var(--s3); }
+    .consent-actions > * { flex: 1; }
+  }
+</style>

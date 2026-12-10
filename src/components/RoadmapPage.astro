@@ -88,9 +88,16 @@ const weeks = (n: number) => (lang === 'es' ? (n === 1 ? '1 semana' : `${n} sema
     function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
     boxes.forEach(function (b) {
       b.addEventListener('change', function () {
-        var id = b.dataset.done, i = done.indexOf(id);
+        var id = b.dataset.done, i = done.indexOf(id), wasEmpty = done.length === 0;
         if (b.checked && i < 0) done.push(id); if (!b.checked && i > -1) done.splice(i, 1);
         save(); sync();
+        if (b.checked && i < 0) {
+          var ev = function (name, p) { document.dispatchEvent(new CustomEvent('sapfde:track', { detail: { name: name, params: p } })); };
+          var p = { roadmap_id: root.dataset.roadmap, module_id: id, modules_done: done.length, modules_total: total };
+          if (wasEmpty) ev('roadmap_start', p);
+          ev('roadmap_module_completed', p);
+          if (done.length === total) ev('roadmap_completed', p);
+        }
       });
     });
     document.querySelector('[data-reset]').addEventListener('click', function () { done = []; save(); sync(); });

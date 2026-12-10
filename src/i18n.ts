@@ -197,6 +197,7 @@ const en = {
     postRole: 'Post a role',
     legalNotice: 'Legal notice',
     privacy: 'Privacy',
+    cookies: 'Cookie settings',
     note: 'An independent publication, not affiliated with or endorsed by SAP SE. SAP, S/4HANA, SAP BTP and Joule are trademarks of SAP SE.',
   },
   notFound: { title: 'Page not found', text: 'This page does not exist or has moved.', back: 'Go to the home page' },
@@ -398,6 +399,7 @@ const es: Strings = {
     postRole: 'Publica una oferta',
     legalNotice: 'Aviso legal',
     privacy: 'Privacidad',
+    cookies: 'Ajustes de cookies',
     note: 'Publicación independiente, sin relación con SAP SE ni respaldo de SAP SE. SAP, S/4HANA, SAP BTP y Joule son marcas de SAP SE.',
   },
   notFound: { title: 'Página no encontrada', text: 'Esta página no existe o ha cambiado de sitio.', back: 'Ir a la portada' },
@@ -447,9 +449,15 @@ export const site = {
   prices: { jobStandard: '', jobFeatured: '', newsletterSponsor: '', siteSponsor: '', partnerListing: '' },
   // Audience numbers for advertisers. Only real figures; empty values are hidden.
   audience: { subscribers: '', monthlyReaders: '', openRate: '' },
-  // Cloudflare Web Analytics token (cookieless). Empty: no analytics script.
-  // Cloudflare Web Analytics token (no cookies). Empty: no analytics script is loaded.
+  // Cloudflare Web Analytics site token (public, from the dashboard). Empty: no beacon.
+  // Loaded only after the reader accepts analytics, unless cfAnalyticsNeedsConsent is false.
   analyticsToken: '',
+  // Ask for consent before loading the Cloudflare beacon. Keep true unless legal advice says otherwise:
+  // the beacon sets no cookies but still runs a script that reads information from the device.
+  cfAnalyticsNeedsConsent: true,
+  // Google Analytics 4 measurement ID (G-XXXXXXXXXX, public). Empty: no Google tag, no banner.
+  // Google's tag loads only after the reader accepts analytics (Consent Mode v2, basic).
+  ga4MeasurementId: '',
   // Google Search Console HTML-tag verification code. Empty: no tag.
   googleVerification: '',
 };

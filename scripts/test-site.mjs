@@ -48,6 +48,10 @@ for (const file of pages) {
   for (const block of attr(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(block); } catch { fail(`${page}: invalid JSON-LD`); }
   }
+  // Privacy: no analytics script is loaded by markup. The only loader is the consent script, which
+  // injects Google's tag and the Cloudflare beacon after the reader accepts.
+  if (/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|static\.cloudflareinsights\.com)/.test(html)) fail(`${page}: analytics script loaded without consent`);
+  if ((html.match(/data-consent-choice=/g) || []).length % 2) fail(`${page}: consent banner must offer both accept and reject`);
   // No trace of the retired review system
   if (!landscapeGuides.some((s) => page.includes(s)) && retired.test(html)) fail(`${page}: mentions the retired review system`);
 }

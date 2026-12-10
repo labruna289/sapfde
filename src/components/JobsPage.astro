@@ -113,7 +113,7 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
               data-salary={x.salary?.min ?? ''}
             >
               <div class="j-main">
-                <h2 class="j-role"><a href={x.url} rel={x.source === 'paid' ? 'sponsored noopener' : 'noopener'} target="_blank">{x.role}<Icon name="external-link" size={15} /></a></h2>
+                <h2 class="j-role"><a href={x.url} data-job-apply={x.id} data-job-company={x.company} rel={x.source === 'paid' ? 'sponsored noopener' : 'noopener'} target="_blank">{x.role}<Icon name="external-link" size={15} /></a></h2>
                 <p class="j-facts">
                   <span><Icon name="building-2" size={15} />{x.company}</span>
                   <span><Icon name="map-pin" size={15} />{x.location[lang]}</span>
@@ -226,7 +226,7 @@ const strings = { results: [j.results(0), j.results(1), j.results(2)], resultsTp
     document.querySelectorAll('[data-save]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.dataset.save, i = saved.indexOf(id);
-        if (i > -1) saved.splice(i, 1); else saved.push(id);
+        if (i > -1) saved.splice(i, 1); else { saved.push(id); document.dispatchEvent(new CustomEvent('sapfde:track', { detail: { name: 'job_saved', params: { job_id: id } } })); }
         persist(); syncSaved(); apply();
       });
     });

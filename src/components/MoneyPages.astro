@@ -4,6 +4,7 @@
 // Prices, audience numbers and legal details come from `site` in src/i18n.ts; empty values are hidden, never faked.
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import { analyticsNeedsConsent } from '../lib/analytics';
 import { routes, site, commerceOpen, salesMailto, issueUrl, type Lang } from '../i18n';
 
 interface Props { lang: Lang; page: 'advertise' | 'postRole' | 'legal' }
@@ -118,11 +119,28 @@ const audience = [
 const o = site.owner;
 const ownerLines = [o.name, o.address, o.taxId, o.email && `${es ? 'Correo' : 'Email'}: ${o.email}`].filter(Boolean);
 const contact = o.email || site.salesEmail;
+const yes = es ? 'Sí' : 'Yes', no = es ? 'No (necesario o preferencia tuya)' : 'No (needed, or your own preference)';
+const cookieRows: string[][] = [
+  ['theme', es ? 'Almacenamiento local: tema claro u oscuro' : 'Local storage: light or dark theme', es ? 'Hasta que lo borres' : 'Until you clear it', no],
+  ['sapfde:roadmap:*', es ? 'Almacenamiento local: tu progreso en los itinerarios' : 'Local storage: your roadmap progress', es ? 'Hasta que lo borres' : 'Until you clear it', no],
+  ['sapfde:saved-jobs', es ? 'Almacenamiento local: ofertas que guardas' : 'Local storage: jobs you save', es ? 'Hasta que lo borres' : 'Until you clear it', no],
+  ...(analyticsNeedsConsent ? [['sapfde:consent', es ? 'Almacenamiento local: tu elección sobre la analítica' : 'Local storage: your analytics choice', es ? '12 meses' : '12 months', no]] : []),
+  ...(site.ga4MeasurementId ? [
+    ['_ga', es ? 'Cookie de Google Analytics: distingue visitantes' : 'Google Analytics cookie: distinguishes visitors', es ? '2 años' : '2 years', yes],
+    ['_ga_*', es ? 'Cookie de Google Analytics: mantiene el estado de la sesión' : 'Google Analytics cookie: keeps session state', es ? '2 años' : '2 years', yes],
+  ] : []),
+  ...(site.analyticsToken ? [[es ? 'Script de Cloudflare Web Analytics' : 'Cloudflare Web Analytics script', es ? 'Sin cookies ni almacenamiento: mide visitas y rendimiento' : 'No cookies or storage: measures visits and performance', '—', site.cfAnalyticsNeedsConsent ? yes : (es ? 'No' : 'No')]] : []),
+];
 const privacy: string[] = [
-  es ? 'sapfde no usa cookies ni pide datos personales para leer el sitio.' : 'sapfde sets no cookies and asks for no personal data to read the site.',
+  site.ga4MeasurementId
+    ? (es ? 'Para leer el sitio no pedimos datos personales. Solo usamos cookies de analítica si las aceptas; si las rechazas o no eliges, no se carga ninguna herramienta de analítica que las necesite.' : 'We ask for no personal data to read the site. We only use analytics cookies if you accept them; if you reject them or do not choose, no analytics tool that needs them is loaded.')
+    : (es ? 'sapfde no usa cookies ni pide datos personales para leer el sitio.' : 'sapfde sets no cookies and asks for no personal data to read the site.'),
   es ? 'Tu tema preferido, las ofertas que guardas y tu progreso en los itinerarios se guardan solo en el almacenamiento local de tu navegador. No se envían a ningún servidor y puedes borrarlos desde los ajustes del navegador.' : 'Your theme, the jobs you save and your roadmap progress are kept only in your browser’s local storage. They are never sent to a server, and you can clear them in your browser settings.',
   es ? 'El botón “Compartir en LinkedIn” es un enlace normal: LinkedIn solo recibe datos si lo pulsas.' : 'The “Share on LinkedIn” button is a plain link: LinkedIn receives nothing unless you click it.',
-  site.analyticsToken && (es ? 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios.' : 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites.'),
+  site.analyticsToken && (site.cfAnalyticsNeedsConsent
+    ? (es ? 'Si aceptas la analítica, contamos las visitas y medimos la velocidad de las páginas con Cloudflare Web Analytics (Cloudflare, Inc.). No usa cookies ni te sigue entre sitios, pero ejecuta un script en tu navegador, así que también lo cargamos solo con tu permiso.' : 'If you accept analytics, we count visits and measure page speed with Cloudflare Web Analytics (Cloudflare, Inc.). It sets no cookies and does not track you across sites, but it runs a script in your browser, so we also load it only with your permission.')
+    : (es ? 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni te sigue entre sitios.' : 'We count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites.')),
+  site.ga4MeasurementId && (es ? 'Si aceptas la analítica, usamos Google Analytics 4 (Google Ireland Limited) para saber qué páginas se leen, de dónde llegan las visitas y qué funciones se usan (por ejemplo, copiar código o marcar un módulo de un itinerario). Tenemos desactivadas las señales de Google y la personalización de anuncios, y no enviamos tu nombre, tu correo ni otros datos que te identifiquen. Google puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en sus condiciones de tratamiento de datos. Los datos de eventos se conservan durante el plazo configurado en Google Analytics, como máximo 14 meses.' : 'If you accept analytics, we use Google Analytics 4 (Google Ireland Limited) to learn which pages are read, where visits come from and which features are used (for example copying code or ticking off a roadmap module). Google signals and ad personalisation are turned off, and we send no name, email or other data that identifies you. Google may process data outside the European Economic Area under the safeguards in its data processing terms. Event data is kept for the period set in Google Analytics, at most 14 months.'),
   site.newsletterProvider && (es ? `Si te suscribes a la newsletter, ${site.newsletterProvider} guarda tu correo.` : `If you subscribe to the newsletter, ${site.newsletterProvider} stores your email address.`),
   (site.checkout.jobStandard || site.checkout.jobFeatured) && (es ? 'Los pagos los procesa Stripe; nunca vemos los datos de tu tarjeta.' : 'Payments are processed by Stripe; we never see your card details.'),
   es ? 'Las sugerencias y correcciones se envían como issues públicas en GitHub, bajo tu cuenta de GitHub.' : 'Suggestions and corrections are sent as public GitHub issues, under your GitHub account.',
@@ -191,6 +209,15 @@ const privacy: string[] = [
           <section class="legal"><h2 class="h3">{h}</h2><p>{text}</p></section>
         ))}
         <section class="legal" id="privacy"><h2 class="h3">{es ? 'Privacidad' : 'Privacy'}</h2>{privacy.map((x) => <p>{x}</p>)}</section>
+        <section class="legal" id="cookies"><h2 class="h3">{es ? 'Cookies y almacenamiento local' : 'Cookies and local storage'}</h2>
+          <div class="table-wrap"><table class="cookies">
+            <thead><tr><th>{es ? 'Nombre' : 'Name'}</th><th>{es ? 'Tipo y finalidad' : 'Type and purpose'}</th><th>{es ? 'Duración' : 'Duration'}</th><th>{es ? 'Requiere consentimiento' : 'Needs consent'}</th></tr></thead>
+            <tbody>
+              {cookieRows.map((r) => <tr>{r.map((x) => <td>{x}</td>)}</tr>)}
+            </tbody>
+          </table></div>
+          {analyticsNeedsConsent && <p>{es ? 'Puedes aceptar o rechazar la analítica, y cambiar tu elección cuando quieras, en “Ajustes de cookies” al pie de cada página. Si la retiras, borramos las cookies de Google Analytics de este sitio y dejamos de cargar las herramientas de analítica.' : 'You can accept or reject analytics, and change your choice at any time, under “Cookie settings” at the foot of every page. If you withdraw it, we delete this site’s Google Analytics cookies and stop loading the analytics tools.'}</p>}
+        </section>
         {!contact && (
           <section class="legal"><h2 class="h3">{es ? 'Contacto' : 'Contact'}</h2><p><a href={issueUrl(es ? 'Contacto' : 'Contact')} class="u" rel="noopener">{es ? 'Abre una issue en GitHub' : 'Open a GitHub issue'}</a></p></section>
         )}
@@ -221,4 +248,9 @@ const privacy: string[] = [
   .plan-price { font-size: 18px; font-weight: 650; }
   .legal { padding: var(--s3) 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
   .legal p { white-space: pre-line; color: var(--text-2); }
+  .table-wrap { overflow-x: auto; margin: var(--s2) 0; }
+  .cookies { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cookies th, .cookies td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .cookies th { font-weight: 600; color: var(--text-2); }
+  .cookies td:first-child { font-family: var(--mono, ui-monospace, monospace); font-size: 13px; white-space: nowrap; }
 </style>

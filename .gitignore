@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 .DS_Store
+reports/
+.secrets/
+*service-account*.json

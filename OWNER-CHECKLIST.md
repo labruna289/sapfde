@@ -62,3 +62,7 @@ El sitio ya sirve lo que Google necesita: favicons de 32, 48, 96 y 192 px y `fav
 5. **Favicon y nombre del sitio**: no hay botón para actualizarlos. Google los recoge cuando vuelve a rastrear la portada. Mientras tanto puede seguir mostrando el globo y "sapfde.com".
 6. **Redirecciones de dominio**: comprueba que `www.sapfde.com` y `fdesap.com` responden con 301 hacia `https://sapfde.com/`. Puedes verlo con Actions → *Live check* → Run workflow, en GitHub.
 7. **Seguimiento**: en unas semanas, revisa en Rendimiento qué consultas traen tráfico y en Páginas que no haya URLs excluidas por error.
+
+## Analítica
+
+Google Search Console, Google Analytics 4 y Cloudflare Web Analytics están preparados en el código, con banner de consentimiento, pero no se activan hasta que rellenes `site.ga4MeasurementId` y `site.analyticsToken`. Los pasos que necesitan tu cuenta están en `ANALYTICS.md`.

@@ -64,7 +64,7 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
     <Breadcrumbs lang={lang} items={[{ name: t.nav.guides, href: r.guide }, { name: t.topics[d.topic], href: topicUrl(lang, d.topic) }, { name: d.title }]} />
 
     <div class="layout">
-      <article class="article" data-pagefind-body>
+      <article class="article" data-pagefind-body data-article={d.translationKey ?? guide.id} data-article-topic={d.topic} data-article-lang={lang}>
         <header class="head">
           <a href={topicUrl(lang, d.topic)} class="tag" data-pagefind-filter={lang === 'es' ? 'Tema' : 'Topic'}>{t.topics[d.topic]}</a>
           <h1 class="h1">{d.title}</h1>
@@ -106,6 +106,7 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
         )}
 
         <div class="prose"><Content /></div>
+        <div data-article-end aria-hidden="true"></div>
 
         <footer class="after" data-pagefind-ignore>
           {d.references.length > 0 && (
@@ -125,8 +126,8 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
           <section class="feedback" aria-labelledby="share-title">
             <h2 id="share-title" class="a-title">{g.share}</h2>
             <div class="fb-row">
-              <a class="btn btn-secondary btn-sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank">{g.linkedin}<span class="visually-hidden"> ({lang === 'es' ? 'se abre en otra pestaña' : 'opens in a new tab'})</span></a>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-link={url} data-done={g.linkCopied}><Icon name="copy" size={15} /><span>{g.copyLink}</span></button>
+              <a class="btn btn-secondary btn-sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} data-share="linkedin" rel="noopener" target="_blank">{g.linkedin}<span class="visually-hidden"> ({lang === 'es' ? 'se abre en otra pestaña' : 'opens in a new tab'})</span></a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-link={url} data-share="copy_link" data-done={g.linkCopied}><Icon name="copy" size={15} /><span>{g.copyLink}</span></button>
               <a class="btn btn-secondary btn-sm" href={issueUrl(`${lang === 'es' ? 'Error' : 'Issue'}: ${d.title}`, url)} rel="noopener" target="_blank"><Icon name="triangle-alert" size={15} />{g.report}</a>
             </div>
             <p class="muted fb-note" aria-live="polite">{g.feedbackNote}</p>

@@ -1,0 +1,49 @@
+# Weekly read-only statistics report (GA4, Search Console, Cloudflare Web Analytics).
+# Results stay inside GitHub: they are uploaded as a workflow artifact (JSON, CSV, Markdown) and
+# shown in the run summary. Nothing is emailed, posted or published.
+# Each source runs only when its secrets exist; see ANALYTICS.md.
+name: Weekly report
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Period in days (7, 30 or 90)'
+        default: '7'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build reports
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/analytics/report.mjs --days "${{ github.event.inputs.days }}"
+          else
+            node scripts/analytics/report.mjs --days 7
+            node scripts/analytics/report.mjs --days 30
+          fi
+      - name: Summary
+        run: for f in reports/*/summary.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sapfde-report-${{ github.run_id }}
+          path: reports/
+          retention-days: 90

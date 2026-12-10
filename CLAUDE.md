@@ -37,6 +37,7 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Related guides are scored on shared metadata in `src/lib/related.ts`; keep `technologies` and `prerequisites` accurate.
 - Social images: run `python3 scripts/og.py` after adding or retitling a guide and commit `public/og/`.
 - Feeds: `/rss.xml` (English) and `/es/rss.xml` (Spanish).
+- Analytics: see `ANALYTICS.md`. Never load an analytics script outside `src/components/Analytics.astro` (it waits for consent); `npm test` fails if a page does. Business events go through `document.dispatchEvent(new CustomEvent('sapfde:track', …))` and carry no personal data.
 - Editorial backlog: `EDITORIAL-BACKLOG.md`. Roadmaps with `published: false` in `src/data/roadmaps.ts` are prepared but not built.
 - Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
