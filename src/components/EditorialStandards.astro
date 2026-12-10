@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { routes, issueUrl, site, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const c = {
+  en: {
+    title: 'Editorial standards',
+    intro: 'What a guide has to meet before it is published on sapfde, and how it stays correct afterwards.',
+    sections: [
+      ['How we choose topics', ['We write about the work Forward Deployed Engineers do in customer SAP landscapes: building on SAP BTP, integrating with S/4HANA, keeping the core clean, shipping AI features. Topics come from that work, from gaps in the official documentation, and from readers who ask for them.']],
+      ['What a guide must meet', ['Technically accurate. Clearly written, without filler or marketing language. Current for the SAP releases it covers. Backed by official sources. Useful to someone doing the job. Consistent with the rest of the site, in both languages. Code examples that work as written.']],
+      ['How we check technical accuracy', ['Every statement about an SAP product, API or capability is checked against SAP’s own documentation before publishing. Code examples are run, not just read. A guide that is not ready stays a draft and is not on the site.']],
+      ['How we use official sources', ['Each guide lists the SAP documentation it relies on under “Official references”. We link to SAP rather than restate it, and we say so when something depends on licensing or a product version. sapfde is independent and not affiliated with SAP SE.']],
+      ['How guides stay up to date', ['SAP changes every quarter. We re-check guides when SAP announces a change in their area and at least every six months. When a guide changes in substance, its “Updated” date moves and the change is noted at the end of the guide.']],
+      ['Found a mistake?', ['Every guide has a “Something is wrong” link at the end. It opens a public GitHub issue, so the correction and the fix are visible. We read every report.']],
+    ],
+    report: 'Report a mistake',
+  },
+  es: {
+    title: 'Estándares editoriales',
+    intro: 'Lo que tiene que cumplir una guía antes de publicarse en sapfde y cómo se mantiene correcta después.',
+    sections: [
+      ['Cómo elegimos los temas', ['Escribimos sobre el trabajo de los Forward Deployed Engineers en landscapes SAP de clientes: construir en SAP BTP, integrarse con S/4HANA, mantener el clean core y llevar funciones de IA a producción. Los temas salen de ese trabajo, de los huecos de la documentación oficial y de lo que piden los lectores.']],
+      ['Qué debe cumplir una guía', ['Precisión técnica. Redacción clara, sin relleno ni lenguaje de marketing. Vigente para las versiones de SAP que trata. Respaldada por fuentes oficiales. Útil para quien hace el trabajo. Coherente con el resto del sitio, en los dos idiomas. Ejemplos de código que funcionan tal como están escritos.']],
+      ['Cómo comprobamos la precisión técnica', ['Cada afirmación sobre un producto, una API o una capacidad de SAP se comprueba en la documentación de SAP antes de publicar. Los ejemplos de código se ejecutan, no solo se leen. Una guía que no está lista se queda como borrador y no aparece en el sitio.']],
+      ['Cómo usamos las fuentes oficiales', ['Cada guía enumera la documentación de SAP en la que se apoya, en “Referencias oficiales”. Enlazamos a SAP en lugar de repetirla, y avisamos cuando algo depende de licencias o de una versión concreta. sapfde es independiente y no está vinculado a SAP SE.']],
+      ['Cómo se mantienen al día', ['SAP cambia cada trimestre. Revisamos las guías cuando SAP anuncia un cambio en su área y, como mínimo, cada seis meses. Cuando una guía cambia en lo sustancial, su fecha de “Actualizada” avanza y el cambio queda anotado al final.']],
+      ['¿Has visto un error?', ['Al final de cada guía hay un enlace “Algo está mal”. Abre una incidencia pública en GitHub, así que la corrección y el arreglo quedan a la vista. Leemos todos los avisos.']],
+    ],
+    report: 'Informar de un error',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.intro} altUrl={routes[other].standards}>
+  <div class="wrap page-narrow">
+    <h1 class="h1">{c.title}</h1>
+    <p class="lead">{c.intro}</p>
+    <div class="std">
+      {c.sections.map(([h, ps]) => (
+        <section><h2 class="h3">{h}</h2>{(ps as string[]).map((p) => <p>{p}</p>)}</section>
+      ))}
+    </div>
+    <p class="actions">
+      <a href={issueUrl(lang === 'es' ? 'Error en sapfde' : 'Mistake on sapfde')} class="btn btn-secondary" rel="noopener"><Icon name="message-square" size={16} />{c.report}</a>
+      <a href={site.repo} class="link-arrow" rel="noopener">GitHub<Icon name="external-link" size={14} /></a>
+    </p>
+  </div>
+</Base>
+<style>
+  .std { display: flex; flex-direction: column; }
+  .std section { display: flex; flex-direction: column; gap: 8px; padding: var(--s3) 0; border-top: 1px solid var(--border); }
+  .std p { color: var(--text-2); line-height: 1.65; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+</style>

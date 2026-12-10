@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: string[] = [];
   for (const lang of ['en', 'es'] as const) {
     const r = routes[lang];
-    urls.push(r.home, r.guide, r.roadmaps, r.jobs, r.verify, r.legal, r.write);
+    urls.push(r.home, r.guide, r.roadmaps, r.jobs, r.standards, r.legal, r.write);
     if (commerceOpen) urls.push(r.advertise, r.postRole);
     (await liveTopics(lang)).forEach(({ topic }) => urls.push(topicUrl(lang, topic)));
     PATHS.forEach((p) => urls.push(pathUrl(lang, p)));

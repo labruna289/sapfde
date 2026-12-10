@@ -1,9 +1,10 @@
 // Content health report. Run: npm run check:content
-// Lists PRD guides due for re-verification, guides missing a translation, and drafts in review.
-import { readdirSync, readFileSync } from 'node:fs';
+// Lists published guides that are due for a freshness check, guides missing a translation,
+// drafts, and published guides still listed as pending in EDITORIAL-AUDIT.md.
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const DAYS = 90;
+const DAYS = 180;
 const root = 'src/content/guides';
 const guides = [];
 for (const lang of readdirSync(root)) {
@@ -11,21 +12,29 @@ for (const lang of readdirSync(root)) {
     const text = readFileSync(join(root, lang, file), 'utf8');
     const fm = text.split('---')[1] ?? '';
     const get = (k) => (fm.match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1] ?? '').replace(/^["']|["']$/g, '').trim();
-    guides.push({ file: `${lang}/${file}`, lang, title: get('title'), status: get('status'), verified: get('verified'), key: get('translationKey'), published: get('published') !== 'false' });
+    const status = get('status') || 'draft';
+    if (!['draft', 'published'].includes(status)) {
+      console.error(`${lang}/${file}: status must be draft or published, found "${status}"`);
+      process.exitCode = 1;
+    }
+    guides.push({ file: `${lang}/${file}`, lang, slug: get('slug'), status, date: get('date'), updated: get('updated'), key: get('translationKey') });
   }
 }
 
 const now = Date.now();
-const stale = guides.filter((g) => g.status === 'PRD' && (!g.verified || (now - new Date(g.verified)) / 864e5 > DAYS));
-const live = guides.filter((g) => g.published);
+const live = guides.filter((g) => g.status === 'published');
+const stale = live.filter((g) => (now - new Date(g.updated || g.date)) / 864e5 > DAYS);
 const keys = new Set(live.map((g) => g.key));
 const missing = [...keys].flatMap((k) => ['en', 'es'].filter((l) => !live.some((g) => g.key === k && g.lang === l)).map((l) => `${k} (missing ${l})`));
-const drafts = guides.filter((g) => g.status !== 'PRD');
+const drafts = guides.filter((g) => g.status === 'draft');
+const audit = existsSync('EDITORIAL-AUDIT.md') ? readFileSync('EDITORIAL-AUDIT.md', 'utf8') : '';
+const pending = live.filter((g) => new RegExp(`\\|\\s*${g.slug}\\s*\\|[^\\n]*\\|\\s*(Pending|Pendiente)`, 'i').test(audit));
 
 const section = (title, rows) => console.log(`\n${title} (${rows.length})\n${rows.map((r) => `  - ${r}`).join('\n') || '  none'}`);
-section(`PRD guides not verified in the last ${DAYS} days`, stale.map((g) => `${g.file} — verified ${g.verified || 'never'}`));
+section(`Published guides not updated in the last ${DAYS} days`, stale.map((g) => `${g.file} — last change ${g.updated || g.date}`));
 section('Published guides without a translation', missing);
-section('DEV and QAS guides', drafts.map((g) => `${g.status} ${g.file}${g.published ? '' : ' (unpublished)'}`));
+section('Drafts (not built)', drafts.map((g) => g.file));
+section('Published guides with editorial review pending (EDITORIAL-AUDIT.md)', pending.map((g) => g.file));
 
 // Money: paid jobs and sponsors ending soon or already over.
 const soon = (d) => d && (new Date(d) - now) / 864e5 <= 7;

@@ -4,13 +4,13 @@ description: Las ideas que necesitas antes de tu primer proyecto SAP, explicadas
 lang: es
 slug: sap-para-ingenieros-de-software
 translationKey: sap-for-software-engineers
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: integration
 path: engineer
 pathOrder: 1
 readMinutes: 8
-reviewAsk: Busca a un arquitecto SAP que compruebe que los términos están bien explicados.
 level: beginner
 technologies:
   - "S/4HANA"
@@ -26,8 +26,7 @@ references:
   - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 Si has construido servicios web, SAP te parecerá familiar y extraño a la vez. Casi toda la extrañeza viene de un puñado de ideas que la gente de SAP usa sin explicarlas. Apréndetelas y las primeras reuniones dejarán de ser confusas.
@@ -46,7 +45,7 @@ Los datos se organizan en **objetos de negocio**: pedido de venta, factura de pr
 
 Un **mandante** (client) es un conjunto separado de datos de negocio dentro de un sistema SAP, identificado con un número de tres cifras. Un sistema puede tener varios, por ejemplo uno de pruebas y otro de formación.
 
-El **landscape** es la cadena de sistemas por la que pasa un cambio, normalmente **DEV** (desarrollo), **QAS** (calidad) y **PRD** (producción). Construyes en DEV, el negocio prueba en QAS y solo los cambios aprobados llegan a PRD. Esta web toma esos nombres para el estado de cada guía.
+El **landscape** es la cadena de sistemas por la que pasa un cambio, normalmente **DEV** (desarrollo), **QAS** (calidad) y **PRD** (producción). Construyes en DEV, el negocio prueba en QAS y solo los cambios aprobados llegan a PRD.
 
 ## Transportes
 

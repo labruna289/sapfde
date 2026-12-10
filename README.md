@@ -57,25 +57,24 @@ La regla de oro: **el agente nunca publica directamente**. Trabaja en una rama, 
 
 Ejemplos de peticiones:
 
-- "Escribe la guía de Clean Core en inglés y español, como DEV."
-- "Pasa la guía del FDE a QAS y pide revisión a alguien de delivery."
+- "Escribe la guía de Clean Core en inglés y español, como borrador."
+- "Prepara la revisión de la guía del FDE según EDITORIAL-AUDIT.md."
 - "Actualiza las ofertas de empleo."
-- "Revisa qué guías PRD tienen más de 90 días."
+- "Dime qué guías llevan más de seis meses sin actualizar."
 
 ### Ciclo de vida de una guía
 
-| Estado | Qué significa | Quién lo cambia |
+| `status` | Qué significa | Quién lo cambia |
 | --- | --- | --- |
-| DEV | Borrador publicado para recibir comentarios | El agente al crearla |
-| QAS | En revisión técnica | El agente, cuando tú lo pides |
-| PRD | Verificada, con revisor y fecha | **Solo tú**, después de la revisión humana |
+| `draft` | No está lista. No se construye ni aparece en ningún sitio. | El agente al crearla |
+| `published` | Ha pasado la revisión editorial y es pública. | **Solo tú** |
 
-Una guía en PRD necesita `verified` (fecha) y `reviewer`. Si faltan, el build falla a propósito.
+El lector nunca ve estos estados. La lista de revisión y el estado de cada guía están en `EDITORIAL-AUDIT.md`; lo que se promete al lector está en `/editorial-standards/`.
 
 ### Tareas programadas recomendadas
 
 - **Cada lunes:** actualizar `src/data/jobs.json` con ofertas reales, quitar patrocinios y ofertas de pago caducados y abrir un PR.
-- **Cada mes:** `npm run check:content` y proponer correcciones de las guías PRD con más de 90 días.
+- **Cada mes:** `npm run check:content` y proponer correcciones de las guías con más de seis meses sin actualizar.
 
 ## Trabajar en local
 

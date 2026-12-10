@@ -4,14 +4,14 @@ description: Los dos usan CDS y los dos son clean core nivel A. Una guía corta 
 lang: es
 slug: cap-o-rap
 translationKey: cap-or-rap
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: extensions
 featured: true
 path: engineer
 pathOrder: 2
 readMinutes: 6
-reviewAsk: Busca a un desarrollador que haya entregado aplicaciones con CAP y con RAP.
 level: intermediate
 technologies:
   - "CAP"
@@ -28,8 +28,7 @@ references:
   - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 SAP ofrece dos modelos de programación modernos para construir extensiones. Se parecen, porque los dos describen datos y servicios con CDS, y los dos cuentan como clean core nivel A si se usan bien. Pero no son intercambiables.

@@ -9,7 +9,7 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 ## Rules
 
 1. **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
-2. **Never mark a guide `PRD` yourself.** Only the owner moves a guide to PRD, after a human reviewer has checked it. You may create `DEV` guides and move `DEV` to `QAS` when the owner asks.
+2. **Never publish a guide yourself.** New guides are `status: draft`. Only the owner sets `status: published`, after the editorial review in `EDITORIAL-AUDIT.md`.
 3. **Never invent facts, quotes, numbers, reviewers or people.** Use `[PLACEHOLDER]` for anything missing. Check SAP product names, APIs and capabilities against SAP's current documentation (help.sap.com, api.sap.com, community.sap.com) and say in the PR which pages you checked.
 4. **No secrets in the repo.** Tokens live in Cloudflare or GitHub settings, never in files.
 5. Run `npm run build` and `npm run check:content` before opening a PR. Both must pass.
@@ -18,18 +18,18 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 
 - Guides: `src/content/guides/<lang>/<slug>.md`, one file per language. The schema is in `src/content.config.ts`.
 - English and Spanish versions share the same `translationKey`. Slugs are in each language (`what-an-sap-fde-does`, `que-hace-un-sap-fde`).
-- `status`: `DEV` (draft, open for comments), `QAS` (in review), `PRD` (verified). PRD needs `verified` and `reviewer`.
-- Add a `history` entry every time the status changes or the content changes in substance.
-- `published: false` keeps a file off the site (outlines, unfinished drafts).
-- `reviewAsk`: one line saying what kind of reviewer a DEV or QAS guide needs. It appears on the home page.
+- `status`: `draft` or `published`. Internal only: readers never see it. Drafts are not built, so they are not in search, RSS or the sitemap. `published` means the guide passed the review checklist in `EDITORIAL-AUDIT.md`.
+- `date`: first publication. `updated`: last substantive change (moves the "Updated" date).
+- Add a `history` entry (`date`, `note`) when the content changes in substance. Readers see it once there is more than the first publication.
+- Review notes (what is pending, who should check it) go in `EDITORIAL-AUDIT.md`, never in the guide.
+- Never show review states, badges or "verified" labels to readers. Editorial standards are described once, on `/editorial-standards/`.
 - Margin notes: `<aside class="note"><strong>Term</strong> explanation.</aside>` right before the paragraph that uses the term, so it lines up with it.
 - Callouts: `<aside class="callout note|warning|best|pattern"><p>…</p></aside>` (information, warning, best practice, pattern). Decision trees: `<ol class="decision">`. Tables scroll inside their box on small screens.
-- Guide metadata shown on the page: `level`, `prerequisites`, `technologies`, `objectives`, `references` (official SAP links only), `sapVersions` (PRD only).
+- Guide metadata shown on the page: `level`, `prerequisites`, `technologies`, `objectives`, `references` (official SAP links only), `sapVersions` ("Applies to", when known).
 - Roadmaps: `src/data/roadmaps.ts`. Each step links guides by `translationKey`. Publish a roadmap only when its steps have real guides or practice projects.
 - Home diagram: `src/components/HeroDiagram.astro`. Blocks link to a topic only when that topic has published guides. Keep relationships technically correct.
 - Category drawings: `src/components/CategoryArt.astro` (one per topic). Logo: `src/components/Logo.astro`; concepts and the previous logo are in `public/brand/`.
 - Spacing tokens (`--hero-y`, `--section-y`, `--head-gap`, `--title-gap`, `--card-pad`) live at the top of `src/styles/global.css`.
-- Status colours: DEV neutral grey, QAS amber, PRD green. Green means verified; do not use it for anything else editorial.
 - Owner settings (newsletter, sales email, legal details, prices, analytics): `site` in `src/i18n.ts`. Empty values hide the feature. See `OWNER-CHECKLIST.md`.
 - The S/4HANA → BTP → people diagram: copy the `<div class="landscape">` block from an existing guide.
 - Jobs: `src/data/jobs.json`. Only real, public postings with a working link. Fill `workMode`, `contract`, `seniority`, `salary` and `posted` only when the posting states them; otherwise `null`. Update `checked`.
@@ -57,5 +57,5 @@ The site earns from four things: newsletter sponsors, the site sponsor slot, pai
 
 - **Weekly, Monday:** search public FDE postings (SAP and partners), verify each link works, update `src/data/jobs.json`, open a PR.
 - **Weekly, Monday:** also remove paid jobs and sponsors that have ended (`npm run check:content` lists them).
-- **Monthly:** run `npm run check:content`. For PRD guides past 90 days, re-check them against SAP documentation and open a PR with proposed changes and a history entry; the owner updates `verified`.
-- **On request:** write a new guide as `DEV`, in English and Spanish, and open a PR.
+- **Monthly:** run `npm run check:content`. For guides not updated in 180 days, re-check them against SAP documentation and open a PR with proposed changes, a new `updated` date and a history entry.
+- **On request:** write a new guide as `status: draft`, in English and Spanish, add it to `EDITORIAL-AUDIT.md` as pending, and open a PR.

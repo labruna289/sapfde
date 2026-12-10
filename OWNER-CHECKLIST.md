@@ -17,7 +17,7 @@ El sitio no inventa datos. Todo lo que está aquí vacío se oculta en la web ha
 
 ## Contenido que solo tú puedes dar
 
-- **Revisores con nombre.** Ninguna guía puede pasar a PRD sin `reviewer` y `verified`. Las guías dicen qué tipo de revisor necesitan (`reviewAsk`).
+- **Revisión editorial de las 14 guías publicadas.** Ninguna ha pasado aún una revisión completa. `EDITORIAL-AUDIT.md` tiene la lista de comprobación y qué tipo de revisor necesita cada una. Cuando lo estén, puedes añadir a `/editorial-standards/` la frase "Every published guide is curated for technical accuracy, practical relevance and clarity."
 - **Autores.** Ahora todas las guías firman como "sapfde / Redacción". Si quieres firmar con tu nombre, añádelo en `src/data/authors.json` y cambia `author` en las guías.
 - **Ofertas de empleo con más datos.** Los filtros de modalidad, contrato, seniority y salario están desactivados porque ninguna oferta actual los indica. Se activan solos cuando una oferta de `src/data/jobs.json` rellena `workMode`, `contract`, `seniority` o `salary`.
 - **Más itinerarios.** `src/data/roadmaps.ts` lista los seis planificados. Publica uno cuando haya guías que cubran sus pasos.

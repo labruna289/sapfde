@@ -1,5 +1,5 @@
 ---
-import { ui, routes, site, topicUrl, pathUrl, roadmapUrl, formatDate, issueUrl, type Lang } from '../i18n';
+import { ui, routes, topicUrl, pathUrl, roadmapUrl, formatDate, type Lang } from '../i18n';
 import { PATHS } from '../content.config';
 import { getGuides, inPath } from '../lib/guides';
 import { liveTopics } from '../lib/topics';
@@ -8,7 +8,6 @@ import { roadmaps, totalWeeks } from '../data/roadmaps';
 import GuideItem from './GuideItem.astro';
 import Newsletter from './Newsletter.astro';
 import HeroDiagram from './HeroDiagram.astro';
-import Status from './Status.astro';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
@@ -27,14 +26,12 @@ const all = await liveTopics(lang);
 const topics = all.filter((x) => x.topic !== 'careers');
 const careers = all.find((x) => x.topic === 'careers');
 const jobs = liveJobs().slice(0, 4);
-const counts = { DEV: 0, QAS: 0, PRD: 0 } as Record<'DEV' | 'QAS' | 'PRD', number>;
-guides.forEach((g) => counts[g.data.status]++);
+// Latest: newest guides not already featured. Shown only when there are enough to be worth a section.
+const latest = guides.filter((g) => !featured.includes(g)).slice(0, 4);
 const topicIcon: Record<string, string> = { agents: 'sparkles', data: 'database', extensions: 'blocks', integration: 'cable', 'clean-core': 'layers', 'abap-cloud': 'code-xml' };
 const pathIcon: Record<string, string> = { consultant: 'route', engineer: 'code-xml', hiring: 'users' };
 const modeLabel = { remote: t.jobs.remote, hybrid: t.jobs.hybrid, onsite: t.jobs.onsite } as const;
 const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance } as const;
-const trust = t.home.trustItems;
-const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-branch', open: 'message-square' } as const;
 ---
 <section class="hero">
   <div class="wrap hero-grid">
@@ -76,11 +73,42 @@ const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-bran
   <div class="wrap">
     <div class="section-head">
       <div><h2 id="featured-title" class="h2">{t.home.featuredTitle}</h2><p>{t.home.featuredText}</p></div>
-      <a href={r.guide} class="link-arrow">{t.home.allGuides}<Icon name="arrow-right" size={16} class="arr" /></a>
+      {latest.length < 3 && <a href={r.guide} class="link-arrow">{t.home.allGuides}<Icon name="arrow-right" size={16} class="arr" /></a>}
     </div>
     <div class="featured">
       {featured.map((g) => <GuideItem guide={g} lang={lang} variant="card" />)}
     </div>
+  </div>
+</section>
+
+{latest.length >= 3 && (
+<section class="section" aria-labelledby="latest-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 id="latest-title" class="h2">{t.home.latestTitle}</h2></div>
+      <a href={r.guide} class="link-arrow">{t.home.allGuides}<Icon name="arrow-right" size={16} class="arr" /></a>
+    </div>
+    <ul class="latest">
+      {latest.map((g) => <li><GuideItem guide={g} lang={lang} variant="row" /></li>)}
+    </ul>
+  </div>
+</section>
+)}
+
+<section class="section tech-sec" aria-labelledby="tech-title">
+  <div class="wrap">
+    <div class="section-head"><div><h2 id="tech-title" class="h2">{t.home.techTitle}</h2><p>{t.home.techText}</p></div></div>
+    <ul class="tech">
+      {topics.map(({ topic, count }) => (
+        <li>
+          <a href={topicUrl(lang, topic)}>
+            <span class="t-top"><span class={`t-icon t-${topic}`}><Icon name={topicIcon[topic]} size={18} /></span><span class="t-count">{t.home.guidesCount(count)}</span></span>
+            <span class="t-name">{t.topics[topic]}</span>
+            <span class="t-desc">{t.topicDesc[topic]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -122,23 +150,6 @@ const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-bran
   </div>
 </section>
 
-<section class="section tech-sec" aria-labelledby="tech-title">
-  <div class="wrap">
-    <div class="section-head"><div><h2 id="tech-title" class="h2">{t.home.techTitle}</h2><p>{t.home.techText}</p></div></div>
-    <ul class="tech">
-      {topics.map(({ topic, count }) => (
-        <li>
-          <a href={topicUrl(lang, topic)}>
-            <span class="t-top"><span class={`t-icon t-${topic}`}><Icon name={topicIcon[topic]} size={18} /></span><span class="t-count">{t.home.guidesCount(count)}</span></span>
-            <span class="t-name">{t.topics[topic]}</span>
-            <span class="t-desc">{t.topicDesc[topic]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
 <section class="section" aria-labelledby="jobs-title">
   <div class="wrap">
     <div class="section-head">
@@ -171,38 +182,6 @@ const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-bran
         </li>
       ))}
     </ul>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="trust-title">
-  <div class="wrap">
-    <div class="trust">
-      <div class="trust-intro">
-        <h2 id="trust-title" class="h3">{t.home.trustTitle}</h2>
-        <p>{t.home.trustText}</p>
-        <ul class="trust-list">
-          {(Object.keys(trust) as (keyof typeof trust)[]).map((k) => (
-            <li title={trust[k][1]}><Icon name={trustIcon[k]} size={16} />{trust[k][0]}</li>
-          ))}
-        </ul>
-      </div>
-      <div class="trust-side">
-        <p class="pipe-label">{t.home.pipeline}</p>
-        <div class="pipeline" role="group" aria-label={t.home.pipeline}>
-          {(['DEV', 'QAS', 'PRD'] as const).map((s, i) => (
-            <>
-              {i > 0 && <Icon name="chevron-right" size={16} class="pipe-arrow" />}
-              <span class="pipe"><Status lang={lang} status={s} /><strong>{counts[s]}</strong></span>
-            </>
-          ))}
-        </div>
-        <p class="trust-links">
-          <a href={r.verify} class="link-arrow">{t.home.methodology}<Icon name="arrow-right" size={16} class="arr" /></a>
-          <a href={site.repo} class="link-plain" rel="noopener">GitHub<Icon name="external-link" size={14} /></a>
-          <a href={issueUrl(lang === 'es' ? 'Problema en sapfde' : 'Problem on sapfde')} class="link-plain" rel="noopener">{t.home.report}</a>
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -266,6 +245,13 @@ const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-bran
   :global([data-theme='dark']) .path { background: var(--surface); }
   :global([data-theme='dark']) .path-icon { background: color-mix(in srgb, var(--k) 16%, var(--surface)); }
   @media (max-width: 900px) { .paths { grid-template-columns: 1fr; gap: 10px; } .path { padding: 16px; } .path-dest { display: none; } }
+
+  /* Latest */
+  .latest { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); }
+  .latest li { border-bottom: 1px solid var(--border); }
+  .latest :global(.row) { border-top: 0; padding: 20px 0; }
+  .latest :global(.row .dek) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 860px) { .latest { grid-template-columns: 1fr; } }
 
   /* Featured */
   .featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
@@ -360,24 +346,6 @@ const trustIcon = { status: 'scan-search', refs: 'book-open', history: 'git-bran
     .j-tech { justify-content: flex-start; }
     .jobs li:nth-child(n + 4) { display: none; }
   }
-
-  /* Trust */
-  .trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3) var(--s6); align-items: center; padding: var(--s4); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-  .trust-intro { display: flex; flex-direction: column; gap: 10px; }
-  .trust-intro > p { color: var(--text-2); font-size: 15px; max-width: 600px; }
-  .trust-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; font-size: 14px; font-weight: 550; color: var(--text-2); }
-  .trust-list li { display: inline-flex; align-items: center; gap: 8px; }
-  .trust-list :global(.icon) { color: var(--accent); }
-  .trust-side { display: flex; flex-direction: column; gap: 12px; padding-left: var(--s4); border-left: 1px solid var(--border); }
-  .pipe-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-  .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .pipe { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--border); border-radius: 999px; }
-  .pipe strong { font: 650 15px var(--font-head); }
-  .pipe :global(.sn) { display: none; }
-  .pipeline :global(.pipe-arrow) { color: var(--muted); }
-  .trust-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  :global([data-theme='dark']) .trust { background: var(--surface); }
-  @media (max-width: 900px) { .trust { grid-template-columns: 1fr; padding: var(--s3) 20px; } .trust-side { padding: var(--s2) 0 0; border-left: 0; border-top: 1px solid var(--border); } }
 
   .nl-sec { padding-bottom: 0; }
 

@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Status from './Status.astro';
 import GuideItem from './GuideItem.astro';
 import Icon from './Icon.astro';
 import { ui, routes, guideUrl, pathUrl, topicUrl, formatDate, issueUrl } from '../i18n';
@@ -28,9 +27,11 @@ const related = [
   ...guides.filter((x) => x.id !== guide.id && x.data.topic !== d.topic && x.data.path && x.data.path === d.path),
 ].filter((x) => x.id !== next?.id).slice(0, 3);
 const history = [...d.history].sort((a, b) => b.date.getTime() - a.date.getTime());
-const dates = [d.verified, ...d.history.map((h) => h.date)].filter(Boolean) as Date[];
-const published = dates.length ? new Date(Math.min(...dates.map((x) => x.getTime()))) : undefined;
-const updated = dates.length ? new Date(Math.max(...dates.map((x) => x.getTime()))) : undefined;
+const published = d.date;
+const updated = d.updated && d.updated.getTime() > d.date.getTime() ? d.updated : undefined;
+// Only show the change log once there is more than the first publication to report.
+const showHistory = history.length > 1;
+const namedAuthor = d.author !== 'editor';
 const iso = (x?: Date) => x?.toISOString().slice(0, 10);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const real = (s?: string) => (s && !s.includes('[') ? s : undefined);
@@ -44,7 +45,8 @@ const jsonLd = [
     inLanguage: lang,
     url,
     image: new URL(`/og-${lang}.png`, Astro.site).href,
-    ...(published && { datePublished: published.toISOString(), dateModified: updated!.toISOString() }),
+    datePublished: published.toISOString(),
+    dateModified: (updated ?? published).toISOString(),
     ...(real(by.name) && { author: { '@type': by.name === 'sapfde' ? 'Organization' : 'Person', name: by.name } }),
     ...(d.level && { proficiencyLevel: d.level === 'beginner' ? 'Beginner' : 'Expert' }),
     ...(d.technologies.length && { keywords: d.technologies.join(', ') }),
@@ -80,33 +82,21 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
           <a href={topicUrl(lang, d.topic)} class="tag" data-pagefind-filter={lang === 'es' ? 'Tema' : 'Topic'}>{t.topics[d.topic]}</a>
           <h1 class="h1">{d.title}</h1>
           <p class="lead">{d.description}</p>
-          <div class="byline">
+          {namedAuthor && (
+            <div class="byline">
             <span class="avatar" aria-hidden="true">{by.name.slice(0, 1).toUpperCase()}</span>
             <span><span class="muted">{g.by}</span> {by.url ? <a href={by.url} class="u">{by.name}</a> : <strong>{by.name}</strong>}{by.role && <span class="role">{by.role}</span>}</span>
           </div>
+          )}
           <dl class="facts">
-            {published && <div><dt>{g.published}</dt><dd><time datetime={iso(published)}>{formatDate(published, lang)}</time></dd></div>}
+            <div><dt>{g.published}</dt><dd><time datetime={iso(published)}>{formatDate(published, lang)}</time></dd></div>
             {updated && <div><dt>{g.updated}</dt><dd><time datetime={iso(updated)}>{formatDate(updated, lang)}</time></dd></div>}
             <div><dt><Icon name="clock" size={14} /><span class="visually-hidden">{g.read}</span></dt><dd>{d.readMinutes} {g.read}</dd></div>
-            {d.level && <div><dt>{g.level}</dt><dd>{t.level[d.level]}</dd></div>}
+            {d.level && <div><dt>{g.level}</dt><dd data-pagefind-filter={lang === 'es' ? 'Dificultad' : 'Difficulty'}>{t.level[d.level]}</dd></div>}
+            {d.sapVersions.length > 0 && <div><dt>{g.sapVersions}</dt><dd>{d.sapVersions.join(', ')}</dd></div>}
           </dl>
         </header>
 
-        <section class={`verify v-${d.status}`} aria-label={t.status[d.status].name} data-pagefind-ignore>
-          <div class="v-top">
-            <Status lang={lang} status={d.status} />
-            <p>{t.status[d.status].long}</p>
-          </div>
-          {d.status === 'PRD' && (
-            <dl class="v-facts">
-              {d.reviewer && <div><dt>{g.reviewer}</dt><dd>{d.reviewer}</dd></div>}
-              {d.verified && <div><dt>{g.reviewedOn}</dt><dd>{formatDate(d.verified, lang)}</dd></div>}
-              {d.sapVersions.length > 0 && <div><dt>{g.sapVersions}</dt><dd>{d.sapVersions.join(', ')}</dd></div>}
-            </dl>
-          )}
-          {d.status !== 'PRD' && <p class="v-pending">{g.reviewPending}{d.reviewAsk && <>: {d.reviewAsk}</>}</p>}
-          <a href={r.verify} class="v-link">{g.whatStatus}</a>
-        </section>
 
         {glance > 0 && (
           <section class="glance" data-pagefind-ignore>
@@ -157,12 +147,12 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
             <p class="muted fb-note">{g.feedbackNote}</p>
           </section>
 
-          {history.length > 0 && (
+          {showHistory && (
             <section id="history">
               <h2 class="a-title">{g.history}</h2>
               <ol class="hist">
                 {history.map((h) => (
-                  <li><time datetime={iso(h.date)} class="muted">{formatDate(h.date, lang, true)}</time><Status lang={lang} status={h.status} /><span>{h.note}</span></li>
+                  <li><time datetime={iso(h.date)} class="muted">{formatDate(h.date, lang, true)}</time><span>{h.note}</span></li>
                 ))}
               </ol>
             </section>
@@ -182,7 +172,7 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
           <div class="toc-inner">
             <p class="toc-title">{g.onThisPage}</p>
             <ul>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ul>
-            <a href="#history" class="toc-extra">{g.history}</a>
+            {showHistory && <a href="#history" class="toc-extra">{g.history}</a>}
           </div>
         </aside>
       )}
@@ -224,15 +214,6 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
   .facts dt { color: var(--muted); }
   .facts dt::after { content: ''; }
   .facts dd { margin: 0; color: var(--text-2); font-weight: 500; }
-  .verify { display: grid; gap: 10px; padding: var(--s2) var(--s3); border: 1px solid var(--border); border-left-width: 1px; border-radius: var(--radius); background: var(--bg); }
-  .v-DEV { border-left: 3px solid var(--dev); } .v-QAS { border-left: 3px solid var(--qas); } .v-PRD { border-left: 3px solid var(--prd); }
-  .v-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; color: var(--text-2); }
-  .v-facts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; font-size: 14px; }
-  .v-facts div { display: flex; gap: 6px; }
-  .v-facts dt { color: var(--muted); }
-  .v-facts dd { margin: 0; font-weight: 600; }
-  .v-pending { font-size: 14px; color: var(--muted); }
-  .v-link { justify-self: start; font-size: 13.5px; font-weight: 600; color: var(--link); }
   .glance { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s3); padding: var(--s3); border-radius: var(--radius); background: var(--surface); }
   .glance h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: 650 13px var(--font-body); letter-spacing: 0.02em; color: var(--text); }
   .glance ul { margin: 0; padding-left: 1.1em; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
@@ -274,7 +255,7 @@ const glance = d.prerequisites.length || d.technologies.length || d.objectives.l
   .fb-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .fb-note { margin-top: 8px; font-size: 13px; }
   .hist { list-style: none; margin: 0; padding: 0; }
-  .hist li { display: grid; grid-template-columns: 110px auto 1fr; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
+  .hist li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
   @media (max-width: 560px) { .hist li { grid-template-columns: 1fr; gap: 6px; justify-items: start; } }
   .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--s2); }
 </style>

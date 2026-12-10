@@ -4,13 +4,13 @@ description: The ideas you need before your first SAP project, explained for peo
 lang: en
 slug: sap-for-software-engineers
 translationKey: sap-for-software-engineers
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: integration
 path: engineer
 pathOrder: 1
 readMinutes: 8
-reviewAsk: Needs an SAP architect to check the terms are explained correctly.
 level: beginner
 technologies:
   - "S/4HANA"
@@ -26,8 +26,7 @@ references:
   - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
-    status: DEV
-    note: First draft published for comments.
+    note: First published.
 ---
 
 If you have built web services, SAP will feel familiar and strange at once. Most of the strangeness comes from a handful of ideas that SAP people use without explaining. Learn these and the first meetings stop being confusing.
@@ -46,7 +45,7 @@ Data is organised into **business objects**: sales order, supplier invoice, busi
 
 A **client** is a separate set of business data inside one SAP system, identified by a three-digit number. One system can hold several, for example one for testing and one for training.
 
-A **landscape** is the chain of systems a change moves through, typically **DEV** (development), **QAS** (quality assurance) and **PRD** (production). You build in DEV, the business tests in QAS, and only approved changes reach PRD. This site borrows those names for the status of each guide.
+A **landscape** is the chain of systems a change moves through, typically **DEV** (development), **QAS** (quality assurance) and **PRD** (production). You build in DEV, the business tests in QAS, and only approved changes reach PRD.
 
 ## Transports
 

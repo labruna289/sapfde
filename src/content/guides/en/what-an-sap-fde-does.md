@@ -4,7 +4,8 @@ description: How the role differs from consultants and architects, the three kin
 lang: en
 slug: what-an-sap-fde-does
 translationKey: what-an-sap-fde-does
-status: QAS
+status: published
+date: 2026-12-09
 author: editor
 topic: careers
 path: consultant
@@ -12,7 +13,6 @@ pathOrder: 1
 readMinutes: 8
 featured: true
 leadDiagram: true
-reviewAsk: Needs an SAP FDE or delivery lead to check the role description.
 level: beginner
 technologies:
   - "SAP BTP"
@@ -27,11 +27,7 @@ references:
   - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
-    status: QAS
-    note: Sent for technical review.
-  - date: 2026-12-09
-    status: DEV
-    note: First draft published for comments.
+    note: First published.
 ---
 
 <aside class="note"><strong>SAP BTP</strong> is SAP Business Technology Platform, the cloud platform where extensions, integrations and AI services run outside the core ERP.</aside>

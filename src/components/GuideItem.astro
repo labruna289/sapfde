@@ -2,12 +2,12 @@
 // A guide in a list. Variants: "row" (catalog), "card" (featured), "compact" (sidebars).
 import { ui, guideUrl, topicUrl, formatDate, type Lang } from '../i18n';
 import { lastChange, type Guide } from '../lib/guides';
-import Status from './Status.astro';
 import CategoryArt from './CategoryArt.astro';
 interface Props { guide: Guide; lang: Lang; variant?: 'row' | 'card' | 'compact'; headingLevel?: 2 | 3 }
 const { guide: g, lang, variant = 'row', headingLevel = 3 } = Astro.props;
 const t = ui[lang];
-const changed = lastChange(g);
+const changed = new Date(lastChange(g));
+const dateLabel = g.data.updated ? t.guide.updated : t.guide.published;
 const H = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <article class={`gi ${variant}`}>
@@ -16,10 +16,9 @@ const H = headingLevel === 2 ? 'h2' : 'h3';
   <H class="title"><a href={guideUrl(lang, g.data.slug)}>{g.data.title}</a></H>
   {variant !== 'compact' && <p class="dek">{g.data.description}</p>}
   <div class="meta">
-    <Status lang={lang} status={g.data.status} />
     {g.data.level && variant !== 'compact' && <span>{t.level[g.data.level]}</span>}
     <span>{g.data.readMinutes} {t.guide.read}</span>
-    {changed > 0 && variant !== 'compact' && <span>{t.guide.updated} <time datetime={new Date(changed).toISOString().slice(0, 10)}>{formatDate(new Date(changed), lang, true)}</time></span>}
+    {variant !== 'compact' && <span>{dateLabel} <time datetime={changed.toISOString().slice(0, 10)}>{formatDate(changed, lang, true)}</time></span>}
   </div>
 </article>
 <style>
@@ -29,7 +28,7 @@ const H = headingLevel === 2 ? 'h2' : 'h3';
   .title a:hover { color: var(--link); }
   .tag { position: relative; z-index: 1; align-self: flex-start; }
   .dek { font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; color: var(--muted); }
   .row { padding: var(--s3) 0; border-top: 1px solid var(--border); }
   .card { height: 100%; padding: 0 var(--card-pad) var(--card-pad); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; transition: border-color 150ms var(--ease); }
   .card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }

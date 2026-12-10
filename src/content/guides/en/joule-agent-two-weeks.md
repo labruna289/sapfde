@@ -4,12 +4,12 @@ description: A two-week plan for a first agent with Joule Studio, the questions 
 lang: en
 slug: joule-agent-two-weeks
 translationKey: joule-agent-two-weeks
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: agents
 featured: true
 readMinutes: 8
-reviewAsk: Needs someone who has taken a Joule agent to production.
 level: intermediate
 technologies:
   - "Joule Studio"
@@ -27,8 +27,7 @@ references:
   - { title: "SAP Developers tutorials", url: "https://developers.sap.com/tutorial-navigator.html" }
 history:
   - date: 2026-12-09
-    status: DEV
-    note: First draft published for comments.
+    note: First published.
 ---
 
 Two weeks is enough for a first agent that does one useful thing well. It is not enough for an agent that does everything. This plan assumes the customer already has SAP BTP and access to Joule Studio, and that you have picked a narrow business problem.

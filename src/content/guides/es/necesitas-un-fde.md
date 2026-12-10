@@ -4,13 +4,13 @@ description: Para responsables y partners. Cuándo un ingeniero integrado en tu 
 lang: es
 slug: necesitas-un-fde
 translationKey: do-you-need-an-fde
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: careers
 path: hiring
 pathOrder: 1
 readMinutes: 6
-reviewAsk: Busca a un responsable de delivery o de partner que haya formado equipos FDE.
 level: beginner
 objectives:
   - "Decidir si un FDE es la contratación adecuada"
@@ -18,8 +18,7 @@ objectives:
   - "Valorar con criterio el primer mes"
 history:
   - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 Un Forward Deployed Engineer es caro y escaso. Bien aprovechado, una sola persona puede llevar un problema de negocio de la idea a producción en semanas. Mal aprovechado, pasa meses esperando accesos y haciendo presentaciones. Esta guía te ayuda a ver la diferencia antes de contratar.

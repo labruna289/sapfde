@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const items = guides
     .map((g) => {
       const url = new URL(guideUrl(g.data.lang, g.data.slug), site).href;
-      const date = lastChange(g) ? `<pubDate>${new Date(lastChange(g)).toUTCString()}</pubDate>` : '';
+      const date = `<pubDate>${g.data.date.toUTCString()}</pubDate>`;
       return `<item><title>${esc(g.data.title)}</title><link>${url}</link><guid>${url}</guid><description>${esc(g.data.description)}</description>${date}</item>`;
     })
     .join('');

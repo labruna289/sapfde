@@ -4,7 +4,8 @@ description: En qué se diferencia de un consultor o un arquitecto, los tres tip
 lang: es
 slug: que-hace-un-sap-fde
 translationKey: what-an-sap-fde-does
-status: QAS
+status: published
+date: 2026-12-09
 author: editor
 topic: careers
 path: consultant
@@ -12,7 +13,6 @@ pathOrder: 1
 readMinutes: 8
 featured: true
 leadDiagram: true
-reviewAsk: Busca a un FDE de SAP o un responsable de delivery que revise la descripción del puesto.
 level: beginner
 technologies:
   - "SAP BTP"
@@ -27,11 +27,7 @@ references:
   - { title: "SAP Business Accelerator Hub", url: "https://api.sap.com/" }
 history:
   - date: 2026-12-09
-    status: QAS
-    note: Enviada a revisión técnica.
-  - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 <aside class="note"><strong>SAP BTP</strong> es SAP Business Technology Platform, la plataforma cloud donde corren las extensiones, integraciones y servicios de IA fuera del ERP.</aside>

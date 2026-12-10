@@ -4,13 +4,13 @@ description: Un plan de estudio que conserva tu conocimiento de procesos SAP y a
 lang: es
 slug: de-consultor-a-fde-en-90-dias
 translationKey: consultant-to-fde-in-90-days
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: careers
 path: consultant
 pathOrder: 2
 readMinutes: 7
-reviewAsk: Busca a alguien que haya pasado de consultor SAP a ingeniero.
 level: beginner
 technologies:
   - "Python"
@@ -28,8 +28,7 @@ references:
   - { title: "Documentación de CAP (capire)", url: "https://cap.cloud.sap/docs/" }
 history:
   - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 Ya tienes la mitad más difícil del trabajo de un FDE: sabes cómo funcionan order to cash, procure to pay y record to report, y sabes hablar con quienes los llevan. Lo que te falta es el hábito de construir software y hacerte cargo de él. Noventa días de práctica constante, alrededor de una hora al día, bastan para demostrarlo.

@@ -112,7 +112,7 @@ export const roadmaps: Roadmap[] = [
         id: 'vocabulary', after: [], weeks: 1,
         title: { en: 'Learn the SAP vocabulary', es: 'Aprende el vocabulario SAP' },
         summary: { en: 'Business processes, business objects, clients, landscapes and transports.', es: 'Procesos de negocio, objetos de negocio, mandantes, landscapes y transportes.' },
-        skills: { en: ['Order to cash', 'Business objects', 'DEV, QAS, PRD'], es: ['Order to cash', 'Objetos de negocio', 'DEV, QAS, PRD'] },
+        skills: { en: ['Order to cash', 'Business objects', 'System landscape and transports'], es: ['Order to cash', 'Objetos de negocio', 'Landscape de sistemas y transportes'] },
         guides: ['sap-for-software-engineers'],
       },
       {

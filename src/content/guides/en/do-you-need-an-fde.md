@@ -4,13 +4,13 @@ description: For managers and partners. When an embedded engineer is the right a
 lang: en
 slug: do-you-need-an-fde
 translationKey: do-you-need-an-fde
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: careers
 path: hiring
 pathOrder: 1
 readMinutes: 6
-reviewAsk: Needs a delivery manager or partner lead who has staffed FDE work.
 level: beginner
 objectives:
   - "Decide whether an FDE is the right hire"
@@ -18,8 +18,7 @@ objectives:
   - "Judge the first month fairly"
 history:
   - date: 2026-12-09
-    status: DEV
-    note: First draft published for comments.
+    note: First published.
 ---
 
 A Forward Deployed Engineer is expensive and scarce. Used well, one engineer can take a business problem from idea to production in weeks. Used badly, they spend months waiting for access and writing slides. This guide helps you tell the difference before you hire.

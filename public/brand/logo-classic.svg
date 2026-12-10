@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="22" height="22">
-  <title>sapfde: classic (DEV/QAS/PRD bars), kept as an alternative</title>
+  <title>sapfde: classic three-bar mark, kept as an alternative</title>
   <rect width="22" height="22" rx="5" fill="#0b1220"/>
   <rect x="5" y="5" width="3" height="12" rx="1" fill="#22c55e"/>
   <rect x="9.5" y="5" width="3" height="12" rx="1" fill="#f59e0b"/>

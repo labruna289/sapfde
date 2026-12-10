@@ -4,11 +4,11 @@ description: What SAP's clean core levels A to D mean for where your code may li
 lang: en
 slug: clean-core-deployment-constraint
 translationKey: clean-core-deployment-constraint
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: clean-core
 readMinutes: 7
-reviewAsk: Needs an architect who has run a clean core assessment.
 level: intermediate
 technologies:
   - "Clean Core"
@@ -22,8 +22,7 @@ objectives:
   - "Argue for an upgrade-safe option with the customer"
 history:
   - date: 2026-12-09
-    status: DEV
-    note: First draft published for comments.
+    note: First published.
 ---
 
 Consultants often hear "clean core" as a slogan. For an FDE it is something more useful: a rule about where your code is allowed to run. Get it right and your work survives the customer's next upgrade. Get it wrong and someone deletes it.

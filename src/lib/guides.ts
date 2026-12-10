@@ -4,15 +4,15 @@ import { guideUrl } from '../i18n';
 
 export type Guide = CollectionEntry<'guides'>;
 
-/** Published guides in one language, most recently verified or changed first. */
+/** Published guides in one language, newest first. Drafts never leave this function. */
 export async function getGuides(lang: Lang): Promise<Guide[]> {
-  const all = await getCollection('guides', (g) => g.data.lang === lang && g.data.published);
-  return all.sort((a, b) => lastChange(b) - lastChange(a));
+  const all = await getCollection('guides', (g) => g.data.lang === lang && g.data.status === 'published');
+  return all.sort((a, b) => lastChange(b) - lastChange(a) || b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** Date of the last substantive update, or the publication date. */
 export function lastChange(g: Guide): number {
-  const dates = [g.data.verified, ...g.data.history.map((h) => h.date)].filter(Boolean) as Date[];
-  return dates.length ? Math.max(...dates.map((d) => d.getTime())) : 0;
+  return (g.data.updated ?? g.data.date).getTime();
 }
 
 /** URL of the same guide in the other language, if it is published. */

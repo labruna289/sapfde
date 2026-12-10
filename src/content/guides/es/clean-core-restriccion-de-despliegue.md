@@ -4,11 +4,11 @@ description: Qué significan los niveles clean core A a D de SAP para saber dón
 lang: es
 slug: clean-core-restriccion-de-despliegue
 translationKey: clean-core-deployment-constraint
-status: DEV
+status: published
+date: 2026-12-09
 author: editor
 topic: clean-core
 readMinutes: 7
-reviewAsk: Busca a un arquitecto que haya hecho una evaluación clean core.
 level: intermediate
 technologies:
   - "Clean Core"
@@ -22,8 +22,7 @@ objectives:
   - "Defender ante el cliente una opción segura para las actualizaciones"
 history:
   - date: 2026-12-09
-    status: DEV
-    note: Primer borrador publicado para recibir comentarios.
+    note: Primera publicación.
 ---
 
 Muchos consultores oyen "clean core" como un eslogan. Para un FDE es algo más útil: una regla sobre dónde puede ejecutarse tu código. Si aciertas, tu trabajo sobrevive a la siguiente actualización del cliente. Si no, alguien lo borra.

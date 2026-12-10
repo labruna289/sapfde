@@ -6,7 +6,8 @@ import { z } from 'astro/zod';
 export const TOPICS = ['agents', 'data', 'extensions', 'integration', 'clean-core', 'abap-cloud', 'careers'] as const;
 export const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 export const PATHS = ['consultant', 'engineer', 'hiring'] as const;
-export const STATUSES = ['DEV', 'QAS', 'PRD'] as const;
+// Internal only, never shown to readers. Only `published` guides are built.
+export const STATUSES = ['draft', 'published'] as const;
 
 const guides = defineCollection({
   // One Markdown file per guide and language: src/content/guides/<lang>/<slug>.md
@@ -18,11 +19,12 @@ const guides = defineCollection({
     slug: z.string(),
     // Same value in both languages, so each guide can link to its translation.
     translationKey: z.string(),
-    status: z.enum(STATUSES),
-    // Date the guide was last checked against SAP's documentation. Required for PRD.
-    verified: z.coerce.date().optional(),
+    // draft: not ready, never built. published: passed editorial review (see EDITORIAL-AUDIT.md).
+    status: z.enum(STATUSES).default('draft'),
+    // First publication date, and the date of the last substantive update.
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     author: z.string(),
-    reviewer: z.string().optional(),
     topic: z.enum(TOPICS),
     path: z.enum(PATHS).optional(),
     pathOrder: z.number().optional(),
@@ -34,19 +36,12 @@ const guides = defineCollection({
     objectives: z.array(z.string()).default([]),
     // Official documentation the guide relies on. Only pages you have actually checked.
     references: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
-    // SAP releases the guide was checked against (shown for PRD guides).
+    // SAP releases the guide applies to, when known.
     sapVersions: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     leadDiagram: z.boolean().default(false),
-    // Shown in "In review this week" for DEV and QAS guides.
-    reviewAsk: z.string().optional(),
-    // false keeps the file in the repo but off the site (outlines, unfinished drafts).
-    published: z.boolean().default(true),
-    history: z
-      .array(z.object({ date: z.coerce.date(), status: z.enum(STATUSES), note: z.string() }))
-      .default([]),
-  }).refine((g) => g.status !== 'PRD' || (g.verified && g.reviewer), {
-    message: 'A PRD guide needs a verified date and a reviewer.',
+    // Substantive changes readers should know about, newest first or in any order.
+    history: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
   }),
 });
 
