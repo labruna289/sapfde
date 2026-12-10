@@ -52,7 +52,7 @@ const showFilters = isCatalog && guides.length > 3;
     {guides.length > 0 ? (
       <ol class:list={['list', { ordered }]} data-glist>
         {guides.map((g, i) => (
-          <li data-tech={g.data.technologies.join('|')} data-level={g.data.level ?? ''} data-min={g.data.readMinutes} data-date={lastChange(g)}>{ordered && <span class="num" aria-hidden="true">{i + 1}</span>}<GuideItem guide={g} lang={lang} headingLevel={2} /></li>
+          <li data-tech={g.data.technologies.join('|')} data-level={g.data.level ?? ''} data-min={g.data.readMinutes} data-date={lastChange(g)}>{ordered && <span class="num" aria-hidden="true">{i + 1}</span>}<GuideItem guide={g} lang={lang} headingLevel={2} variant={ordered ? 'row' : 'card'} /></li>
         ))}
       </ol>
     ) : (
@@ -94,7 +94,7 @@ const showFilters = isCatalog && guides.length > 3;
   </script>
 )}
 <style>
-  .gfilters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; max-width: 820px; padding: 0 0 var(--s3); }
+  .gfilters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; max-width: 1000px; padding: 0 0 var(--s3); }
   .gfilters label { display: flex; flex-direction: column; flex: 1 1 160px; }
   .gcount { flex-basis: 100%; font-size: 14px; font-weight: 600; color: var(--text-2); }
   .crumb a { font-size: 13.5px; color: var(--muted); }
@@ -103,7 +103,9 @@ const showFilters = isCatalog && guides.length > 3;
   .pill:hover { border-color: var(--border-strong); color: var(--text); }
   .pill[aria-current] { background: var(--text); border-color: var(--text); color: var(--bg); }
   .n { font-size: 12px; opacity: 0.7; }
-  .list { list-style: none; margin: 0 0 var(--s8); padding: 0; max-width: 820px; border-bottom: 1px solid var(--border); }
+  .list { list-style: none; margin: 0 0 var(--s8); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 20px; }
+  .list li[hidden] { display: none; }
+  .list.ordered { display: block; max-width: 820px; border-bottom: 1px solid var(--border); }
   .list.ordered li { display: grid; grid-template-columns: 40px 1fr; align-items: start; border-top: 1px solid var(--border); }
   .list.ordered li :global(.row) { border-top: 0; }
   .num { padding-top: var(--s3); font: 650 22px var(--font-head); color: var(--primary); }
