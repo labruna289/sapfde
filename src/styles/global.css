@@ -218,8 +218,8 @@ kbd { display: inline-flex; align-items: center; min-width: 22px; height: 22px; 
 /* Architecture flow in guides: <figure class="flow-fig"><div class="flow" role="img" aria-label="…"><div>…</div><i>→</i><div>…</div></div><figcaption>…</figcaption></figure>
    Boxes can carry data-k="core|build|int|ai|data" for the category hue on the left edge. */
 .prose .flow-fig { margin: 1.6em 0 0; }
-.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; font-family: var(--font-body); }
-.flow > div { flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); }
+.flow { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; font-family: var(--font-body); }
+.flow > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); }
 .flow > div[data-k] { border-left: 3px solid var(--k); }
 .flow > div[data-k='core'] { --k: var(--c-core); } .flow > div[data-k='build'] { --k: var(--c-build); } .flow > div[data-k='int'] { --k: var(--c-int); }
 .flow > div[data-k='ai'] { --k: var(--c-ai); } .flow > div[data-k='data'] { --k: var(--c-data); }
@@ -228,7 +228,7 @@ kbd { display: inline-flex; align-items: center; min-width: 22px; height: 22px; 
 .flow > i { align-self: center; font-style: normal; font-size: 18px; color: var(--muted); }
 .prose .flow-fig figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
 :root[data-theme='dark'] .flow > div { background: var(--surface); }
-@media (max-width: 640px) { .flow { flex-direction: column; } .flow > i { transform: rotate(90deg); } }
+@media (max-width: 760px) { .flow { flex-direction: column; } .flow > i { transform: rotate(90deg); } }
 
 /* Decision tree: <ol class="decision"> */
 .prose ol.decision { list-style: none; padding: 0; counter-reset: q; }
