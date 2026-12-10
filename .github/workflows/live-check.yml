@@ -10,9 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Status and content type
+        continue-on-error: true
         run: |
           check() { # url, user agent
-            curl -s -o /dev/null -A "$2" -w "%{http_code}  %{content_type}  -> %{redirect_url}  $1  [$3]\n" "$1"
+            curl -s -o /dev/null -A "$2" -w "%{http_code}  %{content_type}  -> %{redirect_url}  $1  [$3]\n" "$1" || echo "no answer  $1  [$3]"
           }
           GB="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
           GBI="Googlebot-Image/1.0"

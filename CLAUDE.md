@@ -4,7 +4,7 @@ Instructions for any agent (Claude or another) that edits this repository.
 
 ## What this is
 
-sapfde.com is an independent publication of field guides for SAP Forward Deployed Engineers, in English and Spanish. It is a static Astro site deployed to Cloudflare Workers with static assets. Every push to `main` is deployed automatically.
+sapfde.com is an independent publication of field guides for SAP Forward Deployed Engineers, in English and Spanish. It is a static Astro site deployed to Cloudflare Workers with static assets. A tiny Worker (`worker/index.js`) 301-redirects every request that is not `https://sapfde.com` (http, www, fdesap.com, workers.dev). Every push to `main` is deployed automatically.
 
 ## Rules
 
