@@ -457,7 +457,7 @@ export const site = {
   cfAnalyticsNeedsConsent: true,
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX, public). Empty: no Google tag, no banner.
   // Google's tag loads only after the reader accepts analytics (Consent Mode v2, basic).
-  ga4MeasurementId: '',
+  ga4MeasurementId: 'G-JW82Y5W6EQ',
   // Google Search Console HTML-tag verification code. Empty: no tag.
   googleVerification: '',
 };
