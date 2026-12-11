@@ -22,7 +22,7 @@ gcloud config set project "$P" -q >/dev/null
 
 need=()
 enabled=$(gcloud services list --enabled --format='value(config.name)')
-for s in iam iamcredentials sts analyticsdata analyticsadmin searchconsole; do
+for s in iam iamcredentials sts analyticsdata analyticsadmin searchconsole siteverification; do
   grep -qx "$s.googleapis.com" <<<"$enabled" || need+=("$s.googleapis.com")
 done
 if ((${#need[@]})); then

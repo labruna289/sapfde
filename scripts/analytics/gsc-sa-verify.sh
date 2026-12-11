@@ -24,6 +24,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
+gcloud config set project "$P" -q >/dev/null 2>&1
+gcloud services list --enabled --format='value(config.name)' | grep -qx siteverification.googleapis.com \
+  || { echo "Enabling siteverification.googleapis.com"; gcloud services enable siteverification.googleapis.com; sleep 20; }
+
 gcloud iam service-accounts add-iam-policy-binding "$SA" -q \
   --role=roles/iam.serviceAccountTokenCreator --member="user:$ME" >/dev/null
 TOKEN=""
@@ -36,8 +40,10 @@ done
 H=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $P" -H "Content-Type: application/json")
 SITE="{\"site\":{\"type\":\"INET_DOMAIN\",\"identifier\":\"$DOMAIN\"}"
 
-TXT=$(curl -sf "${H[@]}" -X POST "https://www.googleapis.com/siteVerification/v1/token" \
-  -d "$SITE,\"verificationMethod\":\"DNS_TXT\"}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+code=$(curl -s -o /tmp/svt.json -w '%{http_code}' "${H[@]}" -X POST "https://www.googleapis.com/siteVerification/v1/token" \
+  -d "$SITE,\"verificationMethod\":\"DNS_TXT\"}")
+[ "$code" = 200 ] || { echo "Could not get a verification token (HTTP $code):"; sed -n 1,12p /tmp/svt.json; exit 1; }
+TXT=$(python3 -c 'import json;print(json.load(open("/tmp/svt.json"))["token"])')
 echo
 echo "Add this TXT record for $DOMAIN in Cloudflare DNS (name @), keeping the existing one:"
 echo "  $TXT"
@@ -54,6 +60,7 @@ code=$(curl -s -o /tmp/sv.json -w '%{http_code}' "${H[@]}" -X POST \
   "https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=DNS_TXT" -d "$SITE}")
 [ "$code" = 200 ] || { echo "Verification failed (HTTP $code):"; sed -n 1,10p /tmp/sv.json; exit 1; }
 echo "Domain verified for $SA."
-curl -sf "${H[@]}" -X PUT "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3A$DOMAIN" -o /dev/null
+code=$(curl -s -o /tmp/sc.json -w '%{http_code}' "${H[@]}" -X PUT "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3A$DOMAIN")
+[ "$code" = 200 ] || [ "$code" = 204 ] || { echo "Adding the property failed (HTTP $code):"; sed -n 1,10p /tmp/sc.json; exit 1; }
 echo "Search Console property sc-domain:$DOMAIN added for $SA."
 echo "GSC_SA_OK"
