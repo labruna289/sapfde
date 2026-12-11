@@ -451,7 +451,7 @@ export const site = {
   audience: { subscribers: '', monthlyReaders: '', openRate: '' },
   // Cloudflare Web Analytics site token (public, from the dashboard). Empty: no beacon.
   // Loaded only after the reader accepts analytics, unless cfAnalyticsNeedsConsent is false.
-  analyticsToken: '',
+  analyticsToken: '2cda957bab034c208de38360178cc08e',
   // Ask for consent before loading the Cloudflare beacon. Keep true unless legal advice says otherwise:
   // the beacon sets no cookies but still runs a script that reads information from the device.
   cfAnalyticsNeedsConsent: true,
