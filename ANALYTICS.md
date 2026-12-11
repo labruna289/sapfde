@@ -9,7 +9,7 @@ Cómo está montada la medición, qué falta por hacer a mano y cómo leer las e
 | Banner de consentimiento, Consent Mode v2 (básico), cargadores de GA4 y Cloudflare, eventos | `src/components/Analytics.astro` | Listo. Inactivo mientras `site.ga4MeasurementId` y `site.analyticsToken` estén vacíos |
 | Enlace "Cookie settings / Ajustes de cookies" en el pie | `src/layouts/Base.astro` | Aparece solo cuando hay una herramienta que necesita consentimiento |
 | Política de privacidad y tabla de cookies | `src/components/MoneyPages.astro` (aviso legal, `#privacy` y `#cookies`) | Se adapta sola a lo que esté activado |
-| Ajustes | `src/i18n.ts`, objeto `site`: `ga4MeasurementId`, `analyticsToken`, `cfAnalyticsNeedsConsent` | `analyticsToken` activo desde el 11-dic-2026; `ga4MeasurementId` vacío |
+| Ajustes | `src/i18n.ts`, objeto `site`: `ga4MeasurementId`, `analyticsToken`, `cfAnalyticsNeedsConsent` | Los dos activos desde el 11-dic-2026 |
 | Configuración de GA4 por API | `scripts/analytics/ga-setup.mjs` | Listo, sin ejecutar |
 | Search Console por API (TXT, verificación, propiedad, sitemap) | `scripts/analytics/gsc-setup.mjs` | Listo, sin ejecutar |
 | Sitio de Cloudflare Web Analytics por API | `scripts/analytics/cf-web-analytics-setup.mjs` | Listo, sin ejecutar |
@@ -109,3 +109,13 @@ Descarga el artefacto del informe y sube `report.json` y los CSV que quieras ana
 - Cuenta `2b21850407871fb061764b5b80be14b7`, zona `sapfde.com` (`f4b2cb1660da85283be9254121ed0d32`).
 - Ya existía un sitio de Web Analytics para `sapfde.com` (site tag `c97d30210f504b86bf17cdbd38b13c7d`, creado el 9-dic-2026) con **inyección automática activada**. Se ha reutilizado y se ha cambiado a "Habilitar con la instalación del snippet JS": el beacon lo carga ahora solo la web y solo tras el consentimiento. Comprobado en producción: sin consentimiento no hay ninguna petición a Cloudflare Insights; al aceptar, se cargan el beacon y `cdn-cgi/rum`.
 - Las 41 páginas vistas registradas entre el 9 y el 11 de diciembre se recogieron con la inyección automática, antes de que existiera el banner.
+
+## Google Search Console y GA4: estado (11 de diciembre de 2026)
+
+- **Search Console**: propiedad de dominio `sc-domain:sapfde.com`, verificada por DNS (registro TXT `google-site-verification=…` en Cloudflare; no borrarlo). Sitemap `https://sapfde.com/sitemap.xml` enviado y leído: estado correcto, 50 URL. Los informes de indexación y rendimiento se llenan en días.
+- **GA4**: cuenta **SAPFDE** (`420158306`), propiedad **SAPFDE Production** (`569286487`, hora de España, EUR), flujo web **SAPFDE Web** (`16528585181`) con Measurement ID `G-JW82Y5W6EQ`, activo en la web tras el consentimiento.
+  - Retención de eventos y usuarios: 14 meses. Google signals: desactivado. Correos de marketing de Google: desactivados. Compartir datos con Google para recomendaciones y modelos: desactivado (solo asistencia técnica).
+  - 11 dimensiones personalizadas de evento creadas (las de la tabla de eventos).
+  - Vinculado con Search Console (`sapfde.com`, flujo SAPFDE Web).
+  - Comprobado en producción: sin consentimiento no hay peticiones a Google ni cookies; al aceptar llegan `article_view`, `code_copy`, `page_view` al informe en tiempo real; al retirar el consentimiento se borran `_ga` y `_ga_JW82Y5W6EQ`.
+- **Pendiente**: marcar `newsletter_signup`, `job_apply_click` y `roadmap_completed` como eventos clave. GA4 solo deja hacerlo desde la lista de eventos cuando cada evento ha llegado al menos una vez (o con `ga-setup.mjs`).
