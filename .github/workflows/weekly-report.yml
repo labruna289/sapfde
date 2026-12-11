@@ -1,7 +1,8 @@
 # Weekly read-only statistics report (GA4, Search Console, Cloudflare Web Analytics).
 # Results stay inside GitHub: they are uploaded as a workflow artifact (JSON, CSV, Markdown) and
 # shown in the run summary. Nothing is emailed, posted or published.
-# Each source runs only when its secrets exist; see ANALYTICS.md.
+# Each source runs only when its credentials exist; see ANALYTICS.md. The IDs below are
+# identifiers, not credentials; the only secret Cloudflare needs is CF_ANALYTICS_API_TOKEN.
 name: Weekly report
 
 on:
@@ -28,11 +29,11 @@ jobs:
           node-version: 22
       - name: Build reports
         env:
-          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || '569286487' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || '2b21850407871fb061764b5b80be14b7' }}
+          CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG || 'c97d30210f504b86bf17cdbd38b13c7d' }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             node scripts/analytics/report.mjs --days "${{ github.event.inputs.days }}"
