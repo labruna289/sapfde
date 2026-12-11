@@ -134,7 +134,8 @@ async function cloudflare() {
     topPages: (c.pages ?? []).map((x) => ({ path: x.dimensions.requestPath, pageViews: x.count })),
     countries: (c.countries ?? []).map((x) => ({ country: x.dimensions.countryName, pageViews: x.count })),
     referrers: (c.referrers ?? []).map((x) => ({ host: x.dimensions.refererHost || '(direct)', pageViews: x.count })),
-    webVitalsP75: c.vitals?.[0] ? { samples: c.vitals[0].count, lcpMs: c.vitals[0].quantiles.largestContentfulPaintP75, inpMs: c.vitals[0].quantiles.interactionToNextPaintP75, cls: c.vitals[0].quantiles.cumulativeLayoutShiftP75, fcpMs: c.vitals[0].quantiles.firstContentfulPaintP75 } : null,
+    // The API returns timing quantiles in microseconds and -1 when there are no samples.
+    webVitalsP75: c.vitals?.[0] ? (() => { const q = c.vitals[0].quantiles, ms = (v) => (v == null || v < 0 ? null : Math.round(v / 1000)); return { samples: c.vitals[0].count, lcpMs: ms(q.largestContentfulPaintP75), inpMs: ms(q.interactionToNextPaintP75), cls: q.cumulativeLayoutShiftP75 < 0 ? null : q.cumulativeLayoutShiftP75, fcpMs: ms(q.firstContentfulPaintP75) }; })() : null,
   };
 }
 
@@ -181,7 +182,7 @@ const md = [
     '### Opportunities', '', ...sc.opportunities.slice(0, 10).map((r) => `- ${r.query}: ${r.impressions} impressions, CTR ${r.ctr}%, position ${r.position}`), '',
     `### Indexing problems (${sc.indexingProblems.length})`, '', ...sc.indexingProblems.map((r) => `- ${r.url}: ${r.error ?? `${r.verdict} ${r.coverageState}${r.canonicalMismatch ? ', Google chose a different canonical' : ''}`}`), ''] : []),
   ...(cf.status === 'ok' ? ['## Cloudflare Web Analytics', '', '| Metric | Current | Previous | Change |', '| --- | --- | --- | --- |', line('pageViews', cf.totals.pageViews), line('visits', cf.totals.visits), '',
-    cf.webVitalsP75 ? `Core Web Vitals p75: LCP ${cf.webVitalsP75.lcpMs} ms, INP ${cf.webVitalsP75.inpMs} ms, CLS ${cf.webVitalsP75.cls} (${cf.webVitalsP75.samples} samples).` : 'No Web Vitals samples.', ''] : []),
+    cf.webVitalsP75 ? `Core Web Vitals p75: LCP ${cf.webVitalsP75.lcpMs ?? '—'} ms, INP ${cf.webVitalsP75.inpMs ?? '—'} ms, CLS ${cf.webVitalsP75.cls ?? '—'} (${cf.webVitalsP75.samples} samples).` : 'No Web Vitals samples.', ''] : []),
 ].filter((x) => x != null).join('\n');
 writeFileSync(join(dir, 'summary.md'), md + '\n');
 console.log(`Report written to ${dir}`);

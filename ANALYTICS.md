@@ -9,7 +9,7 @@ Cómo está montada la medición, qué falta por hacer a mano y cómo leer las e
 | Banner de consentimiento, Consent Mode v2 (básico), cargadores de GA4 y Cloudflare, eventos | `src/components/Analytics.astro` | Listo. Inactivo mientras `site.ga4MeasurementId` y `site.analyticsToken` estén vacíos |
 | Enlace "Cookie settings / Ajustes de cookies" en el pie | `src/layouts/Base.astro` | Aparece solo cuando hay una herramienta que necesita consentimiento |
 | Política de privacidad y tabla de cookies | `src/components/MoneyPages.astro` (aviso legal, `#privacy` y `#cookies`) | Se adapta sola a lo que esté activado |
-| Ajustes | `src/i18n.ts`, objeto `site`: `ga4MeasurementId`, `analyticsToken`, `cfAnalyticsNeedsConsent` | Vacíos |
+| Ajustes | `src/i18n.ts`, objeto `site`: `ga4MeasurementId`, `analyticsToken`, `cfAnalyticsNeedsConsent` | `analyticsToken` activo desde el 11-dic-2026; `ga4MeasurementId` vacío |
 | Configuración de GA4 por API | `scripts/analytics/ga-setup.mjs` | Listo, sin ejecutar |
 | Search Console por API (TXT, verificación, propiedad, sitemap) | `scripts/analytics/gsc-setup.mjs` | Listo, sin ejecutar |
 | Sitio de Cloudflare Web Analytics por API | `scripts/analytics/cf-web-analytics-setup.mjs` | Listo, sin ejecutar |
@@ -101,5 +101,11 @@ Descarga el artefacto del informe y sube `report.json` y los CSV que quieras ana
 ## Qué no se ha podido verificar
 
 - Ninguna de las APIs se ha llamado con credenciales reales: el entorno donde se escribió esto no tenía acceso a cuentas de Google ni de Cloudflare. El informe se probó sin credenciales (marca cada fuente como "not configured") y con respuestas simuladas con la forma documentada de cada API.
-- La consulta GraphQL de Cloudflare (nodos `rumPageloadEventsAdaptiveGroups` y `rumWebVitalsEventsAdaptiveGroups`) sigue la documentación, pero sus nombres de campos deben confirmarse en la primera ejecución real; si algo falla, el informe lo muestra como error de esa fuente sin inventar cifras.
+- La consulta GraphQL de Cloudflare se ejecutó el 11 de diciembre de 2026 contra la cuenta real (desde la sesión del dashboard) y devolvió datos sin errores. Los tiempos de Web Vitals llegan en microsegundos y `-1` significa sin muestras; el informe los convierte a milisegundos. Falta probarla con el token de solo lectura en GitHub Actions.
 - Los datos de Search Console llegan con unos dos días de retraso.
+
+## Cloudflare Web Analytics: estado (11 de diciembre de 2026)
+
+- Cuenta `2b21850407871fb061764b5b80be14b7`, zona `sapfde.com` (`f4b2cb1660da85283be9254121ed0d32`).
+- Ya existía un sitio de Web Analytics para `sapfde.com` (site tag `c97d30210f504b86bf17cdbd38b13c7d`, creado el 9-dic-2026) con **inyección automática activada**. Se ha reutilizado y se ha cambiado a "Habilitar con la instalación del snippet JS": el beacon lo carga ahora solo la web y solo tras el consentimiento. Comprobado en producción: sin consentimiento no hay ninguna petición a Cloudflare Insights; al aceptar, se cargan el beacon y `cdn-cgi/rum`.
+- Las 41 páginas vistas registradas entre el 9 y el 11 de diciembre se recogieron con la inyección automática, antes de que existiera el banner.
