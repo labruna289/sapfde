@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # GitHub OIDC token for Google Workload Identity Federation (no keys stored)
 
 jobs:
   report:
@@ -27,10 +28,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Google: keyless. This repository's main branch may act as the read-only service account
+      # sapfde-report (see scripts/analytics/gcp-setup.sh). The access token lasts one hour.
+      - name: Google credentials
+        id: google
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/763518139110/locations/global/workloadIdentityPools/github/providers/sapfde-repo
+          service_account: sapfde-report@sapfde-analytics.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
       - name: Build reports
         env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || '569286487' }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || '2b21850407871fb061764b5b80be14b7' }}
           CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG || 'c97d30210f504b86bf17cdbd38b13c7d' }}
