@@ -21,7 +21,7 @@ technologies:
   - "SAP BTP"
 prerequisites:
   - "Experiencia en un puesto SAP o de software"
-  - "Qué hace de verdad un SAP Forward Deployed Engineer"
+  - "¿Qué hace realmente un SAP Forward Deployed Engineer?"
 objectives:
   - "Elegir el camino que parte de tu perfil y saber qué añadir"
   - "Construir dos o tres proyectos de portfolio con datos sintéticos"
@@ -42,7 +42,7 @@ history:
     note: Primera publicación.
 ---
 
-Noventa días bastan para aprender los hábitos que piden los puestos de FDE y demostrarlos en un portfolio pequeño. No es una promesa de empleo: contratar depende del mercado, de dónde vivas, de tu experiencia y de los puestos abiertos en ese momento. Lo que sí promete el plan es que, al final, podrás enseñar software que funciona, construido por ti, y explicar cada decisión que hay dentro.
+Noventa días bastan para aprender los hábitos que piden los puestos de FDE y demostrarlos en un portfolio pequeño. Si todavía estás decidiendo si el trabajo encaja contigo, empieza por [qué hace realmente un SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/). No es una promesa de empleo: contratar depende del mercado, de dónde vivas, de tu experiencia y de los puestos abiertos en ese momento. Lo que sí promete el plan es que, al final, podrás enseñar software que funciona, construido por ti, y explicar cada decisión que hay dentro.
 
 El plan cuenta con una hora al día entre semana y una sesión más larga el fin de semana. Ajusta el ritmo; mantén el orden.
 

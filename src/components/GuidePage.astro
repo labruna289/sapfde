@@ -45,6 +45,9 @@ const jsonLd = [
     description: d.description,
     inLanguage: lang,
     url,
+    mainEntityOfPage: url,
+    isPartOf: { '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, name: BRAND },
+    ...(d.about.length && { about: d.about.map((name) => ({ '@type': 'Thing', name })) }),
     image: new URL(hasOg ? ogPath : `/og-${lang}.png`, Astro.site).href,
     datePublished: published.toISOString(),
     dateModified: (updated ?? published).toISOString(),
@@ -52,7 +55,7 @@ const jsonLd = [
       ? { '@type': 'Organization', name: `${BRAND} Editorial`, url: new URL(by.href, Astro.site).href }
       : { '@type': 'Person', name: by.name, ...(by.hasProfile && { url: new URL(by.href, Astro.site).href }) },
     ...(d.level && { proficiencyLevel: d.level === 'beginner' ? 'Beginner' : 'Expert' }),
-    ...(d.technologies.length && { keywords: d.technologies.join(', ') }),
+    ...((d.about.length || d.technologies.length) && { keywords: [...d.about, ...d.technologies].join(', ') }),
     publisher: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: BRAND, url: new URL('/', Astro.site).href, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href } },
   },
 

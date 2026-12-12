@@ -76,7 +76,7 @@ for (const [feed, prefix] of [['rss.xml', '/guides/'], ['es/rss.xml', '/es/guias
 
 // Home pages: titles, descriptions, site name data, hreflang pairs and icons
 const head = (p) => readFileSync(join(DIST, p), 'utf8');
-for (const [p, lang, title, other] of [['index.html', 'en', 'SAPFDE | SAP Engineering, AI &amp; Data', '/es/'], ['es/index.html', 'es', 'SAPFDE | Ingeniería SAP, IA y Datos', '/']]) {
+for (const [p, lang, title, other] of [['index.html', 'en', 'SAPFDE | SAP Forward Deployed Engineering, AI &amp; Data', '/es/'], ['es/index.html', 'es', 'SAPFDE | SAP Forward Deployed Engineering, IA y datos', '/']]) {
   const h = head(p);
   if (!h.includes(`<html lang="${lang}"`)) fail(`${p}: lang is not ${lang}`);
   if (!h.includes(`<title>${title}</title>`)) fail(`${p}: unexpected <title>`);
@@ -92,6 +92,24 @@ for (const icon of ['favicon.ico', 'favicon.svg', 'favicon-32x32.png', 'favicon-
   if (!existsSync(join(DIST, icon))) fail(`missing ${icon}`);
 }
 if (/Disallow:\s*\/\s*$/m.test(head('robots.txt'))) fail('robots.txt blocks the site');
+for (const icon of ['icon-512.png', 'icon-maskable-512.png', 'site.webmanifest']) {
+  if (!existsSync(join(DIST, icon))) fail(`missing ${icon}`);
+}
+
+// The FDE article is the main landing page for "SAP Forward Deployed Engineer" searches.
+for (const [p, title, url] of [
+  ['guides/what-an-sap-fde-does/index.html', 'What Does a SAP Forward Deployed Engineer Actually Do?', `${SITE}/guides/what-an-sap-fde-does/`],
+  ['es/guias/que-hace-un-sap-fde/index.html', '¿Qué hace realmente un SAP Forward Deployed Engineer?', `${SITE}/es/guias/que-hace-un-sap-fde/`],
+]) {
+  const h = head(p);
+  if (!h.includes(`<title>${title} | SAPFDE</title>`)) fail(`${p}: unexpected <title>`);
+  if (/name="robots" content="noindex/.test(h)) fail(`${p}: noindex on the FDE article`);
+  if (!locs.includes(url)) fail(`${p}: not in the sitemap`);
+  const ld = attr(h, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((b) => JSON.parse(b));
+  const art = ld.find((x) => x['@type'] === 'TechArticle');
+  if (!art || art.headline !== title || !art.about?.some((a) => a.name === 'SAP Forward Deployed Engineer')) fail(`${p}: Article structured data incomplete`);
+  if (!ld.some((x) => x['@type'] === 'BreadcrumbList')) fail(`${p}: BreadcrumbList missing`);
+}
 
 console.log(`${pages.length} pages, ${locs.length} sitemap URLs checked.`);
 if (problems.length) {

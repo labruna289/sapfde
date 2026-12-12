@@ -1,6 +1,6 @@
 ---
-title: Qué hace de verdad un SAP Forward Deployed Engineer
-description: Qué piden las ofertas de la propia SAP, cómo avanza el trabajo desde el discovery hasta el traspaso y un caso sintético que muestra cada paso, incluido cómo un servicio CAP consulta una API remota de S/4HANA.
+title: ¿Qué hace realmente un SAP Forward Deployed Engineer?
+description: Descubre qué hace un SAP Forward Deployed Engineer, en qué se diferencia de consultores y arquitectos y qué habilidades técnicas importan más.
 lang: es
 slug: que-hace-un-sap-fde
 translationKey: what-an-sap-fde-does
@@ -15,6 +15,9 @@ readMinutes: 16
 featured: true
 leadDiagram: true
 level: beginner
+about:
+  - "SAP Forward Deployed Engineer"
+  - "Forward Deployed Engineering"
 technologies:
   - "SAP BTP"
   - "CAP"

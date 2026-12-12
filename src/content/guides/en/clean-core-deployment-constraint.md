@@ -53,7 +53,7 @@ history:
 | Governance | Rules are checked automatically and exceptions are recorded | Rules exist on paper and drift |
 | Technical debt | Known, measured and reduced on a plan | Unknown until the next upgrade finds it |
 
-An FDE touches most of these. A side-by-side service with its own database is an integration and data decision, not only an extensibility one; an agent with write access is a process and governance decision.
+An [SAP Forward Deployed Engineer](/guides/what-an-sap-fde-does/) touches most of these. A side-by-side service with its own database is an integration and data decision, not only an extensibility one; an agent with write access is a process and governance decision.
 
 ## SAP's clean core levels
 

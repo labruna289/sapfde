@@ -17,7 +17,7 @@ technologies:
   - "SAP BTP"
   - "S/4HANA APIs"
 prerequisites:
-  - "What an SAP Forward Deployed Engineer actually does"
+  - "What Does a SAP Forward Deployed Engineer Actually Do?"
 objectives:
   - "Decide which role, or combination of roles, fits a given problem"
   - "Define acceptance criteria, metrics and dependencies before an FDE starts"
@@ -33,7 +33,7 @@ history:
     note: First published.
 ---
 
-An FDE is useful when a business problem needs working software built inside your landscape and someone has to own it from discovery to handover. That is a narrower case than "we have an SAP problem". This guide helps you decide whether that is your case, which other roles you need alongside, and what to have ready before anyone starts.
+An FDE is useful when a business problem needs working software built inside your landscape and someone has to own it from discovery to handover. That is a narrower case than "we have an SAP problem". For the engineer's view of the job, see [what a SAP Forward Deployed Engineer does day to day](/guides/what-an-sap-fde-does/). This guide helps you decide whether that is your case, which other roles you need alongside, and what to have ready before anyone starts.
 
 ## Roles compared
 

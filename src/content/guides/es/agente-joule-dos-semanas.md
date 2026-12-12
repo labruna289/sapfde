@@ -20,7 +20,7 @@ technologies:
 prerequisites:
   - "Una global account de SAP BTP con entitlements de Joule y SAP Build"
   - "Un problema de negocio acotado y un responsable de negocio para él"
-  - "Qué hace de verdad un SAP Forward Deployed Engineer, o contexto equivalente"
+  - "Contexto sobre el puesto de FDE, por ejemplo de “¿Qué hace realmente un SAP Forward Deployed Engineer?”"
 objectives:
   - "Saber de qué productos, suscripciones e identidad depende un agente Joule"
   - "Construir un primer agente con herramientas de lectura y luego una acción con aprobación humana"

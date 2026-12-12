@@ -1,5 +1,6 @@
 {
-  "name": "SAPFDE | SAP Engineering, AI & Data",
+  "name": "SAPFDE | SAP Forward Deployed Engineering, AI & Data",
+  "description": "Independent publication about SAP Forward Deployed Engineering, AI and data.",
   "short_name": "SAPFDE",
   "start_url": "/",
   "display": "browser",

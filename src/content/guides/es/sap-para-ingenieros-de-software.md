@@ -135,6 +135,8 @@ Los cambios de código ABAP y de configuración pasan de un sistema a otro en **
 - El equipo de **Basis** opera los sistemas SAP, los usuarios y los transportes.
 - Los **key users** son personas de negocio que saben cómo funciona de verdad el proceso en el día a día. Habla con ellos pronto.
 
+Si entras como [SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/), trabajarás con todos ellos: el puesto está entre el proceso del cliente y el código que entregas.
+
 ## Tu primera semana
 
 1. Pregunta en qué proceso está el problema, quién es el key user y en qué edición y versión trabajas.

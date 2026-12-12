@@ -121,7 +121,7 @@ const allRoadmaps: Roadmap[] = [
         title: { en: 'Learn the SAP vocabulary', es: 'Aprende el vocabulario SAP' },
         summary: { en: 'Business processes, business objects, clients, landscapes and transports.', es: 'Procesos de negocio, objetos de negocio, mandantes, landscapes y transportes.' },
         skills: { en: ['Order to cash', 'Business objects', 'System landscape and transports'], es: ['Order to cash', 'Objetos de negocio', 'Landscape de sistemas y transportes'] },
-        guides: ['sap-for-software-engineers'],
+        guides: ['sap-for-software-engineers', 'what-an-sap-fde-does'],
       },
       {
         id: 'read-api', after: ['vocabulary'], weeks: 1,

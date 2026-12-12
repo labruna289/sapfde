@@ -33,6 +33,8 @@ const guides = defineCollection({
     // Short lists shown in the guide header. Leave out when you have nothing real to say.
     prerequisites: z.array(z.string()).default([]),
     technologies: z.array(z.string()).default([]),
+    // Main subjects of the guide, for structured data (schema.org `about`). Not shown on the page.
+    about: z.array(z.string()).default([]),
     objectives: z.array(z.string()).default([]),
     // Official documentation the guide relies on. Only pages you have actually checked.
     references: z.array(z.object({ title: z.string(), url: z.url() })).default([]),

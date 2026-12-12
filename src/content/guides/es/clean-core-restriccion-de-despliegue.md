@@ -53,7 +53,7 @@ history:
 | Gobierno | Las reglas se comprueban automáticamente y las excepciones se registran | Reglas que existen en papel y se van desviando |
 | Deuda técnica | Conocida, medida y reducida con un plan | Desconocida hasta que la próxima actualización la encuentra |
 
-Un FDE toca casi todas. Un servicio side-by-side con su propia base de datos es una decisión de integración y de datos, no solo de extensibilidad; un agente con permiso de escritura es una decisión de procesos y de gobierno.
+Un [SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/) toca casi todas. Un servicio side-by-side con su propia base de datos es una decisión de integración y de datos, no solo de extensibilidad; un agente con permiso de escritura es una decisión de procesos y de gobierno.
 
 ## Los niveles clean core de SAP
 

@@ -135,6 +135,8 @@ Changes to ABAP code and configuration move between those systems in **transport
 - The **Basis** team runs the SAP systems, users and transports.
 - **Key users** are business people who know how the process really works day to day. Talk to them early.
 
+If you join as a [SAP Forward Deployed Engineer](/guides/what-an-sap-fde-does/), you work with all of them: the role sits between the customer's process and the code you ship.
+
 ## Your first week
 
 1. Ask which process the problem sits in, who the key user is, and which edition and release you are on.
