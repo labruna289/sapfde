@@ -37,11 +37,11 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">{t.home.eyebrow}</p>
-      <h1 class:list={['h-display hero-title', { long: t.home.titleB.length > 20 }]}><span>{t.home.titleA}</span> <span class="hl">{t.home.titleB}</span></h1>
+      <h1 class="h-display hero-title"><span>{t.home.titleA}</span> <span class="hl">{t.home.titleB}</span></h1>
       <p class="lead">{t.home.text}</p>
       <div class="ctas">
-        <a href={r.guide} class="btn btn-primary btn-lg">{t.home.cta1}<Icon name="arrow-right" size={16} class="arr" /></a>
-        <a href="#paths" class="btn btn-secondary btn-lg cta2">{t.home.cta2}</a>
+        <a href={r.roadmaps} class="btn btn-primary btn-lg">{t.home.cta1}<Icon name="arrow-right" size={16} class="arr" /></a>
+        <a href={r.guide} class="btn btn-secondary btn-lg cta2">{t.home.cta2}</a>
       </div>
     </div>
     <div class="hero-art"><HeroDiagram lang={lang} /></div>
@@ -210,9 +210,9 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   .hero { padding: var(--hero-y) 0; border-bottom: 1px solid var(--border); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--s6); align-items: center; }
   .hero-copy { display: flex; flex-direction: column; gap: var(--s2); }
-  .hero-title { font-size: clamp(36px, 4.4vw, 62px); }
+  .hero-title { font-size: clamp(34px, 3.9vw, 54px); }
   .hero-title span { display: block; }
-  .hero-title.long { font-size: clamp(34px, 4.3vw, 54px); }
+  .hero-title .hl { text-wrap: balance; }
   .hl { color: var(--primary); }
   .hero-copy .lead { max-width: 480px; }
   .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--s1); }
@@ -223,7 +223,7 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
   @media (max-width: 720px) {
     .hero { padding: var(--s4) 0 var(--s5); }
     .hero-copy { gap: 12px; }
-    .hero-title { font-size: clamp(34px, 10.5vw, 44px); }
+    .hero-title { font-size: clamp(30px, 8.6vw, 40px); letter-spacing: -0.03em; }
     .hero-copy .lead { font-size: 16.5px; }
     .hero-art { display: none; }
     .cta2 { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
