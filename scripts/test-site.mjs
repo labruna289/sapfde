@@ -76,7 +76,7 @@ for (const [feed, prefix] of [['rss.xml', '/guides/'], ['es/rss.xml', '/es/guias
 
 // Home pages: titles, descriptions, site name data, hreflang pairs and icons
 const head = (p) => readFileSync(join(DIST, p), 'utf8');
-for (const [p, lang, title, other] of [['index.html', 'en', 'SAPFDE | SAP Forward Deployed Engineering, AI &amp; Data', '/es/'], ['es/index.html', 'es', 'SAPFDE | SAP Forward Deployed Engineering, IA y datos', '/']]) {
+for (const [p, lang, title, other] of [['index.html', 'en', 'Become an SAP Forward Deployed Engineer | SAPFDE', '/es/'], ['es/index.html', 'es', 'Conviértete en SAP Forward Deployed Engineer | SAPFDE', '/']]) {
   const h = head(p);
   if (!h.includes(`<html lang="${lang}"`)) fail(`${p}: lang is not ${lang}`);
   if (!h.includes(`<title>${title}</title>`)) fail(`${p}: unexpected <title>`);
@@ -92,6 +92,9 @@ for (const icon of ['favicon.ico', 'favicon.svg', 'favicon-32x32.png', 'favicon-
   if (!existsSync(join(DIST, icon))) fail(`missing ${icon}`);
 }
 if (/Disallow:\s*\/\s*$/m.test(head('robots.txt'))) fail('robots.txt blocks the site');
+// Only the current SAPFDE mark is served: the retired logos stay out of the deployed site.
+if (existsSync(join(DIST, 'brand'))) fail('dist/brand exists: retired logos must not be deployed');
+if (pages.some((p) => /\/brand\/logo-|logo-classic/.test(readFileSync(p, 'utf8')))) fail('a page references a retired logo');
 for (const icon of ['icon-512.png', 'icon-maskable-512.png', 'site.webmanifest']) {
   if (!existsSync(join(DIST, icon))) fail(`missing ${icon}`);
 }

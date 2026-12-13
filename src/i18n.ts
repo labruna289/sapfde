@@ -5,9 +5,9 @@ export type Lang = 'en' | 'es';
 
 const en = {
   seo: {
-    homeTitle: 'SAPFDE | SAP Forward Deployed Engineering, AI & Data',
-    homeDescription: 'The independent hub for SAP Forward Deployed Engineers: technical articles, hands-on roadmaps and real career opportunities in SAP engineering, AI and data.',
-    ogTagline: 'SAP Engineering, AI & Data',
+    homeTitle: 'Become an SAP Forward Deployed Engineer | SAPFDE',
+    homeDescription: 'Become an SAP Forward Deployed Engineer. Master SAP, AI and data with technical articles, practical roadmaps and career opportunities.',
+    ogTagline: 'Become an SAP Forward Deployed Engineer.',
   },
   tagline: 'Field guides for SAP Forward Deployed Engineers',
   otherLang: 'Español',
@@ -207,9 +207,9 @@ type Strings = typeof en;
 
 const es: Strings = {
   seo: {
-    homeTitle: 'SAPFDE | SAP Forward Deployed Engineering, IA y datos',
-    homeDescription: 'El hub independiente para SAP Forward Deployed Engineers: artículos técnicos, itinerarios prácticos y oportunidades profesionales reales en ingeniería SAP, IA y datos.',
-    ogTagline: 'Ingeniería SAP, IA y Datos',
+    homeTitle: 'Conviértete en SAP Forward Deployed Engineer | SAPFDE',
+    homeDescription: 'Aprende ingeniería SAP, inteligencia artificial y datos con artículos técnicos, itinerarios prácticos y oportunidades profesionales para convertirte en FDE.',
+    ogTagline: 'Conviértete en un SAP Forward Deployed Engineer.',
   },
   tagline: 'Guías de campo para SAP Forward Deployed Engineers',
   otherLang: 'English',
@@ -244,7 +244,7 @@ const es: Strings = {
   level: { beginner: 'Inicial', intermediate: 'Intermedio', advanced: 'Avanzado' },
   home: {
     eyebrow: 'El hub independiente de SAP FDE',
-    titleA: 'Conviértete en SAP',
+    titleA: 'Conviértete en un SAP',
     titleB: 'Forward Deployed Engineer.',
     text: 'Domina la ingeniería SAP, la IA y los datos con artículos técnicos, itinerarios prácticos y oportunidades profesionales reales.',
     cta1: 'Empieza tu camino',

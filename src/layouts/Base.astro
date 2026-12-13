@@ -40,7 +40,7 @@ const isHome = Astro.url.pathname === r.home;
 const siteUrl = new URL('/', Astro.site).href;
 const siteLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${siteUrl}#website`, name: BRAND, alternateName: 'SAP FDE', url: siteUrl, description, inLanguage: ['en', 'es'], publisher: { '@id': `${siteUrl}#organization` } },
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}#organization`, name: BRAND, url: siteUrl, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href, width: 512, height: 512 }, sameAs: [site.repo] },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}#organization`, name: BRAND, alternateName: 'SAP FDE', slogan: t.home.eyebrow, url: siteUrl, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href, width: 512, height: 512 }, sameAs: [site.repo] },
 ];
 const ld = [...(isHome ? siteLd : []), ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
 const topics = await liveTopics(lang);
