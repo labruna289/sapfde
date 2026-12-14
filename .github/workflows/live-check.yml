@@ -22,6 +22,14 @@ jobs:
           done
           for p in /favicon.ico /favicon-48x48.png /og-en.png; do check "https://sapfde.com$p" "$GBI" Googlebot-Image; done
           for u in http://sapfde.com/ https://www.sapfde.com/ http://www.sapfde.com/ https://fdesap.com/ https://www.fdesap.com/; do check "$u" "$GB" redirect; done
+      - name: Redirects (hops to the final URL; expect exactly 1 and a 200)
+        continue-on-error: true
+        run: |
+          for u in http://sapfde.com/guides/ http://www.sapfde.com/guides https://www.sapfde.com/es/guias/ https://sapfde.com/guides https://sapfde.com/es http://www.sapfde.com/how-we-verify https://sapfde.com/es/como-verificamos/ http://sapfde.com/rss.xml; do
+            curl -s -o /dev/null -L -A "Googlebot" -w "%{num_redirects} hop(s)  %{http_code}  $u -> %{url_effective}\n" "$u" || echo "no answer  $u"
+          done
+          echo "== Robots headers"
+          for p in /rss.xml /es/rss.xml /search/ /topics/data/; do printf "%s  " "$p"; curl -sI "https://sapfde.com$p" | grep -i '^x-robots-tag' || echo "(no X-Robots-Tag)"; done
       - name: Home page head (as served)
         run: |
           for p in / /es/; do

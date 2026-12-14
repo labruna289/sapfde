@@ -17,3 +17,9 @@
   Cache-Control: public, max-age=86400
 /apple-touch-icon.png
   Cache-Control: public, max-age=86400
+
+# Feeds work for readers but are not search results.
+/rss.xml
+  X-Robots-Tag: noindex
+/es/rss.xml
+  X-Robots-Tag: noindex

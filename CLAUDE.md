@@ -4,7 +4,7 @@ Instructions for any agent (Claude or another) that edits this repository.
 
 ## What this is
 
-sapfde.com is an independent publication of field guides for SAP Forward Deployed Engineers, in English and Spanish. It is a static Astro site deployed to Cloudflare Workers with static assets. A tiny Worker (`worker/index.js`) 301-redirects every request that is not `https://sapfde.com` (http, www, fdesap.com, workers.dev). Every push to `main` is deployed automatically.
+sapfde.com is an independent publication of field guides for SAP Forward Deployed Engineers, in English and Spanish. It is a static Astro site deployed to Cloudflare Workers with static assets. A tiny Worker (`worker/index.js`) sends every non-canonical URL to its final address in one 301: http, www, fdesap.com, workers.dev, page paths without the trailing slash, and retired pages (its `MOVED` map; there is no `_redirects` file). Every push to `main` is deployed automatically.
 
 ## Rules
 
@@ -39,6 +39,12 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
 - Feeds: `/rss.xml` (English) and `/es/rss.xml` (Spanish).
 - Analytics: see `ANALYTICS.md`. Never load an analytics script outside `src/components/Analytics.astro` (it waits for consent); `npm test` fails if a page does. Business events go through `document.dispatchEvent(new CustomEvent('sapfde:track', …))` and carry no personal data.
 - Editorial backlog: `EDITORIAL-BACKLOG.md`. Roadmaps with `published: false` in `src/data/roadmaps.ts` are prepared but not built.
+- Indexing rules (enforced by `npm test` via `scripts/test-indexing.mjs`; the sitemap in `src/pages/sitemap.xml.ts` follows the same rules):
+  - Published guides: indexable. Drafts are not built at all.
+  - Topic pages: indexable when the language has at least one published guide in the topic; otherwise `noindex` and out of the sitemap (`GuideList.astro`, `liveTopics`).
+  - Advertise and post-a-role: `noindex` until `site.salesEmail` is set (`commerceOpen`), then indexable and in the sitemap.
+  - Search pages: always `noindex`. RSS feeds: served normally with `X-Robots-Tag: noindex` (`public/_headers`), never in the sitemap.
+  - Every indexable page has a self canonical and reciprocal hreflang; internal links end in `/`.
 - Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
 
