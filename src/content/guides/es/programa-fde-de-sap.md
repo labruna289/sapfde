@@ -24,13 +24,14 @@ objectives:
   - "Saber qué ha dicho SAP en público sobre sus equipos FDE y qué no"
   - "Elegir una vía realista de entrada y saber qué enseñar al presentarte"
 references:
+  - { title: "Accenture Newsroom: FDE program with SAP (8 June 2026)", url: "https://newsroom.accenture.com/blogs/2026/accenture-launches-forward-deployed-engineering-program-with-sap" }
   - { title: "SAP News: Industry AI and forward-deployed engineering (13 October 2026)", url: "https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/" }
   - { title: "SAP News: el nuevo portfolio Industry AI de SAP (17 de agosto de 2026)", url: "https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/" }
   - { title: "SAP Careers: Forward Deployed Data Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/" }
   - { title: "SAP Careers: Forward Deployed Application/ML Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-ApplicationML-Engineering-Expert-KA-560066/1398927533/" }
 ---
 
-No hay un único "programa FDE de SAP" con un formulario para apuntarse. Quien lo busca suele referirse a una de estas tres cosas: los equipos de forward deployed engineering que SAP ha creado dentro de su organización Industry AI, los programas que algunos partners llevan junto con SAP o los partners de SAP que venden servicios "FDE" con su propio nombre. Esta guía separa las tres, cuenta qué se sabe en público de cada una y termina con las vías de entrada que existen hoy. Si quieres entender primero el trabajo, empieza por [qué hace realmente un SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/).
+Los anuncios públicos de SAP revisados para esta guía no identifican un único programa de formación FDE con inscripción abierta. Quien lo busca suele referirse a una de estas tres cosas: los equipos de forward deployed engineering que SAP ha creado dentro de su organización Industry AI, los programas que algunos partners llevan junto con SAP o los partners de SAP que venden servicios "FDE" con su propio nombre. Esta guía separa las tres, cuenta qué se sabe en público de cada una y termina con las vías de entrada que existen hoy. Si quieres entender primero el trabajo, empieza por [qué hace realmente un SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/).
 
 ## 1. Los equipos FDE de la propia SAP
 
@@ -88,7 +89,7 @@ Hay tres vías realistas, y no son excluyentes.
 
 Elijas la vía que elijas, enseña trabajo, no certificados. Un proyecto pequeño y con tests sobre SAP BTP que lea APIs reales de SAP pesa más que otra insignia de curso. Por lo que hemos podido encontrar, SAP no ha publicado ninguna certificación para sus puestos FDE. Buenos puntos de partida:
 
-- [Crear una app CAP desde cero](/es/guias/crear-una-app-cap-desde-cero/), con su ejemplo probado
+- [SAP CAP frente a RAP](/es/guias/cap-o-rap/), con un ejemplo CAP probado
 - Los [itinerarios para SAP Forward Deployed Engineers](/es/itinerarios/), que enlazan cada paso con una guía o un proyecto práctico
 - [Tu primer agente de SAP Joule](/es/guias/agente-joule-dos-semanas/), para la parte de IA
 

@@ -132,3 +132,18 @@ Responde a la búsqueda "sap fde program" (6 impresiones, posición 7,3 en Searc
 
 Antes de publicar: enlaza a `building-a-cap-app-from-scratch` / `crear-una-app-cap-desde-cero`, que sigue en borrador. Publica esa guía antes o quita el enlace; `npm test` falla si una página publicada enlaza a una que no existe.
 
+
+## Revisión documental asistida por IA — 15 de diciembre de 2026
+
+El propietario no tiene que revisar personalmente el contenido. Esta revisión independiente asistida por IA contrasta afirmaciones concretas con fuentes primarias, no sustituye pruebas de activación en sistemas SAP ni equivale a experiencia de producción. Las marcas históricas «Pendiente» se conservan hasta completar la revisión integral de cada guía.
+
+| Tema (EN y ES) | Evidencia contrastada | Resultado |
+| --- | --- | --- |
+| CAP/RAP | https://cap.cloud.sap/docs/node.js/cds-tx ; https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model | Confirmados ACID local, ausencia de atomicidad distribuida y RAP en BTP ABAP environment. Código RAP no activado. |
+| Clean Core | https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487 ; https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad | Confirmados niveles A–D y variantes ATC. |
+| FDE y programa FDE | https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/ ; https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/ ; https://newsroom.accenture.com/blogs/2026/accenture-launches-forward-deployed-engineering-program-with-sap | Confirmados equipos FDE y programa del partner; diferenciados los anuncios empresariales de una vía pública de formación. |
+| Joule | https://developers.sap.com/tutorials/joulestudio-agent-create ; https://news.sap.com/2026/05/new-joule-studio-enterprise-scale-agentic-development/ ; https://news.sap.com/2026/10/sap-teched-ai-developers-build-what-matters-autonomous-execution/ | Aclarada la edición clásica y actualizada la promoción de runtime para clientes seleccionados. No se ha ejecutado un tenant. |
+| CDS analítico (borrador) | https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/creating-your-first-analytical-query ; https://developers.sap.com/tutorials/abap-environment-analytics | Confirmado el enfoque de query analítica e InA para SAC. Código concreto no activado. |
+| SAP para ingenieros | https://developers.sap.com/tutorials/s4sdk-odata-service-cloud-foundry/ | Confirmada la necesidad de API key para el sandbox Business Partner. Petición propia no ejecutada. |
+
+Las guías de carrera contienen recomendaciones editoriales, no garantías de contratación. Los cuatro temas en borrador conservan su estado; no se ha certificado su ejecución ni se ha completado una revisión frase a frase de todos los artículos.

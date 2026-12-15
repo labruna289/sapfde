@@ -8,7 +8,7 @@ slug: agente-joule-dos-semanas
 translationKey: joule-agent-two-weeks
 status: published
 date: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-15
 author: editor
 topic: agents
 featured: true
@@ -28,6 +28,7 @@ objectives:
   - "Construir un primer agente con herramientas de lectura y luego una acción con aprobación humana"
   - "Evaluarlo, desplegarlo y monitorizarlo, y saber qué partes validar en tu propio tenant"
 references:
+  - { title: "SAP News: SAP TechEd 2026 — Joule Studio updates (October 2026)", url: "https://news.sap.com/2026/10/sap-teched-ai-developers-build-what-matters-autonomous-execution/" }
   - { title: "SAP Developers: crear un agente Joule en Joule Studio (tutorial)", url: "https://developers.sap.com/tutorials/joulestudio-agent-create.html" }
   - { title: "SAP Learning: requisitos para tu primer diseño en Joule Studio", url: "https://learning.sap.com/courses/introducing-joule-studio-in-sap-build/launching-your-first-design-in-joule-studio" }
   - { title: "SAP Architecture Center: ampliar Joule con Joule Studio", url: "https://architecture.learning.sap.com/docs/ref-arch/ff07b1" }
@@ -36,6 +37,8 @@ references:
   - { title: "SAP: Joule Studio, agent builder", url: "https://www.sap.com/products/technology-platform/joule-studio-agent-builder.html" }
   - { title: "SAP Business Accelerator Hub: API Business Partner (A2X)", url: "https://api.sap.com/api/API_BUSINESS_PARTNER" }
 history:
+  - date: 2026-12-15
+    note: Aclarado el alcance de la edición clásica y actualizadas las condiciones anunciadas en TechEd.
   - date: 2026-12-10
     note: Nuevo título y reescrita como guía de implementación. Añade arquitectura, productos y suscripciones, configuración, conectividad, acciones, grounding, seguridad, aprobación humana, evaluación, despliegue, monitorización y limitaciones. El plan de dos semanas pasa a presentarse como una estimación.
   - date: 2026-12-09
@@ -75,7 +78,7 @@ El material de formación de SAP para Joule Studio enumera estos requisitos:
 
 Los requisitos de Joule añaden restricciones que conviene conocer antes de diseñar: una suscripción de Joule se integra con un solo tenant de producto SAP, Joule y SAP Build Work Zone tienen que estar en la misma subaccount, y los dominios de Identity Authentication tienen que coincidir entre el producto SAP y la subaccount.
 
-<aside class="callout note"><p><strong>Licencias y entitlements.</strong> A qué tiene derecho tu cliente depende de su contrato: Joule, SAP Build, AI units y cualquier consumo de runtime. El anuncio de SAP de mayo de 2026 ofrece acceso gratuito en tiempo de diseño al nuevo Joule Studio hasta finales de 2026, con límites de uso razonable, y no dice nada del precio del runtime. No estimes costes a partir de blogs; pide las condiciones vigentes al equipo de cuenta de SAP del cliente y deja la respuesta por escrito.</p></aside>
+<aside class="callout note"><p><strong>Licencias y entitlements.</strong> A qué tiene derecho tu cliente depende de su contrato: Joule, SAP Build, AI units y cualquier consumo de runtime. SAP anunció en mayo acceso gratuito al diseño hasta finales de 2026, con límites de uso razonable. En <a href="https://news.sap.com/2026/10/sap-teched-ai-developers-build-what-matters-autonomous-execution/">TechEd de octubre de 2026</a>, anunció además una promoción de despliegue y ejecución de agentes personalizados en el runtime gestionado de Joule Studio hasta diciembre de 2026, solo para clientes seleccionados. No es una garantía de gratuidad general ni de acceso a todas las funciones. No estimes costes a partir de blogs; pide las condiciones vigentes al equipo de cuenta de SAP del cliente y deja la respuesta por escrito.</p></aside>
 
 ## Antes de construir: cierra cuatro cosas por escrito
 

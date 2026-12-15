@@ -12,7 +12,7 @@ Baseline: main commit 7f5c62f53a1a1912a80f4cdc526863fbc9494eb9. The deployment r
 ## Days 1–30
 - Validate and review both versions of SAP FDE Program (official SAP News August and October 2026 sources added); verify partner and job-posting claims and set publication status only after editorial approval.
 - Review CAP purchase-requests example and Analytical CDS tutorial. Activate CDS example in a suitable SAP release and document actual results before publishing. Keep both drafts out of the sitemap until ready.
-- Review all 7 existing topic pairs against current SAP documentation; preserve URLs and genuine publication dates. The editorial audit remains pending until a qualified reviewer signs off.
+- Review all 7 existing topic pairs against current SAP documentation; preserve URLs and genuine publication dates. Record AI-assisted documentary verification and automated test evidence; do not require the owner to review each article. Keep unverified claims scoped or remove them; distinguish practical SAP validation from documentation review.
 - In Search Console, record clicks, impressions, CTR, query/page combinations, indexed canonical pages, country and device for a 28-day baseline.
 
 ## Days 31–60
