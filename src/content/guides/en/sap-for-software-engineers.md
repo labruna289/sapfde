@@ -1,6 +1,8 @@
 ---
 title: SAP for software engineers
 description: The ideas you need before your first SAP project, explained for people who already build software. ERP generations and editions, HANA, the data dictionary and CDS, business objects, OData, RFC and BAPIs, BTP, security, landscapes and transports, with a first API call.
+seoTitle: "SAP for Software Engineers: A Practical Guide"
+seoDescription: "Learn SAP essentials for software engineers: S/4HANA, ABAP CDS, APIs, BTP, authorisation, transports and a first illustrative API call."
 lang: en
 slug: sap-for-software-engineers
 translationKey: sap-for-software-engineers

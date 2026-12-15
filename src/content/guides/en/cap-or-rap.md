@@ -1,6 +1,8 @@
 ---
 title: CAP or RAP? Choosing where your code lives
 description: RAP on S/4HANA, RAP on the SAP BTP ABAP environment, CAP with Node.js or Java. What actually differs, a decision matrix, and one requirement built both ways with tested CAP code.
+seoTitle: "SAP CAP vs. RAP: Architecture and Code Examples"
+seoDescription: "Compare SAP CAP and RAP across S/4HANA and BTP, with a decision matrix, a tested CAP example and illustrative RAP code."
 lang: en
 slug: cap-or-rap
 translationKey: cap-or-rap
@@ -372,3 +374,5 @@ The invoice check goes in a second validation. On the S/4HANA stack it reads the
 - Choose the BTP ABAP environment when the team is ABAP and the lifecycle must be independent of the ERP. Do not choose it for on-stack data access; it does not give you that.
 - Whatever you choose, write down where each transaction ends and what happens when the remote call fails after your commit. That paragraph prevents more incidents than the choice of framework.
 - A combination is common and sound: a small RAP service on the stack exposes exactly the operation the business needs, with SAP's checks, and a CAP service or agent on BTP calls it.
+
+For the wider architectural constraints, see [SAP Clean Core and extensibility](/guides/clean-core-deployment-constraint/) and [the SAP landscape for software engineers](/guides/sap-for-software-engineers/).

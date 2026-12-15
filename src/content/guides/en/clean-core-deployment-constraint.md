@@ -1,6 +1,8 @@
 ---
 title: Clean core is more than a deployment constraint
 description: Clean core as a strategy across extensions, integration, data, processes, operations and governance. SAP's levels A to D, how ATC checks them, what changes by edition, and a modernisation case.
+seoTitle: "SAP Clean Core: Levels A–D and Extensibility"
+seoDescription: "Understand SAP Clean Core levels A–D, ATC checks, differences between S/4HANA editions and an example of extension modernisation."
 lang: en
 slug: clean-core-deployment-constraint
 translationKey: clean-core-deployment-constraint

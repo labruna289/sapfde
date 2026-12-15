@@ -1,6 +1,8 @@
 ---
 title: Consultant to FDE in 90 days
 description: "A 90-day learning and portfolio plan, with a path for each starting profile: functional, ABAP, BW/4HANA, analytics, BTP developer, solution architect and software engineer."
+seoTitle: "SAP Consultant to FDE: A 90-Day Learning Plan"
+seoDescription: "Build a 90-day learning and portfolio plan for the SAP Forward Deployed Engineer role, tailored to your starting profile."
 lang: en
 slug: consultant-to-fde-in-90-days
 translationKey: consultant-to-fde-in-90-days

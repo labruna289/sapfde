@@ -1,6 +1,8 @@
 ---
 title: Do you need an FDE?
 description: For managers and partners. How an FDE compares with functional consultants, ABAP developers, architects, data, AI and platform engineers, with use cases, team shapes, acceptance criteria, metrics and the role's limits.
+seoTitle: "When Should You Hire an SAP Forward Deployed Engineer?"
+seoDescription: "Compare SAP FDEs with consultants, architects and engineers. Learn when to hire one, what skills to seek and how to measure delivery."
 lang: en
 slug: do-you-need-an-fde
 translationKey: do-you-need-an-fde

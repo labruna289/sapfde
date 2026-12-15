@@ -1,6 +1,8 @@
 ---
 title: "Building your first SAP Joule agent: A practical implementation guide"
 description: Architecture, prerequisites, Joule Studio setup, actions and tools, grounding, security, human approval, evaluation, deployment and monitoring for a first Joule agent, with what still needs testing in your tenant.
+seoTitle: "How to Build Your First SAP Joule Agent"
+seoDescription: "Plan a first SAP Joule agent: architecture, tools, authorisation, human approval, testing and deployment, including tenant-specific checks."
 lang: en
 slug: joule-agent-two-weeks
 translationKey: joule-agent-two-weeks
@@ -175,3 +177,5 @@ As a rough estimate, once subscriptions, identity and API access are in place, a
 - The evaluation set passes at the level the business owner agreed.
 - Every write goes through a person.
 - Someone other than you can explain what the agent does, what it can reach, and how to stop it.
+
+For a service layer that keeps business logic and authorisation outside the agent, compare [SAP CAP and RAP](/guides/cap-or-rap/). For the delivery context, see [what an SAP Forward Deployed Engineer does](/guides/what-an-sap-fde-does/).

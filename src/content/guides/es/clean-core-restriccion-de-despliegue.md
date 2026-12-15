@@ -1,6 +1,8 @@
 ---
 title: Clean Core es más que una restricción de despliegue
 description: Clean Core como estrategia que abarca extensiones, integración, datos, procesos, operación y gobierno. Los niveles A a D de SAP, cómo los comprueba ATC, qué cambia según la edición y un caso de modernización.
+seoTitle: "SAP Clean Core: niveles A–D y extensibilidad"
+seoDescription: "Entiende los niveles A–D de SAP Clean Core, las comprobaciones ATC, las diferencias entre ediciones y un ejemplo de modernización."
 lang: es
 slug: clean-core-restriccion-de-despliegue
 translationKey: clean-core-deployment-constraint

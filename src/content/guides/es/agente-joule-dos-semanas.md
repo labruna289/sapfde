@@ -1,6 +1,8 @@
 ---
 title: "Tu primer agente de SAP Joule: guía práctica de implementación"
 description: Arquitectura, requisitos, configuración de Joule Studio, acciones y herramientas, grounding, seguridad, aprobación humana, evaluación, despliegue y monitorización de un primer agente Joule, con lo que aún hay que probar en tu tenant.
+seoTitle: "Cómo crear tu primer agente SAP Joule"
+seoDescription: "Diseña tu primer agente SAP Joule: arquitectura, herramientas, autorización, aprobación humana, pruebas y despliegue según tu entorno."
 lang: es
 slug: agente-joule-dos-semanas
 translationKey: joule-agent-two-weeks
@@ -175,3 +177,5 @@ Como estimación aproximada, con las suscripciones, la identidad y el acceso a l
 - El conjunto de evaluación pasa al nivel que acordó el responsable de negocio.
 - Toda escritura pasa por una persona.
 - Alguien que no eres tú puede explicar qué hace el agente, a qué llega y cómo pararlo.
+
+Para diseñar una capa de servicios que mantenga la lógica de negocio y la autorización fuera del agente, compara [SAP CAP y RAP](/es/guias/cap-o-rap/). Para el contexto de entrega, consulta [qué hace un SAP Forward Deployed Engineer](/es/guias/que-hace-un-sap-fde/).

@@ -1,6 +1,8 @@
 ---
 title: SAP para ingenieros de software
 description: Las ideas que necesitas antes de tu primer proyecto SAP, explicadas para quien ya construye software. Generaciones y ediciones del ERP, HANA, el diccionario de datos y CDS, business objects, OData, RFC y BAPIs, BTP, seguridad, landscapes y transportes, con una primera llamada a una API.
+seoTitle: "SAP para ingenieros de software: guía práctica"
+seoDescription: "Aprende los fundamentos de SAP: S/4HANA, ABAP CDS, APIs, BTP, autorización, transportes y un ejemplo ilustrativo de llamada a una API."
 lang: es
 slug: sap-para-ingenieros-de-software
 translationKey: sap-for-software-engineers
