@@ -115,3 +115,20 @@ No se construyen. Pasan la lista de revisión antes de publicarse.
 | building-a-cap-app-from-scratch | building-a-cap-app-from-scratch | crear-una-app-cap-desde-cero | Ejecutado (7 tests) | Revisión; despliegue real en BTP opcional |
 | cds-analytical-queries | cds-analytical-queries | queries-analiticas-cds | Ilustrativo | Activar en un ABAP environment y corregir lo que haga falta |
 | connecting-ai-agents-to-sap-data | connecting-ai-agents-to-sap-data | conectar-agentes-ia-a-datos-sap | Sin código propio; remite al ejemplo ejecutado | Revisión por alguien con un agente en producción |
+
+## Borrador nuevo (15 de diciembre de 2026)
+
+| translationKey | en | es | código | pendiente |
+| --- | --- | --- | --- | --- |
+| sap-fde-program | sap-fde-program | programa-fde-de-sap | Sin código | Revisión por alguien de un equipo FDE de SAP o de un partner; ver notas |
+
+Responde a la búsqueda "sap fde program" (6 impresiones, posición 7,3 en Search Console, 8–14 dic 2026). Fuentes comprobadas el 15 de diciembre de 2026:
+
+- SAP News, portfolio Industry AI (17 ago 2026): plantilla FDE dedicada, quién se integra, productización, paquete y precio, sectores, Dominik Metzger.
+- Accenture Newsroom (8 jun 2026): programa FDE con SAP, fases, ejemplo de órdenes de trabajo (S/4HANA Cloud Private, Business AI Platform, SAP AI Core).
+- Investing.com vía Yahoo Finance (18 mar 2026), que cita a Bloomberg: equipos desde julio, consultores y desarrolladores, precios por consumo.
+- SAPinsider (28 ago 2026): inicio con clientes seleccionados de ECC y private cloud.
+- Ofertas: las de Bangalore (SAP Careers) y Múnich ya citadas en otras guías; Nueva York (AI engineer) cerrada al comprobarla; Palo Alto y Nueva York (data engineer) vistas en portales de empleo que recogen ofertas de SAP. Las áreas de requisitos (LLM, RAG, tool calling, MCP, BTP, Kubernetes) salen de esas ofertas tal como las reproducen los portales; contrastarlas con una oferta abierta en jobs.sap.com antes de publicar.
+
+Antes de publicar: enlaza a `building-a-cap-app-from-scratch` / `crear-una-app-cap-desde-cero`, que sigue en borrador. Publica esa guía antes o quita el enlace; `npm test` falla si una página publicada enlaza a una que no existe.
+
