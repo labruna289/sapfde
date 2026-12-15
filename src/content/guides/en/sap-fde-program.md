@@ -24,6 +24,7 @@ objectives:
   - "Know what SAP has said publicly about its own FDE teams, and what it has not"
   - "Pick a realistic route in and know what to show when you apply"
 references:
+  - { title: "SAP News: Industry AI and forward-deployed engineering (13 October 2026)", url: "https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/" }
   - { title: "SAP News: SAP's new Industry AI portfolio (17 August 2026)", url: "https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/" }
   - { title: "SAP Careers: Forward Deployed Data Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/" }
   - { title: "SAP Careers: Forward Deployed Application/ML Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-ApplicationML-Engineering-Expert-KA-560066/1398927533/" }
@@ -45,6 +46,8 @@ The structure became public in August. [SAP News described an Industry AI portfo
 [SAPinsider's explainer](https://sapinsider.org/articles/sap-industry-ai-explained-autonomous-execution/) (28 August 2026) adds that SAP is starting with selected ECC and private cloud customers. When an approach proves repeatable, it becomes a standard system of agents that SAP can sell more widely.
 
 <aside class="callout note"><p>None of these sources give a headcount, a list of countries, a customer count or a timeline. If you read a number for any of them, check where it comes from.</p></aside>
+
+In [October 2026](https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/), SAP reiterated that model: develop capabilities with customers, reuse proven solutions across enterprises and judge outcomes by business value. This is not an announcement of a public training programme.
 
 ## 2. Partner programs run with SAP
 

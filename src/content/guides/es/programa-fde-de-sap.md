@@ -24,6 +24,7 @@ objectives:
   - "Saber qué ha dicho SAP en público sobre sus equipos FDE y qué no"
   - "Elegir una vía realista de entrada y saber qué enseñar al presentarte"
 references:
+  - { title: "SAP News: Industry AI and forward-deployed engineering (13 October 2026)", url: "https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/" }
   - { title: "SAP News: el nuevo portfolio Industry AI de SAP (17 de agosto de 2026)", url: "https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/" }
   - { title: "SAP Careers: Forward Deployed Data Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/" }
   - { title: "SAP Careers: Forward Deployed Application/ML Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-ApplicationML-Engineering-Expert-KA-560066/1398927533/" }
@@ -45,6 +46,8 @@ La estructura se hizo pública en agosto. [SAP News presentó un portfolio Indus
 [El análisis de SAPinsider](https://sapinsider.org/articles/sap-industry-ai-explained-autonomous-execution/) (28 de agosto de 2026) añade que SAP empieza con clientes seleccionados de ECC y de private cloud. Cuando un enfoque demuestra que se puede repetir, se convierte en un sistema de agentes estándar que SAP puede vender a más clientes.
 
 <aside class="callout note"><p>Ninguna de estas fuentes da una cifra de plantilla, una lista de países, un número de clientes ni un calendario. Si lees una cifra sobre cualquiera de ellos, comprueba de dónde sale.</p></aside>
+
+En [octubre de 2026](https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/), SAP volvió a explicar el modelo: desarrollar capacidades junto a clientes y reutilizar las soluciones probadas en otras empresas, con resultados de negocio como criterio. No es un anuncio de un programa de formación abierto al público.
 
 ## 2. Programas de partners con SAP
 

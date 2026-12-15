@@ -6,7 +6,7 @@ slug: what-an-sap-fde-does
 translationKey: what-an-sap-fde-does
 status: published
 date: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-15
 author: editor
 topic: careers
 path: consultant
@@ -28,6 +28,8 @@ objectives:
   - "Follow an engagement from discovery to handover and know what each step produces"
   - "See how a CAP service is configured to read a remote S/4HANA API and what requests it sends"
 references:
+  - { title: "SAP News: New Industry AI portfolio (17 August 2026)", url: "https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/" }
+  - { title: "SAP News: Industry AI and forward-deployed engineering (13 October 2026)", url: "https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/" }
   - { title: "SAP Careers: Forward Deployed AI Engineer Expert / Senior (Munich)", url: "https://jobs.sap.com/job/Garching-bei-M%C3%BCnchen-%28Munich%29-Forward-Deployed-AI-Engineer-Expert-Senior-%28fmd%29-85748/1421700833/" }
   - { title: "SAP Careers: Forward Deployed Data Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/" }
   - { title: "SAP Careers: Forward Deployed Application/ML Engineering Expert (Bangalore)", url: "https://jobs.sap.com/job/Bangalore-Forward-Deployed-ApplicationML-Engineering-Expert-KA-560066/1398927533/" }
@@ -36,6 +38,8 @@ references:
   - { title: "CAP: CDS-based authorization", url: "https://cap.cloud.sap/docs/guides/security/authorization" }
   - { title: "sapfde example: invoice-review (CAP, tested)", url: "https://github.com/labruna289/sapfde/tree/main/examples/invoice-review" }
 history:
+  - date: 2026-12-15
+    note: Added official SAP sources on Industry AI and the FDE model.
   - date: 2026-12-10
     note: Rewritten. Removes the fixed role table and the "three kinds" claim, describes the role from SAP's postings, adds the engagement from discovery to handover and a synthetic case with remote API configuration.
   - date: 2026-12-09
@@ -51,6 +55,8 @@ A Forward Deployed Engineer works inside a customer's problem and ships software
 <div class="focus"><strong>What the FDE builds</strong><span>Often on SAP BTP: a CAP service, an agent, a data pipeline, a Fiori app. Sometimes on a hyperscaler, Kubernetes or in the ABAP stack.</span></div>
 <div><strong>The people who use it</strong><span>Buyers, finance, planners, other systems. Whether it gets used is how the work is judged.</span></div>
 </div>
+
+In [August 2026](https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/), SAP described a dedicated FDE workforce within its Industry AI offering. In [October](https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/), SAP explained how teams develop solutions with customers and turn successful approaches into reusable capabilities. This describes SAP's strategy, not a universal definition of every FDE role.
 
 ## What SAP's postings ask for
 

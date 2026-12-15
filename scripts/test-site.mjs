@@ -56,6 +56,19 @@ for (const file of pages) {
   if (!landscapeGuides.some((s) => page.includes(s)) && retired.test(html)) fail(`${page}: mentions the retired review system`);
 }
 
+// Regression: distinct search metadata without replacing the editorial H1.
+for (const [file, title, h1, desc] of [
+  ['guides/cap-or-rap/index.html', 'SAP CAP vs. RAP: Architecture and Code Examples', 'CAP or RAP? Choosing where your code lives', 'Compare SAP CAP and RAP across S/4HANA and BTP'],
+  ['es/guias/cap-o-rap/index.html', 'SAP CAP vs. RAP: arquitectura y ejemplos', '¿CAP o RAP? Dónde debe vivir tu código', 'Compara SAP CAP y RAP en S/4HANA y BTP'],
+]) {
+  const html = readFileSync(join(DIST, file), 'utf8');
+  if (!html.includes('<title>' + title + ' | SAPFDE</title>')) fail(file + ': incorrect SEO title');
+  if (!html.includes(h1 + '</h1>')) fail(file + ': editorial H1 changed');
+  if (!html.includes('name="description" content="' + desc)) fail(file + ': concise meta description missing');
+  const article = attr(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((b) => JSON.parse(b)).find((x) => x['@type'] === 'TechArticle');
+  if (!article || article.proficiencyLevel === 'Expert') fail(file + ': incorrect intermediate guide structured data');
+}
+
 // Sitemap entries exist and are unique
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);
