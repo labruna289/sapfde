@@ -50,7 +50,8 @@ echo "  $TXT"
 echo
 echo "Waiting for it to appear in DNS (up to 15 minutes)..."
 for i in $(seq 1 90); do
-  if curl -s -H 'accept: application/dns-json' "https://cloudflare-dns.com/dns-query?name=$DOMAIN&type=TXT" | grep -q "${TXT#google-site-verification=}"; then
+  # dig first (Cloud Shell has it); DNS-over-HTTPS as a fallback where dig is missing.
+  if { dig +short TXT "$DOMAIN" 2>/dev/null; curl -s -m 5 -H 'accept: application/dns-json' "https://cloudflare-dns.com/dns-query?name=$DOMAIN&type=TXT" 2>/dev/null; } | grep -q "${TXT#google-site-verification=}"; then
     echo "TXT record found."; break
   fi
   sleep 10
