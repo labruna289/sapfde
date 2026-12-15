@@ -4,8 +4,8 @@ description: "How dimensions, cubes and analytical queries fit together in ABAP 
 lang: en
 slug: cds-analytical-queries
 translationKey: cds-analytical-queries
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: data
 readMinutes: 13
@@ -34,7 +34,7 @@ history:
 
 S/4HANA can answer many analytical questions directly on its transactional data, without copying it to a warehouse first. The mechanism is a stack of ABAP CDS views with analytical annotations: dimensions describe master data, a cube describes facts and measures, and an analytical query on top describes what a report shows. This guide builds that stack on synthetic tables.
 
-<aside class="callout warning"><p><strong>Illustrative code.</strong> The CDS below follows the syntax in SAP's learning material and tutorial for analytical projection views, but it was not activated in an ABAP system for this guide. The tables and names are invented. Activate it in an SAP BTP ABAP environment trial or a development system before you rely on it, and expect small adjustments.</p></aside>
+<aside class="callout warning"><p><strong>Illustrative code.</strong> The CDS below follows the syntax in SAP's learning material and tutorial for analytical projection views, but it was not activated in an ABAP system for this guide. The tables and names are invented. Use a suitable licensed SAP BTP ABAP environment or development system with analytical projection view support. The table definitions and DCL are not included. Verify syntax, activation, authorisation and results in your release before relying on the example.</p></aside>
 
 ## The three layers
 
@@ -55,7 +55,7 @@ S/4HANA can answer many analytical questions directly on its transactional data,
 - A **cube** view (`@Analytics.dataCategory: #CUBE`) holds the facts: one row per item, with measures that know how to aggregate and associations to the dimensions.
 - An **analytical query** is a CDS analytical projection view: `define transient view entity … provider contract analytical_query as projection on <cube>`. It decides which fields go on rows and columns, which filters apply and which calculated measures exist.
 
-SAP's learning material notes that the previous approach, a view with the header annotation `@Analytics.query: true`, is deprecated; new queries use the projection view.
+This tutorial covers the modern analytical projection view pattern. Existing systems may also contain queries defined using `@Analytics.query: true`; consult the documentation for your release before migrating them.
 
 ## The synthetic data
 
@@ -109,9 +109,9 @@ define view entity ZI_PurchaseSpendCube
 ```
 
 - **Measures** carry `@Aggregation.default`. `NumberOfItems` is the common pattern for counting rows: a constant 1, summed.
-- **Amounts** point to their currency field, so the engine never adds euros to dollars without a conversion.
+- **Amounts** reference their currency field. Keep currency in the analysis and use explicit currency conversion when a comparable total across currencies is required; the annotation alone does not perform conversion.
 - **The foreign key association** links `SupplierId` to the dimension, so the query can show supplier names. `SupplierCountry` is read through the association in the cube, so every query on it can use it.
-- **Access control** is checked here (`#CHECK`): SAP's learning material says it is the cube that must be protected, not the query. Write a DCL role for the cube, for example restricting by company code or purchasing organisation.
+- **Access control** is checked here (`#CHECK`): SAP's learning material says it is the cube that must be protected, not the query. Define a DCL role on the cube using an actual exposed authorisation-relevant field. This synthetic model does not include company code or purchasing organisation; extend it before applying those restrictions. The example does not include a DCL implementation.
 
 ## The query
 

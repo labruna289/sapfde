@@ -147,3 +147,7 @@ El propietario no tiene que revisar personalmente el contenido. Esta revisión i
 | SAP para ingenieros | https://developers.sap.com/tutorials/s4sdk-odata-service-cloud-foundry/ | Confirmada la necesidad de API key para el sandbox Business Partner. Petición propia no ejecutada. |
 
 Las guías de carrera contienen recomendaciones editoriales, no garantías de contratación. Los cuatro temas en borrador conservan su estado; no se ha certificado su ejecución ni se ha completado una revisión frase a frase de todos los artículos.
+
+## 15 December 2026 — AI-assisted release candidates
+
+The four bilingual topics are now marked published on the isolated audit branch. Publication on main is not performed here. The FDE programme article was rewritten around three primary announcements (SAP News 17 August and 13 October; Accenture 8 June); unsupported recruitment and staffing details were removed. The CAP guide now links to the current /guides/deploy/to-cf documentation. The analytical CDS guide corrects the currency semantics and explicitly omits table definitions and DCL implementation; its code remains illustrative, not activated. The agent integration guide retains its existing disclosure of untested tenant integration. Publication status is not a claim of human review or successful SAP tenant execution. Existing full-review pending entries remain accurate. New CAP CI checks are configured; inspect their results before merging. New guides use the existing site social image fallback until individual images are generated.

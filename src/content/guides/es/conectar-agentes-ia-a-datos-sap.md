@@ -4,8 +4,8 @@ description: "Las formas en que un agente puede llegar a los datos de S/4HANA y 
 lang: es
 slug: conectar-agentes-ia-a-datos-sap
 translationKey: connecting-ai-agents-to-sap-data
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: agents
 readMinutes: 13
@@ -96,4 +96,4 @@ Elijas la que elijas, déjala por escrito en el diseño y que la revise el equip
 
 Evalúa las herramientas antes que el agente. Para cada herramienta, prueba el caso normal, sin datos, demasiados datos, un error de permisos y un timeout. Después evalúa el agente con entre 20 y 30 preguntas reales y las respuestas que acepta el negocio, y comprueba en cada una que llamó a la herramienta correcta con las entradas correctas. Una respuesta equivocada por una llamada a la herramienta equivocada es un problema de la descripción de la herramienta, no del modelo.
 
-<aside class="callout note"><p><strong>Estado de este borrador.</strong> El ejemplo de capa de servicio al que se refiere está ejecutado y probado. Los patrones de integración con Joule skills siguen el tutorial y la arquitectura de referencia de SAP, pero no se han ejecutado en un tenant de Joule para esta guía. Los protocolos para conectar agentes con herramientas, como MCP, cambian deprisa; consulta la documentación vigente de SAP antes de elegir uno.</p></aside>
+<aside class="callout note"><p><strong>Alcance de la validación.</strong> El ejemplo de capa de servicio al que se refiere está ejecutado y probado. Los patrones de integración con Joule skills siguen el tutorial y la arquitectura de referencia de SAP, pero no se han ejecutado en un tenant de Joule para esta guía. Los protocolos para conectar agentes con herramientas, como MCP, cambian deprisa; consulta la documentación vigente de SAP antes de elegir uno.</p></aside>

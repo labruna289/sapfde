@@ -1,11 +1,11 @@
 ---
 title: Crear una app CAP desde cero
-description: "Una app de solicitudes de compra con SAP CAP y Node.js, paso a paso: proyecto, modelo de dominio, servicio, autorización, handlers, tests y lo que genera el despliegue en SAP BTP. Todo el código ejecutado."
+description: "Construye y prueba una app CAP de solicitudes de compra con Node.js y SQLite. Aprende autorización, handlers y preparación para SAP BTP."
 lang: es
 slug: crear-una-app-cap-desde-cero
 translationKey: building-a-cap-app-from-scratch
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: extensions
 readMinutes: 17
@@ -29,7 +29,7 @@ references:
   - { title: "CAP: proporcionar servicios", url: "https://cap.cloud.sap/docs/guides/providing-services" }
   - { title: "CAP: autorización basada en CDS", url: "https://cap.cloud.sap/docs/guides/security/authorization" }
   - { title: "CAP Node.js: tests con cds.test", url: "https://cap.cloud.sap/docs/node.js/cds-test" }
-  - { title: "CAP: desplegar en Cloud Foundry", url: "https://cap.cloud.sap/docs/guides/deployment/to-cf" }
+  - { title: "CAP: desplegar en Cloud Foundry", url: "https://cap.cloud.sap/docs/guides/deploy/to-cf" }
   - { title: "Ejemplo de sapfde: purchase-requests (CAP, probado)", url: "https://github.com/labruna289/sapfde/tree/main/examples/purchase-requests" }
 sapVersions:
   - "@sap/cds 10.2"

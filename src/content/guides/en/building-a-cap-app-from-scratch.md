@@ -1,11 +1,11 @@
 ---
 title: Building a CAP app from scratch
-description: "A purchase-request app in SAP CAP with Node.js, step by step: project setup, domain model, service, authorisation, handlers, tests and what deployment to SAP BTP generates. All code executed."
+description: "Build and test a CAP purchase-request app with Node.js and SQLite. Learn authorisation, handlers and preparation for SAP BTP deployment."
 lang: en
 slug: building-a-cap-app-from-scratch
 translationKey: building-a-cap-app-from-scratch
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: extensions
 readMinutes: 16
@@ -29,7 +29,7 @@ references:
   - { title: "CAP: Providing services", url: "https://cap.cloud.sap/docs/guides/providing-services" }
   - { title: "CAP: CDS-based authorization", url: "https://cap.cloud.sap/docs/guides/security/authorization" }
   - { title: "CAP Node.js: Testing with cds.test", url: "https://cap.cloud.sap/docs/node.js/cds-test" }
-  - { title: "CAP: Deploy to Cloud Foundry", url: "https://cap.cloud.sap/docs/guides/deployment/to-cf" }
+  - { title: "CAP: Deploy to Cloud Foundry", url: "https://cap.cloud.sap/docs/guides/deploy/to-cf" }
   - { title: "sapfde example: purchase-requests (CAP, tested)", url: "https://github.com/labruna289/sapfde/tree/main/examples/purchase-requests" }
 sapVersions:
   - "@sap/cds 10.2"

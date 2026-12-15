@@ -4,8 +4,8 @@ description: "Cómo encajan dimensiones, cubos y queries analíticas en ABAP CDS
 lang: es
 slug: queries-analiticas-cds
 translationKey: cds-analytical-queries
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: data
 readMinutes: 14
@@ -34,7 +34,7 @@ history:
 
 S/4HANA puede responder muchas preguntas analíticas directamente sobre sus datos transaccionales, sin copiarlos antes a un data warehouse. El mecanismo es una pila de vistas ABAP CDS con anotaciones analíticas: las dimensiones describen datos maestros, un cubo describe hechos y medidas, y una query analítica encima describe lo que muestra un informe. Esta guía monta esa pila sobre tablas sintéticas.
 
-<aside class="callout warning"><p><strong>Código ilustrativo.</strong> El CDS de abajo sigue la sintaxis del material de formación y el tutorial de SAP para analytical projection views, pero no se ha activado en un sistema ABAP para esta guía. Las tablas y los nombres son inventados. Actívalo en un trial de SAP BTP ABAP environment o en un sistema de desarrollo antes de fiarte de él, y cuenta con pequeños ajustes.</p></aside>
+<aside class="callout warning"><p><strong>Código ilustrativo.</strong> El CDS de abajo sigue la sintaxis del material de formación y el tutorial de SAP para analytical projection views, pero no se ha activado en un sistema ABAP para esta guía. Las tablas y los nombres son inventados. Utiliza un SAP BTP ABAP environment con licencia adecuada o un sistema de desarrollo que soporte analytical projection views. No se incluyen las definiciones de tablas ni el DCL. Comprueba sintaxis, activación, autorización y resultados en tu versión antes de utilizar el ejemplo.</p></aside>
 
 ## Las tres capas
 
@@ -55,7 +55,7 @@ S/4HANA puede responder muchas preguntas analíticas directamente sobre sus dato
 - Una vista de **cubo** (`@Analytics.dataCategory: #CUBE`) contiene los hechos: una fila por posición, con medidas que saben cómo agregarse y asociaciones a las dimensiones.
 - Una **query analítica** es una CDS analytical projection view: `define transient view entity … provider contract analytical_query as projection on <cubo>`. Decide qué campos van en filas y columnas, qué filtros se aplican y qué medidas calculadas existen.
 
-El material de SAP indica que el enfoque anterior, una vista con la anotación de cabecera `@Analytics.query: true`, está obsoleto; las queries nuevas usan la projection view.
+Esta guía utiliza el patrón moderno de analytical projection view. Los sistemas existentes también pueden contener queries definidas con `@Analytics.query: true`; consulta la documentación de tu versión antes de migrarlas.
 
 ## Los datos sintéticos
 
@@ -109,9 +109,9 @@ define view entity ZI_PurchaseSpendCube
 ```
 
 - **Las medidas** llevan `@Aggregation.default`. `NumberOfItems` es el patrón habitual para contar filas: una constante 1 que se suma.
-- **Los importes** apuntan a su campo de moneda, para que el motor nunca sume euros y dólares sin una conversión.
+- **Los importes** referencian su campo de moneda. Mantén la moneda en el análisis y utiliza conversión explícita cuando necesites un total comparable entre monedas; la anotación no convierte importes por sí sola.
 - **La asociación de clave externa** enlaza `SupplierId` con la dimensión, para que la query pueda mostrar nombres de proveedor. `SupplierCountry` se lee a través de la asociación en el cubo, así que todas las queries sobre él pueden usarlo.
-- **El control de acceso** se comprueba aquí (`#CHECK`): el material de SAP dice que lo que hay que proteger es el cubo, no la query. Escribe un rol DCL para el cubo, por ejemplo restringiendo por sociedad u organización de compras.
+- **El control de acceso** se comprueba aquí (`#CHECK`): el material de SAP dice que lo que hay que proteger es el cubo, no la query. Define un rol DCL sobre el cubo utilizando un campo de autorización realmente expuesto. Este modelo sintético no incluye sociedad ni organización de compras; amplíalo antes de aplicar esas restricciones. El ejemplo no incluye una implementación DCL.
 
 ## La query
 

@@ -4,8 +4,8 @@ description: "The ways an agent can reach S/4HANA data, and how to choose: relea
 lang: en
 slug: connecting-ai-agents-to-sap-data
 translationKey: connecting-ai-agents-to-sap-data
-status: draft
-date: 2026-12-10
+status: published
+date: 2026-12-15
 author: editor
 topic: agents
 readMinutes: 12
@@ -96,4 +96,4 @@ Whichever you choose, write it down in the design, and have the customer's secur
 
 Evaluate the tools before the agent. For each tool, test the normal case, no data, too much data, a permission error and a timeout. Then evaluate the agent with 20 to 30 real questions and the answers the business accepts, and check for each one that it called the right tool with the right inputs. A wrong answer caused by a wrong tool call is a tool description problem, not a model problem.
 
-<aside class="callout note"><p><strong>Status of this draft.</strong> The service-layer example it refers to is executed and tested. The integration patterns for Joule skills follow SAP's tutorial and reference architecture but were not run in a Joule tenant for this guide. Protocols for connecting agents to tools, such as MCP, are changing quickly; check SAP's current documentation before choosing one.</p></aside>
+<aside class="callout note"><p><strong>Validation scope.</strong> The service-layer example it refers to is executed and tested. The integration patterns for Joule skills follow SAP's tutorial and reference architecture but were not run in a Joule tenant for this guide. Protocols for connecting agents to tools, such as MCP, are changing quickly; check SAP's current documentation before choosing one.</p></aside>
