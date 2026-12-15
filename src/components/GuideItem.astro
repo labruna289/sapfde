@@ -58,6 +58,7 @@ const H = headingLevel === 2 ? 'h2' : 'h3';
   .compact { padding: 12px 0; border-top: 1px solid var(--border); }
   .compact .title { font-size: 15.5px; font-weight: 600; }
   .compact .meta { margin-top: 6px; }
+  .compact:has(.title a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
 
   @media (max-width: 720px) {
     .card { padding: 20px; }

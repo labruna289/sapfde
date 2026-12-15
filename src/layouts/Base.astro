@@ -11,6 +11,7 @@ import { analyticsNeedsConsent } from '../lib/analytics';
 interface Props {
   lang: Lang;
   title: string;
+  seoTitle?: string;
   description: string;
   /** URL of the same page in the other language, if it exists */
   altUrl?: string;
@@ -25,14 +26,14 @@ interface Props {
   /** For articles: ISO dates and section for article:* Open Graph tags */
   article?: { published: string; modified: string; section: string };
 }
-const { lang, title, description, altUrl, ogType = 'website', jsonLd, noindex = false, section, ogImage: ogPath, article } = Astro.props;
+const { lang, title, seoTitle, description, altUrl, ogType = 'website', jsonLd, noindex = false, section, ogImage: ogPath, article } = Astro.props;
 const t = ui[lang];
 const r = routes[lang];
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherUrl = altUrl ?? routes[other].home;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHomeTitle = title === 'sapfde';
-const pageTitle = isHomeTitle ? t.seo.homeTitle : `${title} | ${BRAND}`;
+const pageTitle = isHomeTitle ? t.seo.homeTitle : `${seoTitle ?? title} | ${BRAND}`;
 const ogImage = new URL(ogPath ?? `/og-${lang}.png`, Astro.site);
 const enUrl = lang === 'en' ? canonical : altUrl ? new URL(altUrl, Astro.site) : undefined;
 const isHome = Astro.url.pathname === r.home;
@@ -108,7 +109,7 @@ const topics = await liveTopics(lang);
         <span>sapfde</span>
       </a>
 
-      <nav class="main-nav" aria-label="Main">
+      <nav class="main-nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
         <div class="menu-wrap">
           <button type="button" class="nav-link" aria-expanded="false" aria-controls="guides-menu" data-menu data-active={section === 'guides' ? '' : undefined}>
             {t.nav.guides}<Icon name="chevron-down" size={16} />
@@ -141,7 +142,7 @@ const topics = await liveTopics(lang);
       </div>
     </div>
 
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
+    <nav id="mobile-nav" class="mobile-nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'} hidden>
       <div class="wrap">
         <p class="mn-title">{t.nav.guides}</p>
         <ul class="mn-topics">
@@ -171,7 +172,7 @@ const topics = await liveTopics(lang);
           <p>{t.tagline}</p>
           <p class="f-links"><a href={site.repo} rel="noopener">GitHub</a></p>
         </div>
-        <nav class="f-cols" aria-label="Footer">
+        <nav class="f-cols" aria-label={lang === 'es' ? 'Navegación del pie de página' : 'Footer navigation'}>
           <details class="f-group" data-fgroup open>
             <summary><h2>{t.footer.explore}</h2><Icon name="chevron-down" size={16} class="f-chev" /></summary>
             <ul>
@@ -292,7 +293,7 @@ const topics = await liveTopics(lang);
   .count { font-size: 12px; color: var(--muted); }
   .menu-all { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 10px 12px 6px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--link); }
   .tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-  .search-btn { display: inline-flex; align-items: center; gap: var(--s1); min-height: 40px; min-width: 200px; padding: 0 8px 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--muted); font: 450 14px var(--font-body); cursor: pointer; }
+  .search-btn { display: inline-flex; align-items: center; gap: var(--s1); min-height: 40px; min-width: 200px; padding: 0 8px 0 12px; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--bg); color: var(--muted); font: 450 14px var(--font-body); cursor: pointer; }
   .search-btn:hover { border-color: var(--text); color: var(--text); }
   .search-kbd { margin-left: auto; }
   .lang-link { font: 650 13px var(--font-body); }

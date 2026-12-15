@@ -17,6 +17,9 @@ const problems=[];
 for(const l of locs){const i=info[l]; if(!i)problems.push('sitemap URL without page '+l); else{ if(i.noindex)problems.push('noindex in sitemap '+l); if(i.canon!==l)problems.push('canonical mismatch '+l+' -> '+i.canon);}}
 for(const [u,i] of Object.entries(info)){ if(!i.noindex&&!locs.includes(u))problems.push('indexable but not in sitemap '+u);
  if(!i.noindex&&i.canon!==u)problems.push('canonical not self '+u+' '+i.canon);
+ const en=i.alts.find(([l])=>l==='en')?.[1]; const xd=i.alts.filter(([l])=>l==='x-default');
+ if(en && (xd.length!==1 || xd[0][1]!==en || !info[en])) problems.push('x-default must point to English equivalent '+u);
+ if(!en && xd.length) problems.push('unexpected x-default without English equivalent '+u);
  for(const [l,h] of i.alts){ if(l==='x-default')continue; const o=info[h]; if(!o)problems.push('hreflang target missing '+u+' -> '+h); else if(!o.alts.some(([,hh])=>hh===u))problems.push('hreflang not reciprocal '+u+' -> '+h); if(o&&o.noindex!==i.noindex)problems.push('hreflang pair mixed index '+u+' <-> '+h);}
  for(const l of i.links){ if(l.startsWith('/_astro')||l.startsWith('/pagefind'))continue; const last=l.split('/').pop(); if(!l.endsWith('/')&&!last.includes('.'))problems.push('link without trailing slash '+u+' -> '+l); else if(l.endsWith('/')&&!existsSync(join(D,l,'index.html')))problems.push('broken link '+u+' -> '+l);}}
 

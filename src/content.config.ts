@@ -15,6 +15,9 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Search metadata can be concise without changing the editorial heading or introduction.
+    seoTitle: z.string().min(1).optional(),
+    seoDescription: z.string().min(1).optional(),
     lang: z.enum(['en', 'es']),
     slug: z.string(),
     // Same value in both languages, so each guide can link to its translation.

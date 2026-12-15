@@ -54,7 +54,7 @@ const jsonLd = [
     author: by.institutional
       ? { '@type': 'Organization', name: `${BRAND} Editorial`, url: new URL(by.href, Astro.site).href }
       : { '@type': 'Person', name: by.name, ...(by.hasProfile && { url: new URL(by.href, Astro.site).href }) },
-    ...(d.level && { proficiencyLevel: d.level === 'beginner' ? 'Beginner' : 'Expert' }),
+    ...(d.level === 'beginner' ? { proficiencyLevel: 'Beginner' } : d.level === 'advanced' ? { proficiencyLevel: 'Expert' } : {}),
     ...((d.about.length || d.technologies.length) && { keywords: [...d.about, ...d.technologies].join(', ') }),
     publisher: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: BRAND, url: new URL('/', Astro.site).href, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href } },
   },
@@ -62,7 +62,7 @@ const jsonLd = [
 ];
 const glance = d.prerequisites.length || d.technologies.length || d.objectives.length;
 ---
-<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd} section="guides" ogImage={hasOg ? ogPath : undefined} article={{ published: published.toISOString(), modified: (updated ?? published).toISOString(), section: t.topics[d.topic] }}>
+<Base lang={lang} title={d.title} seoTitle={d.seoTitle} description={d.seoDescription ?? d.description} altUrl={altUrl} ogType="article" jsonLd={jsonLd} section="guides" ogImage={hasOg ? ogPath : undefined} article={{ published: published.toISOString(), modified: (updated ?? published).toISOString(), section: t.topics[d.topic] }}>
   <div class="wrap page">
     <Breadcrumbs lang={lang} items={[{ name: t.nav.guides, href: r.guide }, { name: t.topics[d.topic], href: topicUrl(lang, d.topic) }, { name: d.title }]} />
 

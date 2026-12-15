@@ -19,6 +19,7 @@
   --surface-2: #e2e8f0;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
+  --control-border: #64748b;
   --text: #0b1220;
   --text-2: #334155;
   --muted: #526077;
@@ -67,6 +68,7 @@
   --surface-2: #1a2540;
   --border: #233050;
   --border-strong: #33436a;
+  --control-border: #8293ad;
   --text: #e8edf5;
   --text-2: #cdd5e2;
   --muted: #a3afc3;
@@ -128,7 +130,7 @@ img, svg { max-width: 100%; }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--primary-strong); color: #fff; }
 [data-theme='dark'] .btn-primary, [data-theme='dark'] .btn-primary:hover { color: #0b1220; }
-.btn-secondary { background: var(--bg); color: var(--text); border-color: var(--border-strong); }
+.btn-secondary { background: var(--bg); color: var(--text); border-color: var(--control-border); }
 .btn-secondary:hover { border-color: var(--text); color: var(--text); }
 .btn-ghost { background: transparent; color: var(--text-2); }
 .btn-ghost:hover { background: var(--surface); color: var(--text); }
@@ -139,7 +141,7 @@ img, svg { max-width: 100%; }
 .link-arrow:hover { color: var(--primary-strong); }
 
 /* ---------- Form fields ---------- */
-.field { width: 100%; min-height: 44px; padding: 0 var(--s2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: 400 16px var(--font-body); }
+.field { width: 100%; min-height: 44px; padding: 0 var(--s2); border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: 400 16px var(--font-body); }
 .field:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
 select.field { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
