@@ -176,7 +176,7 @@ const md = [
   `Compared with ${R.previous.start} to ${R.previous.end}. Generated ${report.generatedAt}.`, '',
   '## Sources', '', ...Object.entries(report.sources).map(([k, v]) => `- ${k}: ${v.status}${v.error ? ` (${v.error})` : ''}${v.needs ? ` (needs ${v.needs.join(', ')})` : ''}`), '',
   ...(ga.status === 'ok' ? ['## Google Analytics 4', '', '| Metric | Current | Previous | Change |', '| --- | --- | --- | --- |', ...Object.entries(ga.totals).map(([k, v]) => line(k, v)), ...ga.events.map((e) => line(`event: ${e.event}${e.keyEvent ? ' (key)' : ''}`, e)), '',
-    '### Top articles', '', ...ga.topArticles.slice(0, 10).map((r) => `- ${r.pagePath}: ${r.screenPageViews} views`), ''] : []),
+    '### Top articles', '', ...Object.entries(ga.topArticles.reduce((m, r) => ({ ...m, [r.pagePath]: (m[r.pagePath] ?? 0) + Number(r.screenPageViews) }), {})).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([path, views]) => `- ${path}: ${views} views`), ''] : []),
   ...(sc.status === 'ok' ? ['## Search Console', '', '| Metric | Current | Previous | Change |', '| --- | --- | --- | --- |', ...Object.entries(sc.totals).map(([k, v]) => line(k, v)), '',
     '### New queries', '', ...sc.newQueries.slice(0, 10).map((r) => `- ${r.query}: ${r.impressions} impressions, position ${r.position}`), '',
     '### Opportunities', '', ...sc.opportunities.slice(0, 10).map((r) => `- ${r.query}: ${r.impressions} impressions, CTR ${r.ctr}%, position ${r.position}`), '',
