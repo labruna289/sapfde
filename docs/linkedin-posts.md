@@ -18,7 +18,7 @@ One post per published guide (11), in English and Spanish. Post the English one 
 SAP and its partners advertise Forward Deployed Engineer roles, but the title means different things at different companies.
 
 This guide draws on SAP's own postings to explain the role:
-- how it differs from a functional consultant, an ABAP developer and an architect
+- how it differs from a functional consultant, a solution architect and a software engineer
 - how an engagement runs from discovery to handover
 - a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API
 
@@ -29,7 +29,7 @@ https://sapfde.com/guides/what-an-sap-fde-does/?utm_source=linkedin&utm_medium=s
 SAP y sus partners publican ofertas para Forward Deployed Engineers, pero el título no significa lo mismo en todas las empresas.
 
 Esta guía explica el puesto a partir de las ofertas de la propia SAP:
-- en qué se diferencia de un consultor funcional, un desarrollador ABAP y un arquitecto
+- en qué se diferencia de un consultor funcional, un arquitecto de soluciones y un ingeniero de software
 - cómo avanza un proyecto desde el discovery hasta el traspaso
 - un caso sintético: excepciones de facturas, con un servicio CAP que lee una API remota de S/4HANA
 

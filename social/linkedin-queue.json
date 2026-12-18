@@ -13,7 +13,7 @@
     "title": "What Does a SAP Forward Deployed Engineer Actually Do?",
     "description": "Learn what a SAP Forward Deployed Engineer does, how the role differs from consultants and architects, and which technical skills matter most.",
     "image": "https://sapfde.com/og/en/what-an-sap-fde-does.png",
-    "text": "SAP and its partners advertise Forward Deployed Engineer roles, but the title means different things at different companies.\n\nThis guide draws on SAP's own postings to explain the role:\n- how it differs from a functional consultant, an ABAP developer and an architect\n- how an engagement runs from discovery to handover\n- a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API"
+    "text": "SAP and its partners advertise Forward Deployed Engineer roles, but the title means different things at different companies.\n\nThis guide draws on SAP's own postings to explain the role:\n- how it differs from a functional consultant, a solution architect and a software engineer\n- how an engagement runs from discovery to handover\n- a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API"
   },
   {
     "id": "do-you-need-an-fde",
