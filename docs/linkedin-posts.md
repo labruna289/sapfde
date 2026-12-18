@@ -1,5 +1,7 @@
 # LinkedIn posts for the published guides
 
+The English posts are also in `social/linkedin-queue.json`, which the LinkedIn workflow publishes after approval (see CLAUDE.md). The queue's post text has no link line: the link goes in the post's link card.
+
 One post per published guide (11), in English and Spanish. Post the English one from your profile and the Spanish one a few days later, or only the language your network reads.
 
 - The links carry `utm_source=linkedin&utm_medium=social&utm_campaign=guides`, so GA4 shows these visits as LinkedIn under *Traffic acquisition*. The canonical URL does not change, so search is not affected.

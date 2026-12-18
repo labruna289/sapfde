@@ -45,6 +45,7 @@ sapfde.com is an independent publication of field guides for SAP Forward Deploye
   - Advertise and post-a-role: `noindex` until `site.salesEmail` is set (`commerceOpen`), then indexable and in the sitemap.
   - Search pages: always `noindex`. RSS feeds: served normally with `X-Robots-Tag: noindex` (`public/_headers`), never in the sitemap.
   - Every indexable page has a self canonical and reciprocal hreflang; internal links end in `/`.
+- LinkedIn: `.github/workflows/linkedin.yml` proposes the next post from `social/linkedin-queue.json` as a GitHub issue (Tuesday and Thursday); it is published only when the owner comments `ok`. Closing the issue skips the post. A Monday check warns before the token (`LINKEDIN_ACCESS_TOKEN` secret, 60 days) expires. Post texts are drafted in `docs/linkedin-posts.md`; add new posts to both.
 - Search is built by Pagefind after `astro build` (`npm run build`). Only guide bodies are indexed.
 - Interface text in both languages: `src/i18n.ts`.
 

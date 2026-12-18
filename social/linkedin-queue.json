@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sap-fde-program",
+    "url": "https://sapfde.com/guides/sap-fde-program/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "SAP's FDE program: what SAP and its partners launched, and how to get in",
+    "description": "What SAP and Accenture announced about forward-deployed engineering in 2026, how the delivery model works and how to explore career opportunities.",
+    "image": "https://sapfde.com/og/en/sap-fde-program.png",
+    "text": "\"SAP FDE program\" gets searched a lot, but there is no single program you sign up for.\n\nIn 2026 the term covers three different things:\n- SAP's own forward deployed engineering teams in Industry AI\n- partner programs run with SAP, such as Accenture's\n- consultancies that sell \"FDE\" as a service name\n\nThe guide separates them, says what SAP has published and what it has not, and covers the skills and portfolio that matter if you want in."
+  },
+  {
+    "id": "what-an-sap-fde-does",
+    "url": "https://sapfde.com/guides/what-an-sap-fde-does/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "What Does a SAP Forward Deployed Engineer Actually Do?",
+    "description": "Learn what a SAP Forward Deployed Engineer does, how the role differs from consultants and architects, and which technical skills matter most.",
+    "image": "https://sapfde.com/og/en/what-an-sap-fde-does.png",
+    "text": "\"Forward Deployed Engineer\" is on more SAP job postings every month, and the title means different things at different companies.\n\nI wrote down what the role looks like from SAP's own postings, not from a definition:\n- how it differs from a functional consultant, an ABAP developer and an architect\n- how an engagement runs from discovery to handover\n- a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API"
+  },
+  {
+    "id": "do-you-need-an-fde",
+    "url": "https://sapfde.com/guides/do-you-need-an-fde/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Do you need an FDE?",
+    "description": "For managers and partners. How an FDE compares with functional consultants, ABAP developers, architects, data, AI and platform engineers, with use cases, team shapes, acceptance criteria, metrics and the role's limits.",
+    "image": "https://sapfde.com/og/en/do-you-need-an-fde.png",
+    "text": "\"We have an SAP problem\" is not a reason to hire a Forward Deployed Engineer.\n\nAn FDE makes sense when someone has to build working software inside your landscape and own it until handover. This guide is for managers and partner leads:\n- where an FDE fits, and where a consultant or an architect is the better call\n- team shapes and who is responsible for what\n- the acceptance criteria to agree before anyone starts, and what an FDE cannot fix"
+  },
+  {
+    "id": "consultant-to-fde-in-90-days",
+    "url": "https://sapfde.com/guides/consultant-to-fde-in-90-days/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Consultant to FDE in 90 days",
+    "description": "A 90-day learning and portfolio plan, with a path for each starting profile: functional, ABAP, BW/4HANA, analytics, BTP developer, solution architect and software engineer.",
+    "image": "https://sapfde.com/og/en/consultant-to-fde-in-90-days.png",
+    "text": "If you are an SAP consultant thinking about the move to engineering: 90 days will not guarantee a job, but it is enough to build something you can show and explain.\n\nThe plan:\n- about an hour a day on weekdays, a longer session at the weekend\n- a shared core first, then a path for each starting profile: functional, ABAP, BW, analytics, BTP, architect or software engineer\n- what to keep from your current role, and the signs you are on track"
+  },
+  {
+    "id": "clean-core-deployment-constraint",
+    "url": "https://sapfde.com/guides/clean-core-deployment-constraint/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Clean core is more than a deployment constraint",
+    "description": "Clean core as a strategy across extensions, integration, data, processes, operations and governance. SAP's levels A to D, how ATC checks them, what changes by edition, and a modernisation case.",
+    "image": "https://sapfde.com/og/en/clean-core-deployment-constraint.png",
+    "text": "Most projects meet clean core as a rule about code: released APIs only, no modifications. That part matters, but it is not the whole idea.\n\nThe guide covers:\n- the dimensions of a clean core beyond code\n- SAP's clean core levels and what each one looks like in code\n- how ATC reports it, and how to argue it with the customer"
+  },
+  {
+    "id": "cap-or-rap",
+    "url": "https://sapfde.com/guides/cap-or-rap/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "CAP or RAP? Choosing where your code lives",
+    "description": "RAP on S/4HANA, RAP on the SAP BTP ABAP environment, CAP with Node.js or Java. What actually differs, a decision matrix, and one requirement built both ways with tested CAP code.",
+    "image": "https://sapfde.com/og/en/cap-or-rap.png",
+    "text": "\"CAP or RAP?\" sounds like one question. It is six: programming model, language, runtime, where the code runs, how it talks to the business system, and where the transaction ends.\n\nMost bad decisions answer one of them and assume the rest follow. The guide separates them, corrects common claims, compares four options, and builds the same small requirement twice so you can compare the code."
+  },
+  {
+    "id": "joule-agent-two-weeks",
+    "url": "https://sapfde.com/guides/joule-agent-two-weeks/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Building your first SAP Joule agent: A practical implementation guide",
+    "description": "Architecture, prerequisites, Joule Studio setup, actions and tools, grounding, security, human approval, evaluation, deployment and monitoring for a first Joule agent, with what still needs testing in your tenant.",
+    "image": "https://sapfde.com/og/en/joule-agent-two-weeks.png",
+    "text": "From an empty SAP BTP subaccount to a first Joule agent that answers one business question with live data.\n\nThe guide follows SAP's documented setup and is explicit about what depends on your tenant, edition or contract:\n- products and subscriptions you need\n- connectivity, actions and grounding\n- authorisation, human approval, evaluation and monitoring"
+  },
+  {
+    "id": "sap-for-software-engineers",
+    "url": "https://sapfde.com/guides/sap-for-software-engineers/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "SAP for software engineers",
+    "description": "The ideas you need before your first SAP project, explained for people who already build software. ERP generations and editions, HANA, the data dictionary and CDS, business objects, OData, RFC and BAPIs, BTP, security, landscapes and transports, with a first API call.",
+    "image": "https://sapfde.com/og/en/sap-for-software-engineers.png",
+    "text": "If you build web services and just joined an SAP project, most of the confusion comes from a handful of ideas nobody explains.\n\nThis guide maps them to things you already know: business processes, ECC vs S/4HANA, CDS, OLTP vs analytics, how you talk to the system, landscapes and transports, and the people you will meet. It ends with a first API call."
+  },
+  {
+    "id": "building-a-cap-app-from-scratch",
+    "url": "https://sapfde.com/guides/building-a-cap-app-from-scratch/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Building a CAP app from scratch",
+    "description": "Build and test a CAP purchase-request app with Node.js and SQLite. Learn authorisation, handlers and preparation for SAP BTP deployment.",
+    "image": "https://sapfde.com/og/en/building-a-cap-app-from-scratch.png",
+    "text": "A small but complete CAP app: employees create purchase requests, submit them, and an approver approves them.\n\nIt covers what every real CAP app needs:\n- data model and service\n- authorisation and business rules in handlers\n- tests that run, and the step to SAP BTP\n\nEvery command was run, and the example in the repo has seven passing tests."
+  },
+  {
+    "id": "cds-analytical-queries",
+    "url": "https://sapfde.com/guides/cds-analytical-queries/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Analytical queries with ABAP CDS",
+    "description": "How dimensions, cubes and analytical queries fit together in ABAP CDS, with a worked example on synthetic tables: the cube, the query as a transient projection view, access control and how to consume it.",
+    "image": "https://sapfde.com/og/en/cds-analytical-queries.png",
+    "text": "S/4HANA can answer many analytical questions on its own transactional data, without copying it to a warehouse first.\n\nThe mechanism is a stack of ABAP CDS views. This guide builds it on synthetic tables:\n- a dimension for master data\n- a cube for facts and measures\n- an analytical query on top, with access control and how to consume it"
+  },
+  {
+    "id": "connecting-ai-agents-to-sap-data",
+    "url": "https://sapfde.com/guides/connecting-ai-agents-to-sap-data/?utm_source=linkedin&utm_medium=social&utm_campaign=guides",
+    "title": "Connecting AI agents to SAP business data",
+    "description": "The ways an agent can reach S/4HANA data, and how to choose: released APIs as tools, a service layer you own, Joule skills, and analytical or replicated data. With identity, authorisation, write safety and evaluation.",
+    "image": "https://sapfde.com/og/en/connecting-ai-agents-to-sap-data.png",
+    "text": "Whether an agent can call an SAP API is the easy question. The hard ones are which API, as whom, on how much data, and what happens when it gets something wrong.\n\nThe guide compares four ways in: released APIs as tools, a service layer you own, Joule skills, and analytical or replicated data. It then covers identity, reading and writing safely, and how to evaluate the data path."
+  }
+]

@@ -1,0 +1,63 @@
+# LinkedIn posts with human approval. See scripts/social/linkedin.mjs and docs/linkedin-posts.md.
+# - Tuesday and Thursday, 08:07 UTC (09:07 in Madrid in winter): propose the next post as a GitHub issue.
+# - The repository owner comments "ok" on that issue: the post is published and the issue closed.
+# - Monday: check the token works and warn a week before it expires.
+# - Manual run: action "check" (no posting) or "propose".
+name: LinkedIn
+
+on:
+  schedule:
+    - cron: '7 8 * * 2,4'
+    - cron: '23 7 * * 1'
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: check (token only, publishes nothing) or propose (open the next approval issue)
+        type: choice
+        options: [check, propose]
+        default: check
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+
+jobs:
+  scheduled:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || (github.event.schedule == '23 7 * * 1' && 'check' || 'propose') }}
+        run: node scripts/social/linkedin.mjs "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    # Only the owner's own "ok" on an open LinkedIn post issue publishes.
+    if: >-
+      github.event_name == 'issue_comment' &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'linkedin-post') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Publish
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: node scripts/social/linkedin.mjs publish
