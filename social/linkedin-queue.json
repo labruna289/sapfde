@@ -5,7 +5,7 @@
     "title": "SAP's FDE program: what SAP and its partners launched, and how to get in",
     "description": "What SAP and Accenture announced about forward-deployed engineering in 2026, how the delivery model works and how to explore career opportunities.",
     "image": "https://sapfde.com/og/en/sap-fde-program.png",
-    "text": "\"SAP FDE program\" gets searched a lot, but there is no single program you sign up for.\n\nIn 2026 the term covers three different things:\n- SAP's own forward deployed engineering teams in Industry AI\n- partner programs run with SAP, such as Accenture's\n- consultancies that sell \"FDE\" as a service name\n\nThe guide separates them, says what SAP has published and what it has not, and covers the skills and portfolio that matter if you want in."
+    "text": "What does SAP's FDE program actually refer to? There is no single program you sign up for.\n\nIn 2026 the term covers three different things:\n- SAP's own forward deployed engineering teams in Industry AI\n- partner programs run with SAP, such as Accenture's\n- consultancies that sell \"FDE\" as a service name\n\nThe guide separates them, says what SAP has published and what it has not, and covers the skills and portfolio that matter if you want in."
   },
   {
     "id": "what-an-sap-fde-does",
@@ -13,7 +13,7 @@
     "title": "What Does a SAP Forward Deployed Engineer Actually Do?",
     "description": "Learn what a SAP Forward Deployed Engineer does, how the role differs from consultants and architects, and which technical skills matter most.",
     "image": "https://sapfde.com/og/en/what-an-sap-fde-does.png",
-    "text": "\"Forward Deployed Engineer\" is on more SAP job postings every month, and the title means different things at different companies.\n\nI wrote down what the role looks like from SAP's own postings, not from a definition:\n- how it differs from a functional consultant, an ABAP developer and an architect\n- how an engagement runs from discovery to handover\n- a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API"
+    "text": "SAP and its partners advertise Forward Deployed Engineer roles, but the title means different things at different companies.\n\nThis guide draws on SAP's own postings to explain the role:\n- how it differs from a functional consultant, an ABAP developer and an architect\n- how an engagement runs from discovery to handover\n- a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API"
   },
   {
     "id": "do-you-need-an-fde",
@@ -37,7 +37,7 @@
     "title": "Clean core is more than a deployment constraint",
     "description": "Clean core as a strategy across extensions, integration, data, processes, operations and governance. SAP's levels A to D, how ATC checks them, what changes by edition, and a modernisation case.",
     "image": "https://sapfde.com/og/en/clean-core-deployment-constraint.png",
-    "text": "Most projects meet clean core as a rule about code: released APIs only, no modifications. That part matters, but it is not the whole idea.\n\nThe guide covers:\n- the dimensions of a clean core beyond code\n- SAP's clean core levels and what each one looks like in code\n- how ATC reports it, and how to argue it with the customer"
+    "text": "Clean core often reaches SAP projects as a rule about code: released APIs only, no modifications. That part matters, but it is not the whole idea.\n\nThe guide covers:\n- the dimensions of a clean core beyond code\n- SAP's clean core levels and what each one looks like in code\n- how ATC reports it, and how to argue it with the customer"
   },
   {
     "id": "cap-or-rap",
@@ -45,7 +45,7 @@
     "title": "CAP or RAP? Choosing where your code lives",
     "description": "RAP on S/4HANA, RAP on the SAP BTP ABAP environment, CAP with Node.js or Java. What actually differs, a decision matrix, and one requirement built both ways with tested CAP code.",
     "image": "https://sapfde.com/og/en/cap-or-rap.png",
-    "text": "\"CAP or RAP?\" sounds like one question. It is six: programming model, language, runtime, where the code runs, how it talks to the business system, and where the transaction ends.\n\nMost bad decisions answer one of them and assume the rest follow. The guide separates them, corrects common claims, compares four options, and builds the same small requirement twice so you can compare the code."
+    "text": "\"CAP or RAP?\" sounds like one question. It is six: programming model, language, runtime, where the code runs, how it talks to the business system, and where the transaction ends.\n\nAnswering only one of them can lead to incorrect architecture decisions. The guide separates them, corrects common claims, compares four options, and builds the same small requirement twice so you can compare the code. The CAP example was tested; the RAP example is illustrative."
   },
   {
     "id": "joule-agent-two-weeks",
@@ -77,7 +77,7 @@
     "title": "Analytical queries with ABAP CDS",
     "description": "How dimensions, cubes and analytical queries fit together in ABAP CDS, with a worked example on synthetic tables: the cube, the query as a transient projection view, access control and how to consume it.",
     "image": "https://sapfde.com/og/en/cds-analytical-queries.png",
-    "text": "S/4HANA can answer many analytical questions on its own transactional data, without copying it to a warehouse first.\n\nThe mechanism is a stack of ABAP CDS views. This guide builds it on synthetic tables:\n- a dimension for master data\n- a cube for facts and measures\n- an analytical query on top, with access control and how to consume it"
+    "text": "S/4HANA can answer many analytical questions on its own transactional data, without copying it to a warehouse first.\n\nThe mechanism is a stack of ABAP CDS views. This guide builds it on synthetic tables:\n- a dimension for master data\n- a cube for facts and measures\n- an analytical query on top, with access control and how to consume it\n\nThe CDS example is illustrative and has not been activated in an ABAP system."
   },
   {
     "id": "connecting-ai-agents-to-sap-data",

@@ -6,8 +6,8 @@ One post per published guide (11), in English and Spanish. Post the English one 
 
 - The links carry `utm_source=linkedin&utm_medium=social&utm_campaign=guides`, so GA4 shows these visits as LinkedIn under *Traffic acquisition*. The canonical URL does not change, so search is not affected.
 - LinkedIn shows the guide's own image and title under the post.
-- Post one or two a week, not all at once. Tuesday to Thursday mornings tend to work best for a professional audience, but your own analytics will tell you more after a few posts.
-- Reply to comments in the first hour; that is what keeps a post visible.
+- Post one or two a week, not all at once. The proposed schedule is Tuesday and Thursday morning; use your own analytics to evaluate timing.
+- Reply to relevant comments and use your own analytics to evaluate posting times and engagement.
 
 ---
 
@@ -15,9 +15,9 @@ One post per published guide (11), in English and Spanish. Post the English one 
 
 **EN**
 
-"Forward Deployed Engineer" is on more SAP job postings every month, and the title means different things at different companies.
+SAP and its partners advertise Forward Deployed Engineer roles, but the title means different things at different companies.
 
-I wrote down what the role looks like from SAP's own postings, not from a definition:
+This guide draws on SAP's own postings to explain the role:
 - how it differs from a functional consultant, an ABAP developer and an architect
 - how an engagement runs from discovery to handover
 - a synthetic case: invoice exceptions, with a CAP service reading a remote S/4HANA API
@@ -26,9 +26,9 @@ https://sapfde.com/guides/what-an-sap-fde-does/?utm_source=linkedin&utm_medium=s
 
 **ES**
 
-"Forward Deployed Engineer" aparece cada mes en más ofertas SAP, y el título no significa lo mismo en todas las empresas.
+SAP y sus partners publican ofertas para Forward Deployed Engineers, pero el título no significa lo mismo en todas las empresas.
 
-He descrito el puesto a partir de las ofertas de la propia SAP, no de una definición:
+Esta guía explica el puesto a partir de las ofertas de la propia SAP:
 - en qué se diferencia de un consultor funcional, un desarrollador ABAP y un arquitecto
 - cómo avanza un proyecto desde el discovery hasta el traspaso
 - un caso sintético: excepciones de facturas, con un servicio CAP que lee una API remota de S/4HANA
@@ -93,7 +93,7 @@ https://sapfde.com/es/guias/de-consultor-a-fde-en-90-dias/?utm_source=linkedin&u
 
 **EN**
 
-Most projects meet clean core as a rule about code: released APIs only, no modifications. That part matters, but it is not the whole idea.
+Clean core often reaches SAP projects as a rule about code: released APIs only, no modifications. That part matters, but it is not the whole idea.
 
 The guide covers:
 - the dimensions of a clean core beyond code
@@ -104,7 +104,7 @@ https://sapfde.com/guides/clean-core-deployment-constraint/?utm_source=linkedin&
 
 **ES**
 
-La mayoría de los proyectos conocen el Clean Core como una regla sobre el código: solo APIs liberadas, nada de modificaciones. Esa parte importa, pero no es toda la idea.
+El Clean Core suele llegar a los proyectos SAP como una regla sobre el código: solo APIs liberadas, nada de modificaciones. Esa parte importa, pero no es toda la idea.
 
 La guía explica:
 - las dimensiones de un Clean Core más allá del código
@@ -121,7 +121,7 @@ https://sapfde.com/es/guias/clean-core-restriccion-de-despliegue/?utm_source=lin
 
 "CAP or RAP?" sounds like one question. It is six: programming model, language, runtime, where the code runs, how it talks to the business system, and where the transaction ends.
 
-Most bad decisions answer one of them and assume the rest follow. The guide separates them, corrects common claims, compares four options, and builds the same small requirement twice so you can compare the code.
+Answering only one of them can lead to incorrect architecture decisions. The guide separates them, corrects common claims, compares four options, and builds the same small requirement twice so you can compare the code. The CAP example was tested; the RAP example is illustrative.
 
 https://sapfde.com/guides/cap-or-rap/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
 
@@ -129,7 +129,7 @@ https://sapfde.com/guides/cap-or-rap/?utm_source=linkedin&utm_medium=social&utm_
 
 "¿CAP o RAP?" parece una pregunta, pero son seis: modelo de programación, lenguaje, runtime, dónde corre el código, cómo habla con el sistema de negocio y dónde termina la transacción.
 
-Casi todas las malas decisiones responden a una y dan por hecho el resto. La guía las separa, corrige afirmaciones habituales, compara cuatro opciones y construye el mismo requisito dos veces para que compares el código.
+Responder solo a una puede conducir a decisiones de arquitectura incorrectas. La guía las separa, corrige afirmaciones habituales, compara cuatro opciones y construye el mismo requisito dos veces para que compares el código. El ejemplo de CAP se ha probado; el de RAP es ilustrativo.
 
 https://sapfde.com/es/guias/cap-o-rap/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
 
@@ -185,7 +185,7 @@ https://sapfde.com/es/guias/sap-para-ingenieros-de-software/?utm_source=linkedin
 
 **EN**
 
-"SAP FDE program" gets searched a lot, but there is no single program you sign up for.
+What does SAP's FDE program actually refer to? There is no single program you sign up for.
 
 In 2026 the term covers three different things:
 - SAP's own forward deployed engineering teams in Industry AI
@@ -198,7 +198,7 @@ https://sapfde.com/guides/sap-fde-program/?utm_source=linkedin&utm_medium=social
 
 **ES**
 
-Mucha gente busca "programa FDE de SAP", pero no hay un único programa al que apuntarse.
+¿A qué se refiere realmente el programa FDE de SAP? No hay un único programa al que apuntarse.
 
 En 2026 el término cubre tres cosas distintas:
 - los equipos de forward deployed engineering de la propia SAP en Industry AI
@@ -252,6 +252,8 @@ The mechanism is a stack of ABAP CDS views. This guide builds it on synthetic ta
 - a cube for facts and measures
 - an analytical query on top, with access control and how to consume it
 
+The CDS example is illustrative and has not been activated in an ABAP system.
+
 https://sapfde.com/guides/cds-analytical-queries/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
 
 **ES**
@@ -262,6 +264,8 @@ El mecanismo es una pila de vistas ABAP CDS. Esta guía la construye sobre tabla
 - una dimensión para los datos maestros
 - un cubo para hechos y medidas
 - una query analítica encima, con control de acceso y cómo consumirla
+
+El ejemplo CDS es ilustrativo y no se ha activado en un sistema ABAP.
 
 https://sapfde.com/es/guias/queries-analiticas-cds/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
 

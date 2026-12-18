@@ -1,63 +1,127 @@
-# LinkedIn posts with human approval. See scripts/social/linkedin.mjs and docs/linkedin-posts.md.
-# - Tuesday and Thursday, 08:07 UTC (09:07 in Madrid in winter): propose the next post as a GitHub issue.
-# - The repository owner comments "ok" on that issue: the post is published and the issue closed.
-# - Monday: check the token works and warn a week before it expires.
-# - Manual run: action "check" (no posting) or "propose".
+# Human approval is required for every publication. See docs/linkedin-automation.md.
 name: LinkedIn
-
 on:
   schedule:
-    - cron: '7 8 * * 2,4'
-    - cron: '23 7 * * 1'
+    - cron: '7 9 * * 2,4'
+      timezone: Europe/Madrid
+    - cron: '23 8 * * 1'
+      timezone: Europe/Madrid
   issue_comment:
     types: [created]
   workflow_dispatch:
     inputs:
       action:
-        description: check (token only, publishes nothing) or propose (open the next approval issue)
+        description: Check identity and renewal, or propose the next post (no publication)
         type: choice
         options: [check, propose]
         default: check
 
-permissions:
-  contents: read
-  issues: write
-
-concurrency:
-  group: linkedin
-  cancel-in-progress: false
+permissions: {}
+defaults:
+  run:
+    shell: bash
 
 jobs:
-  scheduled:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+  propose:
+    if: >-
+      github.repository == 'labruna289/sapfde' &&
+      github.ref == 'refs/heads/main' &&
+      (
+        (github.event_name == 'schedule' && github.event.schedule == '7 9 * * 2,4') ||
+        (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner &&
+         github.triggering_actor == github.repository_owner && inputs.action == 'propose')
+      )
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: linkedin
+      queue: max
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - name: Run
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Propose or refresh
         env:
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || (github.event.schedule == '23 7 * * 1' && 'check' || 'propose') }}
-        run: node scripts/social/linkedin.mjs "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/social/linkedin.mjs propose
+
+  check:
+    if: >-
+      github.repository == 'labruna289/sapfde' &&
+      github.ref == 'refs/heads/main' &&
+      (
+        (github.event_name == 'schedule' && github.event.schedule == '23 8 * * 1') ||
+        (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner &&
+         github.triggering_actor == github.repository_owner && inputs.action == 'check')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: linkedin-production
+    concurrency:
+      group: linkedin
+      queue: max
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Check identity and renewal
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LINKEDIN_PRODUCTION_ACCESS_TOKEN: ${{ secrets.LINKEDIN_PRODUCTION_ACCESS_TOKEN }}
+          LINKEDIN_EXPECTED_SUB: ${{ secrets.LINKEDIN_EXPECTED_SUB }}
+          LINKEDIN_EXPIRES_AT: ${{ vars.LINKEDIN_EXPIRES_AT }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+        run: |
+          set -o pipefail
+          node scripts/social/linkedin.mjs check | tee -a "$GITHUB_STEP_SUMMARY"
 
   publish:
-    # Only the owner's own "ok" on an open LinkedIn post issue publishes.
     if: >-
+      github.repository == 'labruna289/sapfde' &&
+      github.ref == 'refs/heads/main' &&
       github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
       github.event.issue.state == 'open' &&
+      github.event.repository.owner.id == 169486687 &&
+      github.event.comment.user.id == 169486687 &&
+      github.event.issue.user.id == 41898282 &&
+      github.event.comment.body == 'ok' &&
       contains(github.event.issue.labels.*.name, 'linkedin-post') &&
-      github.event.comment.user.login == github.repository_owner
+      vars.LINKEDIN_PUBLICATION_AUTHORIZED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: linkedin-production
+    concurrency:
+      group: linkedin
+      queue: max
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - name: Publish
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Publish approved post
         env:
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          COMMENT_BODY: ${{ github.event.comment.body }}
+          GITHUB_TOKEN: ${{ github.token }}
+          LINKEDIN_PRODUCTION_ACCESS_TOKEN: ${{ secrets.LINKEDIN_PRODUCTION_ACCESS_TOKEN }}
+          LINKEDIN_EXPECTED_SUB: ${{ secrets.LINKEDIN_EXPECTED_SUB }}
+          LINKEDIN_EXPIRES_AT: ${{ vars.LINKEDIN_EXPIRES_AT }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          LINKEDIN_PUBLICATION_AUTHORIZED: ${{ vars.LINKEDIN_PUBLICATION_AUTHORIZED }}
         run: node scripts/social/linkedin.mjs publish
