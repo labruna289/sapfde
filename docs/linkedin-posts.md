@@ -1,6 +1,6 @@
 # LinkedIn posts for the published guides
 
-One post per guide, in English and Spanish. Post the English one from your profile and the Spanish one a few days later, or only the language your network reads.
+One post per published guide (11), in English and Spanish. Post the English one from your profile and the Spanish one a few days later, or only the language your network reads.
 
 - The links carry `utm_source=linkedin&utm_medium=social&utm_campaign=guides`, so GA4 shows these visits as LinkedIn under *Traffic acquisition*. The canonical URL does not change, so search is not affected.
 - LinkedIn shows the guide's own image and title under the post.
@@ -176,3 +176,109 @@ Si construyes servicios web y acabas de entrar en un proyecto SAP, casi toda la 
 Esta guía las conecta con lo que ya conoces: procesos de negocio, ECC frente a S/4HANA, CDS, OLTP frente a analítica, cómo hablar con el sistema, landscapes y transportes, y la gente con la que vas a trabajar. Termina con una primera llamada a una API.
 
 https://sapfde.com/es/guias/sap-para-ingenieros-de-software/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+---
+
+## 8. SAP's FDE program
+
+**EN**
+
+"SAP FDE program" gets searched a lot, but there is no single program you sign up for.
+
+In 2026 the term covers three different things:
+- SAP's own forward deployed engineering teams in Industry AI
+- partner programs run with SAP, such as Accenture's
+- consultancies that sell "FDE" as a service name
+
+The guide separates them, says what SAP has published and what it has not, and covers the skills and portfolio that matter if you want in.
+
+https://sapfde.com/guides/sap-fde-program/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+**ES**
+
+Mucha gente busca "programa FDE de SAP", pero no hay un único programa al que apuntarse.
+
+En 2026 el término cubre tres cosas distintas:
+- los equipos de forward deployed engineering de la propia SAP en Industry AI
+- programas de partners con SAP, como el de Accenture
+- consultoras que venden "FDE" como nombre de servicio
+
+La guía las separa, cuenta qué ha publicado SAP y qué no, y explica qué habilidades y qué portfolio cuentan si quieres entrar.
+
+https://sapfde.com/es/guias/programa-fde-de-sap/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+---
+
+## 9. Building a CAP app from scratch
+
+**EN**
+
+A small but complete CAP app: employees create purchase requests, submit them, and an approver approves them.
+
+It covers what every real CAP app needs:
+- data model and service
+- authorisation and business rules in handlers
+- tests that run, and the step to SAP BTP
+
+Every command was run, and the example in the repo has seven passing tests.
+
+https://sapfde.com/guides/building-a-cap-app-from-scratch/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+**ES**
+
+Una app CAP pequeña pero completa: los empleados crean solicitudes de compra, las envían y un aprobador las aprueba.
+
+Cubre lo que necesita cualquier app CAP real:
+- modelo de datos y servicio
+- autorización y reglas de negocio en los handlers
+- tests que se ejecutan y el paso a SAP BTP
+
+Todos los comandos se han ejecutado, y el ejemplo del repositorio tiene siete tests que pasan.
+
+https://sapfde.com/es/guias/crear-una-app-cap-desde-cero/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+---
+
+## 10. Analytical queries with ABAP CDS
+
+**EN**
+
+S/4HANA can answer many analytical questions on its own transactional data, without copying it to a warehouse first.
+
+The mechanism is a stack of ABAP CDS views. This guide builds it on synthetic tables:
+- a dimension for master data
+- a cube for facts and measures
+- an analytical query on top, with access control and how to consume it
+
+https://sapfde.com/guides/cds-analytical-queries/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+**ES**
+
+S/4HANA puede responder muchas preguntas analíticas sobre sus propios datos transaccionales, sin copiarlos antes a un data warehouse.
+
+El mecanismo es una pila de vistas ABAP CDS. Esta guía la construye sobre tablas sintéticas:
+- una dimensión para los datos maestros
+- un cubo para hechos y medidas
+- una query analítica encima, con control de acceso y cómo consumirla
+
+https://sapfde.com/es/guias/queries-analiticas-cds/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+---
+
+## 11. Connecting AI agents to SAP business data
+
+**EN**
+
+Whether an agent can call an SAP API is the easy question. The hard ones are which API, as whom, on how much data, and what happens when it gets something wrong.
+
+The guide compares four ways in: released APIs as tools, a service layer you own, Joule skills, and analytical or replicated data. It then covers identity, reading and writing safely, and how to evaluate the data path.
+
+https://sapfde.com/guides/connecting-ai-agents-to-sap-data/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
+
+**ES**
+
+Que un agente pueda llamar a una API de SAP es la pregunta fácil. Las difíciles son a qué API llama, en nombre de quién, sobre cuántos datos y qué pasa cuando se equivoca.
+
+La guía compara cuatro formas de acceso: APIs liberadas como herramientas, una capa de servicio propia, skills de Joule y datos analíticos o replicados. Después trata la identidad, la lectura y la escritura seguras y cómo evaluar el acceso a los datos.
+
+https://sapfde.com/es/guias/conectar-agentes-ia-a-datos-sap/?utm_source=linkedin&utm_medium=social&utm_campaign=guides
