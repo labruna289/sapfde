@@ -168,13 +168,19 @@ function harness({ records = [issue()], comments = [approval()], options = {}, e
   return { state, automation };
 }
 
-test('queue has 11 unique reviewed posts, matching the bilingual draft document', () => {
-  assert.equal(validateQueue(queue).length, 11);
+test('queue posts are unique, link published guides and match the bilingual draft document', () => {
+  assert.ok(validateQueue(queue).length >= 11);
   const doc = readFileSync(new URL('../../docs/linkedin-posts.md', import.meta.url), 'utf8');
   for (const p of queue) {
     assert.ok(doc.includes(p.text), 'missing exact English copy: ' + p.id);
     assert.ok(doc.includes(p.url));
+    const guide = readFileSync(new URL('../../src/content/guides/en/' + (p.guide ?? p.id) + '.md', import.meta.url), 'utf8');
+    assert.match(guide, /^status: published$/m, 'post links an unpublished guide: ' + p.id);
   }
+  const extra = { ...post, id: 'news-20261221', guide: post.id };
+  assert.equal(validateQueue([post, extra]).length, 2);
+  assert.throws(() => validateQueue([{ ...extra, guide: 'other-guide' }]), /Invalid/);
+  assert.throws(() => validateQueue([{ ...extra, guide: '../x' }]), /Invalid guide/);
   assert.throws(() => validateQueue([post, post]), /duplicate/);
   assert.throws(() => validateQueue([{ ...post, image: 'https://example.invalid/og.png' }]), /origin/);
 });

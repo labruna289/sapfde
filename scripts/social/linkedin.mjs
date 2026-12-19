@@ -25,6 +25,7 @@ const has = (issue, label) => splitLabels(issue).includes(label);
 const isBotIssue = issue => !issue.pull_request && issue.user?.id === BOT_ID;
 const managed = issue => isBotIssue(issue) && has(issue, POST_LABEL);
 const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,34}$/.test(id);
+const validGuide = slug => typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(slug);
 const validNumber = n => Number.isSafeInteger(n) && n > 0;
 const queueLabel = id => QUEUE_PREFIX + id;
 export const escapeText = s => s.replace(/[\\|{}@[\]()<>#*_~]/g, c => '\\' + c);
@@ -50,12 +51,16 @@ export function validateQueue(queue) {
   for (const p of queue) {
     if (!p || !validId(p.id) || ids.has(p.id)) fail('Invalid or duplicate queue ID.');
     ids.add(p.id);
+    // A post links to one guide: by default the guide with the post's own ID; extra posts about the
+    // same guide (weekly news commentary) use their own ID and name the guide in `guide`.
+    const guide = p.guide ?? p.id;
+    if (!validGuide(guide)) fail('Invalid guide slug.');
     const url = parseURL(p.url, 'https://sapfde.com');
-    if (url.pathname !== '/guides/' + p.id + '/' ||
+    if (url.pathname !== '/guides/' + guide + '/' ||
         url.search !== '?utm_source=linkedin&utm_medium=social&utm_campaign=guides')
       fail('Invalid guide URL.');
     const image = parseURL(p.image, 'https://sapfde.com');
-    if (image.pathname !== '/og/en/' + p.id + '.png' || image.search) fail('Invalid OG image URL.');
+    if (image.pathname !== '/og/en/' + guide + '.png' || image.search) fail('Invalid OG image URL.');
     for (const key of ['title', 'description']) {
       if (typeof p[key] !== 'string' || !p[key].trim() || p[key].length > 1000 ||
           /[\r\n<>]/.test(p[key])) fail('Invalid link card metadata.');
