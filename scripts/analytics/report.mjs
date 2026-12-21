@@ -88,6 +88,7 @@ async function gsc() {
   out.opportunities = queries.filter((r) => r.impressions >= 20 && ((r.position >= 5 && r.position <= 20) || r.ctr < 1)).sort((a, b) => b.impressions - a.impressions).slice(0, 25);
   // Which page Google shows for each opportunity, so the right title and description get the work.
   const byQueryPage = ((await q(R.current, ['query', 'page'])).rows ?? []).map((r) => ({ query: r.keys[0], page: r.keys[1].replace('https://sapfde.com', ''), impressions: r.impressions, position: Math.round(r.position * 10) / 10 }));
+  for (const o of out.topQueries) o.pages = byQueryPage.filter((r) => r.query === o.query).sort((a, b) => b.impressions - a.impressions).slice(0, 3);
   for (const o of out.opportunities) o.pages = byQueryPage.filter((r) => r.query === o.query).sort((a, b) => b.impressions - a.impressions).slice(0, 3);
   out.topPages = flat((await q(R.current, ['page'], 50)).rows, 'page');
   out.countries = flat((await q(R.current, ['country'], 15)).rows, 'country');
@@ -182,6 +183,7 @@ const md = [
     '### Top articles', '', ...Object.entries(ga.topArticles.reduce((m, r) => ({ ...m, [r.pagePath]: (m[r.pagePath] ?? 0) + Number(r.screenPageViews) }), {})).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([path, views]) => `- ${path}: ${views} views`), ''] : []),
   ...(sc.status === 'ok' ? ['## Search Console', '', '| Metric | Current | Previous | Change |', '| --- | --- | --- | --- |', ...Object.entries(sc.totals).map(([k, v]) => line(k, v)), '',
     '### New queries', '', ...sc.newQueries.slice(0, 10).map((r) => `- ${r.query}: ${r.impressions} impressions, position ${r.position}`), '',
+    '### Top queries and the pages Google shows', '', ...sc.topQueries.slice(0, 10).map((r) => `- ${r.query}: ${r.clicks} clicks, ${r.impressions} impressions, position ${r.position}${r.pages?.length ? ` (${r.pages.map((x) => `${x.page} ${x.impressions}×, pos ${x.position}`).join('; ')})` : ''}`), '',
     '### Opportunities', '', ...sc.opportunities.slice(0, 10).map((r) => `- ${r.query}: ${r.impressions} impressions, CTR ${r.ctr}%, position ${r.position}${r.pages?.length ? ` (${r.pages.map((x) => `${x.page} ${x.impressions}×, pos ${x.position}`).join('; ')})` : ''}`), '',
     `### Indexing problems (${sc.indexingProblems.length})`, '', ...sc.indexingProblems.map((r) => `- ${r.url}: ${r.error ?? `${r.verdict} ${r.coverageState}${r.canonicalMismatch ? ', Google chose a different canonical' : ''}`}`), ''] : []),
   ...(cf.status === 'ok' ? ['## Cloudflare Web Analytics', '', '| Metric | Current | Previous | Change |', '| --- | --- | --- | --- |', line('pageViews', cf.totals.pageViews), line('visits', cf.totals.visits), '',
