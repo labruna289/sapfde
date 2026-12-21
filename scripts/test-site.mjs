@@ -89,7 +89,7 @@ for (const [feed, prefix] of [['rss.xml', '/guides/'], ['es/rss.xml', '/es/guias
 
 // Home pages: titles, descriptions, site name data, hreflang pairs and icons
 const head = (p) => readFileSync(join(DIST, p), 'utf8');
-for (const [p, lang, title, other] of [['index.html', 'en', 'Become an SAP Forward Deployed Engineer | SAPFDE', '/es/'], ['es/index.html', 'es', 'Conviértete en SAP Forward Deployed Engineer | SAPFDE', '/']]) {
+for (const [p, lang, title, other] of [['index.html', 'en', 'SAP FDE Hub: Become an SAP Forward Deployed Engineer | SAPFDE', '/es/'], ['es/index.html', 'es', 'Hub SAP FDE: conviértete en SAP Forward Deployed Engineer | SAPFDE', '/']]) {
   const h = head(p);
   if (!h.includes(`<html lang="${lang}"`)) fail(`${p}: lang is not ${lang}`);
   if (!h.includes(`<title>${title}</title>`)) fail(`${p}: unexpected <title>`);

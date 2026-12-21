@@ -5,8 +5,8 @@ export type Lang = 'en' | 'es';
 
 const en = {
   seo: {
-    homeTitle: 'Become an SAP Forward Deployed Engineer | SAPFDE',
-    homeDescription: 'Become an SAP Forward Deployed Engineer. Master SAP, AI and data with technical articles, practical roadmaps and career opportunities.',
+    homeTitle: 'SAP FDE Hub: Become an SAP Forward Deployed Engineer | SAPFDE',
+    homeDescription: 'Guides, roadmaps and jobs for SAP Forward Deployed Engineers: what the SAP FDE role is, how SAP\'s FDE program works and how to get in. Independent and free.',
     ogTagline: 'Become an SAP Forward Deployed Engineer.',
   },
   tagline: 'Field guides for SAP Forward Deployed Engineers',
@@ -207,8 +207,8 @@ type Strings = typeof en;
 
 const es: Strings = {
   seo: {
-    homeTitle: 'Conviértete en SAP Forward Deployed Engineer | SAPFDE',
-    homeDescription: 'Aprende ingeniería SAP, inteligencia artificial y datos con artículos técnicos, itinerarios prácticos y oportunidades profesionales para convertirte en FDE.',
+    homeTitle: 'Hub SAP FDE: conviértete en SAP Forward Deployed Engineer | SAPFDE',
+    homeDescription: 'Guías, itinerarios y ofertas para SAP Forward Deployed Engineers: qué es un SAP FDE, el programa FDE de SAP y cómo entrar. Independiente y gratis.',
     ogTagline: 'Conviértete en un SAP Forward Deployed Engineer.',
   },
   tagline: 'Guías de campo para SAP Forward Deployed Engineers',
