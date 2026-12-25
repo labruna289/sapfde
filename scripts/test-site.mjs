@@ -119,12 +119,13 @@ for (const icon of ['icon-512.png', 'icon-maskable-512.png', 'site.webmanifest']
 }
 
 // The FDE article is the main landing page for "SAP Forward Deployed Engineer" searches.
-for (const [p, title, url] of [
-  ['guides/what-an-sap-fde-does/index.html', 'What Does a SAP Forward Deployed Engineer Actually Do?', `${SITE}/guides/what-an-sap-fde-does/`],
-  ['es/guias/que-hace-un-sap-fde/index.html', '¿Qué hace realmente un SAP Forward Deployed Engineer?', `${SITE}/es/guias/que-hace-un-sap-fde/`],
+for (const [p, title, seoTitle, url] of [
+  ['guides/what-an-sap-fde-does/index.html', 'What Does a SAP Forward Deployed Engineer Actually Do?', 'What Does an SAP FDE Do? Skills and a Worked Example', `${SITE}/guides/what-an-sap-fde-does/`],
+  ['es/guias/que-hace-un-sap-fde/index.html', '¿Qué hace realmente un SAP Forward Deployed Engineer?', '¿Qué hace un SAP FDE? Funciones y ejemplo práctico', `${SITE}/es/guias/que-hace-un-sap-fde/`],
 ]) {
   const h = head(p);
-  if (!h.includes(`<title>${title} | SAPFDE</title>`)) fail(`${p}: unexpected <title>`);
+  if (!h.includes(`<title>${seoTitle} | SAPFDE</title>`)) fail(`${p}: unexpected <title>`);
+  if (!h.includes(`${title}</h1>`)) fail(`${p}: editorial H1 changed`);
   if (/name="robots" content="noindex/.test(h)) fail(`${p}: noindex on the FDE article`);
   if (!locs.includes(url)) fail(`${p}: not in the sitemap`);
   const ld = attr(h, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((b) => JSON.parse(b));

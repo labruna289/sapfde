@@ -1,5 +1,6 @@
 ---
 title: What Does a SAP Forward Deployed Engineer Actually Do?
+seoTitle: "What Does an SAP FDE Do? Skills and a Worked Example"
 description: Learn what a SAP Forward Deployed Engineer does, how the role differs from consultants and architects, and which technical skills matter most.
 lang: en
 slug: what-an-sap-fde-does
