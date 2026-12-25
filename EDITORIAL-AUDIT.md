@@ -151,3 +151,11 @@ Las guías de carrera contienen recomendaciones editoriales, no garantías de co
 ## 15 December 2026 — AI-assisted release candidates
 
 The four bilingual topics are now marked published on the isolated audit branch. Publication on main is not performed here. The FDE programme article was rewritten around three primary announcements (SAP News 17 August and 13 October; Accenture 8 June); unsupported recruitment and staffing details were removed. The CAP guide now links to the current /guides/deploy/to-cf documentation. The analytical CDS guide corrects the currency semantics and explicitly omits table definitions and DCL implementation; its code remains illustrative, not activated. The agent integration guide retains its existing disclosure of untested tenant integration. Publication status is not a claim of human review or successful SAP tenant execution. Existing full-review pending entries remain accurate. New CAP CI checks are configured; inspect their results before merging. New guides use the existing site social image fallback until individual images are generated.
+
+## 25 December 2026 — FDE program and European vacancies
+
+Reviewed both versions against [SAP Industry AI careers](https://jobs.sap.com/en/campaigns/industry-ai-careers/) and [SAP Careers, 16 December](https://jobs.sap.com/en/blog/career-tips/what-it-takes-to-be-a-forward-deployed-ai-engineer-at-sap/). SAP describes three hubs in formation and also recruits in London. The 90 days refer to a typical customer engagement. The portfolio exercise is editorial.
+
+The SAP campaign, detail pages and matching SmartRecruiters application pages agreed on the London roles REF6081M, REF6187Y and REF6162S. All three are hybrid and full-time. Full-time alone does not establish a permanent contract. All three SAP JobPosting records give 17 December 2026 as datePosted. The listings do not specify salary. The old Munich junior link led to a general search.
+
+Capgemini 1434349533 reported the position filled despite HTTP 200. The two US aggregator listings returned HTTP 403. The Bangalore link now sends visitors to a general job search. They retain their last check date and remain hidden pending a working application link. A blocked request alone does not establish closure.

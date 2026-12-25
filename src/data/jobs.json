@@ -1,7 +1,79 @@
 {
   "_help": "One entry per real, public posting. Only fill fields the posting states; leave the rest null or []. Paid roles: source 'paid', 'expires' (YYYY-MM-DD), 'featured' true for featured. workMode: remote|hybrid|onsite. contract: permanent|freelance. salary: {min, max, currency, period}.",
-  "checked": "2026-12-09",
+  "checked": "2026-12-25",
   "jobs": [
+    {
+      "id": "REF6081M",
+      "role": "Forward Deployed AI Engineer",
+      "company": "SAP",
+      "location": {
+        "en": "London, UK",
+        "es": "Londres, Reino Unido"
+      },
+      "country": "United Kingdom",
+      "technologies": [
+        "AI",
+        "RAG",
+        "MCP"
+      ],
+      "workMode": "hybrid",
+      "contract": null,
+      "seniority": null,
+      "salary": null,
+      "posted": "2026-12-17",
+      "url": "https://jobs.sap.com/en/jobs/744000167605329/forward-deployed-ai-engineer/",
+      "source": "curated",
+      "featured": false,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "REF6187Y",
+      "role": "Senior Forward Deployed AI Engineer",
+      "company": "SAP",
+      "location": {
+        "en": "London, UK",
+        "es": "Londres, Reino Unido"
+      },
+      "country": "United Kingdom",
+      "technologies": [
+        "AI",
+        "RAG",
+        "MCP"
+      ],
+      "workMode": "hybrid",
+      "contract": null,
+      "seniority": "Senior",
+      "salary": null,
+      "posted": "2026-12-17",
+      "url": "https://jobs.sap.com/en/jobs/744000167604089/senior-forward-deployed-ai-engineer/",
+      "source": "curated",
+      "featured": false,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "REF6162S",
+      "role": "Forward Deployed AI Engineering Manager",
+      "company": "SAP",
+      "location": {
+        "en": "London, UK",
+        "es": "Londres, Reino Unido"
+      },
+      "country": "United Kingdom",
+      "technologies": [
+        "AI",
+        "Agents",
+        "Cloud"
+      ],
+      "workMode": "hybrid",
+      "contract": null,
+      "seniority": "Manager",
+      "salary": null,
+      "posted": "2026-12-17",
+      "url": "https://jobs.sap.com/en/jobs/744000167602509/forward-deployed-ai-engineering-manager/",
+      "source": "curated",
+      "featured": false,
+      "checked": "2026-12-25"
+    },
     {
       "id": "forward-deployed-ai-engineer-agent-engin",
       "role": "Forward Deployed AI Engineer (Agent Engineering)",
@@ -22,7 +94,9 @@
       "posted": null,
       "url": "https://www.theladders.com/job/forward-deployed-ai-engineer-agent-engineering-sap-palo-alto-ca_87212626",
       "source": "curated",
-      "featured": false
+      "featured": false,
+      "checked": "2026-12-09",
+      "pendingVerification": true
     },
     {
       "id": "1398931533",
@@ -44,7 +118,9 @@
       "posted": null,
       "url": "https://jobs.sap.com/job/Bangalore-Forward-Deployed-Data-Engineering-Expert-KA-560066/1398931533/",
       "source": "curated",
-      "featured": false
+      "featured": false,
+      "checked": "2026-12-09",
+      "pendingVerification": true
     },
     {
       "id": "1434349533",
@@ -63,7 +139,9 @@
       "posted": null,
       "url": "https://careers.capgemini.com/job/mumbai-%28ex-bombay%29-forward-deployed-engineer-%28fde%29/1434349533/",
       "source": "curated",
-      "featured": false
+      "featured": false,
+      "checked": "2026-12-09",
+      "closed": true
     },
     {
       "id": "forward-deployed-data-engineer-sap-new-y",
@@ -84,7 +162,9 @@
       "posted": null,
       "url": "https://www.theladders.com/job/forward-deployed-data-engineer-sap-new-york-ny_88152530",
       "source": "curated",
-      "featured": false
+      "featured": false,
+      "checked": "2026-12-09",
+      "pendingVerification": true
     }
   ]
 }
