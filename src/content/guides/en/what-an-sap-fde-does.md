@@ -58,6 +58,8 @@ A Forward Deployed Engineer works inside a customer's problem and ships software
 
 In [August 2026](https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/), SAP described a dedicated FDE workforce within its Industry AI offering. In [October](https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/), SAP explained how teams develop solutions with customers and turn successful approaches into reusable capabilities. This describes SAP's strategy, not a universal definition of every FDE role.
 
+Our [guide to SAP’s FDE program](/guides/sap-fde-program/) explains how SAP’s own teams work with customers and where partners fit in.
+
 ## What SAP's postings ask for
 
 The most useful source is SAP's own careers site. In December 2026 it listed, among others, a Forward Deployed AI Engineer Expert / Senior in Munich, a Forward Deployed Data Engineering Expert and a Forward Deployed Application/ML Engineering Expert in Bangalore, and a Forward Deployed AI Engineer (Agent Engineering) in Palo Alto. Partners such as Capgemini advertise FDE roles too.
@@ -161,4 +163,6 @@ const invoices = await s4.run(
 
 ## Is it for you?
 
-If you like owning an outcome from start to finish, are comfortable explaining a posting run to a finance lead and a retry policy to an engineer on the same day, and would rather see software used than specified, it is worth trying. The next guide in this path is a 90-day learning plan with portfolio projects.
+If you like owning an outcome from start to finish, are comfortable explaining a posting run to a finance lead and a retry policy to an engineer on the same day, and would rather see software used than specified, it is worth trying.
+
+[Choose an SAP FDE reading path](/#paths) for consultants, software engineers or hiring managers. The consultant path continues with a 90-day learning plan and portfolio projects.

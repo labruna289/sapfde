@@ -74,6 +74,12 @@ const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);
 if (new Set(locs).size !== locs.length) fail('sitemap: duplicate URLs');
 for (const loc of locs) if (!exists(loc.slice(SITE.length))) fail(`sitemap: ${loc} has no page`);
+for (const path of ['/', '/es/', '/topics/data/', '/es/temas/data/']) {
+  const entry = sitemap.split('<url>').find((row) => row.includes(`<loc>${SITE}${path}</loc>`));
+  const date = entry?.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+  if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date || date < '2026-12-25')
+    fail(`sitemap: missing or invalid last modification date for ${path}`);
+}
 
 // Feeds: one per language, every item links to a page in that language
 for (const [feed, prefix] of [['rss.xml', '/guides/'], ['es/rss.xml', '/es/guias/']]) {
@@ -125,6 +131,28 @@ for (const [p, title, url] of [
   const art = ld.find((x) => x['@type'] === 'TechArticle');
   if (!art || art.headline !== title || !art.about?.some((a) => a.name === 'SAP Forward Deployed Engineer')) fail(`${p}: Article structured data incomplete`);
   if (!ld.some((x) => x['@type'] === 'BreadcrumbList')) fail(`${p}: BreadcrumbList missing`);
+}
+
+// Keep the bilingual entry points independent of rotating cards and related guides.
+const hasLink = (html, path, label = /\S/) =>
+  [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].some(([, href, body]) =>
+    (href === path || href === SITE + path) && label.test(body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()));
+const prose = (path) => head(path + 'index.html').match(/<div\b[^>]*\sclass="prose"[^>]*>([\s\S]*?)<div\b[^>]*\sdata-article-end\b/)?.[1] ?? '';
+for (const [home, role, program, roleText, programText] of [
+  ['/', '/guides/what-an-sap-fde-does/', '/guides/sap-fde-program/', /\b(role|job|does|work|responsibilities)\b|^SAP FDE$/i, /\bprogram(me)?\b/i],
+  ['/es/', '/es/guias/que-hace-un-sap-fde/', '/es/guias/programa-fde-de-sap/', /\b(rol|puesto|hace|trabajo|funciones|es)\b|^SAP FDE$/i, /\bprograma\b/i],
+]) {
+  const html = head(home + 'index.html');
+  const hero = html.match(/<section\b[^>]*\sclass="(?:[^"]*\s)?hero(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  if (!hasLink(hero, role, roleText)) fail(`${home}: missing descriptive local hero link to ${role}`);
+  if (!hasLink(hero, program, programText)) fail(`${home}: missing descriptive local hero link to ${program}`);
+  const lead = hero.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+  if (!lead || /\p{L}<a\b|<\/a>\p{L}/u.test(lead)) fail(`${home}: missing intro or spacing around links`);
+  if (!/\sid="paths"/.test(html)) fail(`${home}: missing #paths target`);
+  const roleBody = prose(role);
+  if (!hasLink(roleBody, home + '#paths')) fail(`${role}: missing link to ${home}#paths`);
+  if (!hasLink(roleBody, program)) fail(`${role}: missing in-text link to ${program}`);
+  if (!hasLink(prose(program), role)) fail(`${program}: missing in-text link to ${role}`);
 }
 
 console.log(`${pages.length} pages, ${locs.length} sitemap URLs checked.`);

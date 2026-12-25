@@ -1,5 +1,5 @@
 ---
-import { ui, routes, site, topicUrl, pathUrl, roadmapUrl, formatDate, type Lang } from '../i18n';
+import { ui, routes, site, guideUrl, topicUrl, pathUrl, roadmapUrl, formatDate, type Lang } from '../i18n';
 import { PATHS } from '../content.config';
 import { getGuides, inPath } from '../lib/guides';
 import { liveTopics } from '../lib/topics';
@@ -16,6 +16,12 @@ const t = ui[lang];
 const r = routes[lang];
 
 const guides = await getGuides(lang);
+// Keep both entry points stable as the featured and latest selections rotate.
+function entryUrl(key: string) {
+  const guide = guides.find((g) => g.data.translationKey === key);
+  if (!guide) throw new Error(`Missing published home guide: ${lang}/${key}`);
+  return guideUrl(lang, guide.data.slug);
+}
 // Featured: one guide on the role, one technical, one on AI, data or architecture.
 const slot = (topic: string) => (topic === 'careers' ? 0 : topic === 'extensions' || topic === 'abap-cloud' || topic === 'integration' ? 1 : 2);
 const featured = guides
@@ -38,7 +44,11 @@ const contractLabel = { permanent: t.jobs.permanent, freelance: t.jobs.freelance
     <div class="hero-copy">
       <p class="eyebrow">{t.home.eyebrow}</p>
       <h1 class="h-display hero-title"><span>{t.home.titleA}</span> <span class="hl">{t.home.titleB}</span></h1>
-      <p class="lead">{t.home.text}</p>
+      <p class="lead">
+        {t.home.text} {t.home.explore}{' '}
+        <a class="u" href={entryUrl('what-an-sap-fde-does')}>{t.home.roleLink}</a>{' '}
+        {t.home.and} <a class="u" href={entryUrl('sap-fde-program')}>{t.home.programLink}</a>.
+      </p>
       <div class="ctas">
         <a href={r.roadmaps} class="btn btn-primary btn-lg">{t.home.cta1}<Icon name="arrow-right" size={16} class="arr" /></a>
         <a href={r.guide} class="btn btn-secondary btn-lg cta2">{t.home.cta2}</a>

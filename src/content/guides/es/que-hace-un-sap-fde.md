@@ -58,6 +58,8 @@ Un Forward Deployed Engineer trabaja dentro del problema de un cliente y entrega
 
 SAP describió en [agosto de 2026](https://news.sap.com/2026/08/new-industry-ai-portfolio-sap-tackles-challenges-enterprises-face/) una plantilla FDE dedicada dentro de su oferta Industry AI. En [octubre](https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value/), explicó que los equipos desarrollan soluciones junto a clientes y convierten las que funcionan en capacidades reutilizables. Es la descripción de la estrategia de SAP, no una definición universal de todos los puestos FDE.
 
+Nuestra [guía del programa FDE de SAP](/es/guias/programa-fde-de-sap/) explica cómo trabajan los equipos de SAP con los clientes y qué papel tienen los socios.
+
 ## Qué piden las ofertas de SAP
 
 La fuente más útil es la web de empleo de la propia SAP. En diciembre de 2026 publicaba, entre otras, una oferta de Forward Deployed AI Engineer Expert / Senior en Múnich, otra de Forward Deployed Data Engineering Expert y otra de Forward Deployed Application/ML Engineering Expert en Bangalore, y una de Forward Deployed AI Engineer (Agent Engineering) en Palo Alto. Partners como Capgemini también anuncian puestos de FDE.
@@ -161,4 +163,6 @@ const invoices = await s4.run(
 
 ## ¿Es para ti?
 
-Si te gusta responder de un resultado de principio a fin, te sientes cómodo explicando una contabilización a una responsable de finanzas y una política de reintentos a un ingeniero el mismo día, y prefieres ver software en uso que software especificado, merece la pena probarlo. La siguiente guía de este itinerario es un plan de aprendizaje de 90 días con proyectos de portfolio.
+Si te gusta responder de un resultado de principio a fin, te sientes cómodo explicando una contabilización a una responsable de finanzas y una política de reintentos a un ingeniero el mismo día, y prefieres ver software en uso que software especificado, merece la pena probarlo.
+
+[Elige tu ruta de lectura sobre SAP FDE](/es/#paths) según te dediques a la consultoría, al desarrollo de software o a la contratación. La ruta de consultoría continúa con un plan de aprendizaje de 90 días con proyectos para tu portfolio.
