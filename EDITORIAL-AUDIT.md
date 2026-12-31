@@ -163,3 +163,21 @@ Capgemini 1434349533 reported the position filled despite HTTP 200. The two US a
 ## 28 December 2026 — SAP, Pigment and planning data freshness
 
 ChatGPT reviewed `sap-pigment-ai-planning-data` (EN) and `sap-pigment-datos-planificacion-ia` (ES), including a separate technical and editorial pass. The [English announcement](https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/) and [Spanish announcement](https://news.sap.com/latinamerica/2026/12/sap-inicia-negociaciones-exclusivas-para-adquirir-pigment/) dated 22 December document exclusive talks, conditions for closing and SAP’s plans for SAC and IBP. [Monitoring Flows](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/b661ea0766a24c7d839df950330a89fd.html) supports the monitor fields and the meaning of Active. A17 and B18 are fictional test data. The example checks open units before and after a cancellation and keeps an unchanged order as a control. No SAP or Pigment tenant was used.
+
+## Guía nueva (31 de diciembre de 2026)
+
+| slug | idioma | título | revisión | quién debería revisarla | código |
+| --- | --- | --- | --- | --- | --- |
+| bw-datasphere-reconciliation-agent | en | Can we switch off the BW report? An agent that checks the evidence | Pendiente | Needs someone who has reconciled reports in a BW to Datasphere migration. | sí: ejecutado (9 tests) |
+| agente-conciliacion-bw-datasphere | es | ¿Podemos apagar el informe de BW? Un agente que comprueba la evidencia | Pendiente | Busca a alguien que haya conciliado informes en una migración de BW a Datasphere. | sí: ejecutado (9 tests) |
+
+Publicada por encargo del propietario tras una revisión crítica asistida por IA. No equivale a una revisión por una persona con experiencia práctica.
+
+Corregido en esa revisión: faltaba tratar la fecha de corte ausente, se usaba la hora de carga, se aceptaban cambios de otra sociedad o sin aprobar, y la guía no decía qué más comprobar antes de retirar un informe.
+
+Fuentes, 31 de diciembre de 2026:
+
+- SAP Learning «Working with Data Access Controls»: página consultada. Filtro de filas por usuario, aplicado al compartir con otro space o consumir fuera del suyo.
+- SAP Help «Creating an OData Query» (BW/4HANA) y «Consuming Data via the OData API» (Datasphere): SAP Help no permite lectura automática; se contrastaron los extractos del buscador, no las páginas completas.
+
+No se han probado en un tenant el agente, la query de BW ni la conexión con Datasphere.
