@@ -163,3 +163,17 @@ Capgemini 1434349533 reported the position filled despite HTTP 200. The two US a
 ## 28 December 2026 — SAP, Pigment and planning data freshness
 
 ChatGPT reviewed `sap-pigment-ai-planning-data` (EN) and `sap-pigment-datos-planificacion-ia` (ES), including a separate technical and editorial pass. The [English announcement](https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/) and [Spanish announcement](https://news.sap.com/latinamerica/2026/12/sap-inicia-negociaciones-exclusivas-para-adquirir-pigment/) dated 22 December document exclusive talks, conditions for closing and SAP’s plans for SAC and IBP. [Monitoring Flows](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/b661ea0766a24c7d839df950330a89fd.html) supports the monitor fields and the meaning of Active. A17 and B18 are fictional test data. The example checks open units before and after a cancellation and keeps an unchanged order as a control. No SAP or Pigment tenant was used.
+
+## Borrador nuevo (31 de diciembre de 2026)
+
+| translationKey | en | es | código | pendiente |
+| --- | --- | --- | --- | --- |
+| bw-datasphere-reconciliation-agent | bw-datasphere-reconciliation-agent | agente-conciliacion-bw-datasphere | Función de clasificación ejecutada con datos sintéticos (casos 1 a 5) | Revisión por alguien que haya conciliado informes en una migración de BW a Datasphere; ver notas |
+
+Fuentes localizadas el 31 de diciembre de 2026. SAP Help no permite lectura automática, así que se contrastaron los extractos que devuelve el buscador, no las páginas completas:
+
+- SAP Help, SAP BW/4HANA «Creating an OData Query»: propiedad By OData y activación del servicio en SAP Gateway (`/IWFND/MAINT_SERVICE`).
+- SAP Help, SAP Datasphere «Consuming Data via the OData API»: vistas y modelos analíticos, cliente OAuth.
+- SAP Help, SAP Datasphere «Securing Data with Data Access Controls»: seguridad por filas según el usuario.
+
+Antes de publicar: abrir las tres páginas y confirmar que respaldan el texto. No se han probado el agente, la query de BW ni la conexión con Datasphere en un tenant.
